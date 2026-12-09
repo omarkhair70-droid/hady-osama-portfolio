@@ -1,24 +1,47 @@
-# Hady Osama — Photography Portfolio
+﻿# Hady Osama — The Image Index
 
-A custom editorial portfolio for Hady Osama, built with React, Vite and TypeScript.
+A bespoke editorial photography archive for Hady Osama, built with React, TypeScript, Vite and Framer Motion. This is a new visual direction rather than a reskin of the earlier portfolio concept.
 
-## Current build
-- Editorial landing page and responsive navigation
-- Selected work grid with category filters
-- Project detail modal with links to the source Behance projects
-- About and contact sections
-- Motion, keyboard dismissal and reduced-motion support
+## Art direction
 
-## Asset status
-Project artwork is currently represented by clearly labeled abstract placeholders. Replace these with Hady's approved original photographs before public launch. Do not publish third-party stock or unapproved portfolio imagery as his work.
+The site is conceived as **THE IMAGE INDEX**: a photographic archive organized around three connected streams, with a dark editorial interface, restrained signal-red accents, serif display typography, image-led chapter layouts and a keyboard-accessible frame viewer.
 
-## Development
+- On-set stills — `@hadygraphy`
+- Live events — `@hadygphy`
+- Lifestyle / fashion — `@dedography`
+
+See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the international visual research, source map and design rationale.
+
+## Imported work
+
+- 35 posts currently visible on the three public Instagram profile grids.
+- 73 unique Instagram image frames captured as local assets (30.90 MB).
+- 26 grouped stories across on-set stills, live, portraits, fashion and lifestyle.
+- 12 first-page Behance project entries: 11 original public cover images and one clearly labelled related Instagram frame for Party MR1, whose Behance cover could not be retrieved in this session.
+- 84 local image files total (Instagram frames + Behance covers), approximately 31.65 MB.
+
+The site uses local image assets rather than hotlinked Instagram CDN URLs.
+
+## Important archive limits
+
+This is not yet a complete historical account export. Instagram's logged-out public profile view exposed 12 posts on `hadygraphy`, 12 on `hadygphy`, and 11 on `dedography`. The public “Show more posts” action opened a login gate and did not reveal older posts. A complete archive needs Hady's official Instagram data export or direct delivery of the original files.
+
+Behance's first public page exposed 12 projects. The pagination page and individual project pages were not reliably accessible from the current environment, so the import contains project links and public cover images rather than full-resolution galleries. Additional Behance pages and project images remain to be collected.
+
+## Build and QA
+
 ```bash
 npm install
 npm run dev
 npm run build
 ```
 
-## Source
-Behance: https://www.behance.net/hadyosama2
-Contact: https://taplink.cc/hadyosamaph
+The production build has passed. Desktop and mobile layout, category filtering, project viewer, keyboard dismissal and mobile navigation have been exercised in browser QA. The remaining work is final content review, extended archive acquisition, and approval before public deployment.
+
+## Public sources
+
+- Behance: https://www.behance.net/hadyosama2
+- On-set stills: https://www.instagram.com/hadygraphy/
+- Live / events: https://www.instagram.com/hadygphy/
+- Lifestyle: https://www.instagram.com/dedography/
+- Enquiries: https://taplink.cc/hadyosamaph
