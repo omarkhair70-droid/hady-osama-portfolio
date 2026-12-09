@@ -137,7 +137,7 @@ function App() {
       <section className="work-section section-pad" id="work">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">A SELECTION OF RECENT WORK</span>
+            <span className="eyebrow">A SELECTION OF PROJECTS</span>
             <h2>Selected<br /><em>frames.</em></h2>
           </div>
           <p className="section-aside">A collection of people, places and moments — seen through Hady's lens.</p>
@@ -181,7 +181,7 @@ function App() {
       <section className="about-section" id="about">
         <div className="about-topline"><span>02 / ABOUT</span><span>THE PERSON BEHIND THE CAMERA</span></div>
         <div className="about-content">
-          <p className="about-quote">“A photograph should make you <em>feel</em> something before you understand why.”</p>
+          <p className="about-quote">A frame can hold more than a <em>moment.</em></p>
           <div className="about-description">
             <span className="eyebrow">HADY OSAMA — PHOTOGRAPHER</span>
             <p>Based in Giza, Egypt, Hady works across fashion, food, behind-the-scenes, events and wedding photography. His approach is rooted in authentic moments, expressive lighting and compositions that tell a story.</p>
@@ -223,7 +223,7 @@ function App() {
               <div className="modal-copy">
                 <span className="eyebrow">{selected.category.toUpperCase()} / {selected.number}</span>
                 <h3>{selected.title}</h3>
-                <p>The selected project gallery will be populated with Hady's approved photographs before launch.</p>
+                <p>Project photographs will be added once Hady's final image selection is approved.</p>
                 <a href={selected.href} target="_blank" rel="noreferrer" className="text-link">View project on Behance <ArrowUpRight size={16} /></a>
               </div>
             </motion.div>
