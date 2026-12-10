@@ -48,14 +48,14 @@ const storyProjects: Project[] = portfolio.stories.map(story => {
   const description = captions.flatMap(caption => caption.split(/\r?\n/)).map(line => line.trim())
     .find(line => line && line.toLowerCase() !== story.title.toLowerCase() && !line.startsWith("#") && parseCredits(line).length === 0) ?? "";
   return {
-    id: story.id, title: story.title, category: story.category, kind: "STORY",
+    id: story.id, title: story.title, category: story.category, kind: "STORY" as const,
     cover: story.cover || frames[0]?.src || "", frames, date: story.posts.find(post => post.date)?.date ?? null,
     description, credits: parseCredits(captions.join("\n")), sources: story.sourceUrls,
     account: story.account, postCount: story.postCount
   };
 }).filter(project => project.cover && project.frames.length);
 const behanceProjects: Project[] = portfolio.behanceProjects.filter(project => project.image).map(project => ({
-  id: "behance-" + project.slug, title: project.title, category: project.category, kind: "BEHANCE",
+  id: "behance-" + project.slug, title: project.title, category: project.category, kind: "BEHANCE" as const,
   cover: project.image as string, frames: [{ src: project.image as string, alt: project.title }],
   date: null, description: "The complete published project lives on the original Behance page.",
   credits: [], sources: [project.url], account: "BEHANCE", postCount: 1
@@ -272,7 +272,7 @@ function App() {
   const frameSource = frameIndex === 0 ? (activeProject?.cover ?? activeFrame?.src ?? "") : (activeFrame?.src ?? "");
   const sceneVariants = {
     initial: { opacity: 0, y: prefersReducedMotion ? 0 : 16 },
-    animate: { opacity: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.48, ease: [0.22, 1, 0.36, 1] } },
+    animate: { opacity: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.48, ease: "easeOut" } },
     exit: { opacity: 0, y: prefersReducedMotion ? 0 : -10, transition: { duration: prefersReducedMotion ? 0 : 0.22 } }
   };
 
