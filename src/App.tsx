@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, LazyMotion, m, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
@@ -252,10 +252,10 @@ function App() {
     const offset = rawOffset > filteredBehanceProjects.length / 2 ? rawOffset - filteredBehanceProjects.length : rawOffset;
     return { project, index, offset };
   }).filter(({ offset }) => Math.abs(offset) <= 2);
-  const moveProjectWall = (step: number) => {
+  const moveProjectWall = useCallback((step: number) => {
     const total = filteredBehanceProjects.length;
     if (total) setProjectWallIndex((current) => (current + step + total) % total);
-  };
+  }, [filteredBehanceProjects.length]);
 
   const discoveryStories = useMemo(() => discoveryFilter === "ALL" ? stories : stories.filter(story => story.category === discoveryFilter), [discoveryFilter]);
   const currentDiscovery = discoveryStories[discoveryIndex] || discoveryStories[0];
@@ -351,7 +351,7 @@ function App() {
       window.removeEventListener("keydown", onKeyDown);
       if (triggerElement?.isConnected) triggerElement.focus();
     };
-  }, [projectDetailOpen]);
+  }, [projectDetailOpen, moveProjectWall]);
 
   useEffect(() => {
     if (!projectIndexOpen) return;
