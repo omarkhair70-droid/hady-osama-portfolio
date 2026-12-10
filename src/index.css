@@ -1134,3 +1134,7 @@ html{scroll-padding-top:86px}
   .hero-animation-stack .signature-ribbon{height:clamp(190px,56vw,270px);padding:0}
   .hero-animation-stack .signature-frame{width:43vw;height:56vw;max-width:none;min-width:0;margin:0 0 0 -21.5vw}
 }
+
+/* V08 mobile duplicate theme toggle */
+
+@media(max-width:760px){.signature-theme-toggle{display:none}}
