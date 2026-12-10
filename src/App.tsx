@@ -158,9 +158,11 @@ function App() {
   const [behanceFilter, setBehanceFilter] = useState("ALL");
   const [viewer, setViewer] = useState<({ kind: "story"; item: Story } | { kind: "post"; item: Post }) | null>(null);
   const [viewerIndex, setViewerIndex] = useState(0);
-  const [heroIndex, setHeroIndex] = useState(0);
+  const [heroMode, setHeroMode] = useState<"RIBBON" | "MOSAIC">("RIBBON");
+  const [journeyLayout, setJourneyLayout] = useState<"WIDE" | "ALTERNATING">("WIDE");
+  const [projectWallIndex, setProjectWallIndex] = useState(0);
   const [workMode, setWorkMode] = useState<"VISUAL" | "INDEX">("VISUAL");
-  const [viewerMode, setViewerMode] = useState<"SEQUENCE" | "SHEET" | "EDITORIAL">("SEQUENCE");
+  const [viewerMode, setViewerMode] = useState<"SEQUENCE" | "JOURNEY" | "SHEET" | "EDITORIAL">("SEQUENCE");
   const [discoveryFilter, setDiscoveryFilter] = useState("ALL");
   const [discoveryIndex, setDiscoveryIndex] = useState(0);
   const discoveryRailRef = useRef<HTMLDivElement>(null);
@@ -183,8 +185,7 @@ function App() {
   const commercialProjects = ["exeed", "il-nilo", "coverage-hanimex"].map((slug) => behanceProjects.find((project) => project.slug === slug)).filter((project): project is BehanceProject => Boolean(project));
   const sportProjects = ["marathon-the-trifactory"].map((slug) => behanceProjects.find((project) => project.slug === slug)).filter((project): project is BehanceProject => Boolean(project));
 
-  const heroStories = orderedStories(["red-bull-marwan-pablo", "wear-your-feelings", "eslam-shendy", "breadfast-bts", "mr1-live", "lifestyle-billiards"]);
-  const heroStory = heroStories[heroIndex] || stories[0];
+  const heroStories = orderedStories(["red-bull-marwan-pablo", "wear-your-feelings", "eslam-shendy", "breadfast-bts", "mr1-live", "lifestyle-billiards", "arsenic-amira-adeeb", "event-portrait-dec-2026", "3ady-kan-kadab"]);
 
   const disciplineItems = [
     { label: "On Set & BTS", category: "ON SET", description: "Production stills, process and the world behind the frame.", cover: storyById("breadfast-bts")?.cover, count: posts.filter((post) => post.category === "ON SET").length },
@@ -206,6 +207,16 @@ function App() {
     () => behanceFilter === "ALL" ? behanceProjects : behanceProjects.filter((project) => project.category === behanceFilter),
     [behanceFilter],
   );
+  const activeWallProject = filteredBehanceProjects[projectWallIndex] ?? filteredBehanceProjects[0];
+  const projectWallCards = filteredBehanceProjects.map((project, index) => {
+    const rawOffset = (index - projectWallIndex + filteredBehanceProjects.length) % filteredBehanceProjects.length;
+    const offset = rawOffset > filteredBehanceProjects.length / 2 ? rawOffset - filteredBehanceProjects.length : rawOffset;
+    return { project, index, offset };
+  }).filter(({ offset }) => Math.abs(offset) <= 2);
+  const moveProjectWall = (step: number) => {
+    const total = filteredBehanceProjects.length;
+    if (total) setProjectWallIndex((current) => (current + step + total) % total);
+  };
 
   const discoveryStories = useMemo(() => discoveryFilter === "ALL" ? stories : stories.filter(story => story.category === discoveryFilter), [discoveryFilter]);
   const currentDiscovery = discoveryStories[discoveryIndex] || discoveryStories[0];
@@ -276,6 +287,7 @@ function App() {
     return () => { window.removeEventListener("popstate", syncProject); window.removeEventListener("hashchange", syncProject); };
   }, []);
   useEffect(() => { discoveryRailRef.current?.scrollTo({ left: 0, behavior: "instant" }); setDiscoveryIndex(0); }, [discoveryFilter]);
+  useEffect(() => { setProjectWallIndex(0); }, [behanceFilter]);
 
 
   useEffect(() => {
@@ -505,20 +517,56 @@ function App() {
       </AnimatePresence>
 
       <main id="main-content" className="site-main">
-        <section className="hero-section" id="top">
-          <div className="hero-topline"><span>INDEPENDENT PHOTOGRAPHER / CAIRO</span><span className="hero-location">{portfolio.availability}</span></div>
-          <div className="hero-composition">
-            <div className="hero-image-stage">
-              {heroStory && <AnimatePresence mode="wait" initial={false}><motion.button key={heroStory.id} className="hero-artwork" onClick={() => openStory(heroStory)} aria-label={"Open " + heroStory.title} initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: prefersReducedMotion ? 0 : .32 }}><img src={heroStory.cover || heroStory.media[0].src} alt={heroStory.title} fetchPriority="high" /><span className="hero-artwork-link">VIEW PROJECT <ArrowUpRight size={16} /></span></motion.button></AnimatePresence>}
-            </div>
-            <div className="hero-copy">
-              <span className="hero-overline">HADY OSAMA / SELECTED WORK</span>
-              <h1>Hady<br /><em>Osama.</em></h1>
-              <p>Photography across the set, the stage and the spaces in between.</p>
-              <a className="hero-cta" href="#disciplines">EXPLORE THE WORK <ArrowDown size={16} /></a>
+        <section className={"signature-hero hero-animation-" + heroMode.toLowerCase()} id="top">
+          <span className="signature-corner corner-top-left" aria-hidden="true" />
+          <span className="signature-corner corner-top-right" aria-hidden="true" />
+          <span className="signature-corner corner-bottom-left" aria-hidden="true" />
+          <span className="signature-corner corner-bottom-right" aria-hidden="true" />
+          <header className="signature-header">
+            <a className="signature-monogram" href="#top" aria-label="Hady Osama home">H</a>
+            <nav aria-label="Signature navigation">
+              <a href="#discover">INDEX</a><span>/</span><a href="#info">ABOUT</a><span>/</span><a href="#contact">CONTACT</a>
+            </nav>
+            <span className="signature-year">(O)</span>
+          </header>
+          <div className="signature-animation-control">
+            <button onClick={() => setHeroMode((mode) => mode === "RIBBON" ? "MOSAIC" : "RIBBON")} aria-label="Change image animation">
+              CHANGE ANIMATION <span>{heroMode === "RIBBON" ? "01" : "02"}</span>
+            </button>
+          </div>
+          <div className="signature-stage" aria-label="Selected photographic stories">
+            <div className="signature-ribbon">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {heroStories.map((story,index) => (
+                  <motion.button
+                    layout
+                    key={story.id}
+                    className="signature-frame"
+                    onClick={() => openStory(story)}
+                    aria-label={"Open " + story.title}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: .96 }}
+                    animate={{
+                      opacity: 1,
+                      y: heroMode === "RIBBON" ? (index % 2 ? 7 : -7) : ((index % 3) - 1) * 18,
+                      rotate: heroMode === "RIBBON" ? 0 : (index % 2 ? 3 : -3),
+                      scale: heroMode === "RIBBON" ? 1 : (index === 4 ? 1.04 : .94),
+                    }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -16, scale: .94 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : .48, delay: prefersReducedMotion ? 0 : index * .025, layout: { duration: prefersReducedMotion ? 0 : .42 } }}
+                  >
+                    <img src={story.cover || story.media[0].src} alt={story.title} loading={index < 5 ? "eager" : "lazy"} decoding="async" />
+                    <span>{String(index + 1).padStart(2,"0")}</span>
+                    <b>{story.title}</b>
+                  </motion.button>
+                ))}
+              </AnimatePresence>
             </div>
           </div>
-          <div className="hero-selector"><div className="hero-selected" aria-live="polite"><span>{String(heroIndex+1).padStart(2,"0")} / {String(heroStories.length).padStart(2,"0")}</span><b>{heroStory?.title}</b></div><div className="hero-thumbs" aria-label="Selected projects">{heroStories.map((story,i)=><button key={story.id} onClick={()=>setHeroIndex(i)} aria-pressed={heroIndex===i} aria-label={"Preview "+story.title}><img src={story.cover || story.media[0].src} alt="" /><span>{String(i+1).padStart(2,"0")}</span></button>)}</div><div className="hero-arrows"><button onClick={()=>setHeroIndex((i)=>(i-1+heroStories.length)%heroStories.length)} aria-label="Previous selected project"><ArrowLeft size={18}/></button><button onClick={()=>setHeroIndex((i)=>(i+1)%heroStories.length)} aria-label="Next selected project"><ArrowRight size={18}/></button></div></div>
+          <footer className="signature-footer">
+            <p>Capturing moments, one frame<br/>at a time. Explore Hady's work.</p>
+            <div className="signature-wordmark"><h1>Hady <em>Osama.</em></h1><span>PHOTOGRAPHY / CAIRO / EGYPT</span></div>
+            <div className="signature-index"><span>{String(heroStories.length).padStart(2,"0")} SELECTED STORIES</span><div>{heroStories.map((story,index)=><i key={story.id} className={index === 4 ? "active" : ""}/>)}</div></div>
+          </footer>
         </section>
 
         <section className="discovery-section" id="discover">
@@ -688,13 +736,39 @@ function App() {
         </section>
 
         <section className="behance-section" id="behance">
-          <div className="behance-heading">
-            <div>
-              <span className="section-eyebrow">SELECTED PROJECTS / BEHANCE</span>
-              <h2>Project<br /><em>archive.</em></h2>
-            </div>
-            <a href={portfolio.behanceProfile} target="_blank" rel="noreferrer">OPEN FULL BEHANCE <ArrowUpRight size={15} /></a>
+          <div className="project-wall-topline">
+            <span>SELECTED PROJECTS / BEHANCE</span>
+            <a href={portfolio.behanceProfile} target="_blank" rel="noreferrer">OPEN FULL BEHANCE <ArrowUpRight size={15}/></a>
           </div>
+          <div className="project-wall-stage">
+            <div className="project-wall-cards" aria-label="Select a project">
+              {projectWallCards.map(({project,index,offset}) => (
+                <button
+                  key={project.slug}
+                  className={"project-wall-card deck-offset-" + offset + (offset === 0 ? " is-active" : "")}
+                  onClick={() => setProjectWallIndex(index)}
+                  aria-pressed={offset === 0}
+                  aria-label={"Select " + project.title}
+                >
+                  {project.image && <img src={project.image} alt={project.title} loading="lazy" decoding="async"/>}
+                  <span>{project.category}</span>
+                </button>
+              ))}
+            </div>
+            <h2 className="project-wall-title">All <em>Projects</em></h2>
+            <span className="project-wall-instruction">SELECT A FRAME TO EXPLORE</span>
+            <div className="project-wall-menu"><span>HADY OSAMA / PROJECT INDEX</span><span>{String(projectWallIndex+1).padStart(2,"0")} / {String(filteredBehanceProjects.length).padStart(2,"0")}</span></div>
+          </div>
+          {activeWallProject && (
+            <div className="project-wall-caption">
+              <div><span>{activeWallProject.category} / {activeWallProject.source === "Behance project cover" ? "BEHANCE PROJECT" : "RELATED FRAME"}</span><h3>{activeWallProject.title}</h3></div>
+              <div className="project-wall-controls">
+                <button onClick={() => moveProjectWall(-1)} aria-label="Previous project"><ArrowLeft size={18}/></button>
+                <button onClick={() => moveProjectWall(1)} aria-label="Next project"><ArrowRight size={18}/></button>
+                <a href={activeWallProject.url} target="_blank" rel="noreferrer">OPEN PROJECT <ArrowUpRight size={16}/></a>
+              </div>
+            </div>
+          )}
           <div className="behance-toolbar">
             <span>PROJECT INDEX / {String(filteredBehanceProjects.length).padStart(2, "0")} PROJECTS</span>
             <div className="behance-filters" role="group" aria-label="Filter Behance projects">
@@ -783,9 +857,9 @@ function App() {
                 <span>HADY OSAMA / {categoryLabel(viewerCategory)} / {String(viewerIndex + 1).padStart(2, "0")} — {String(viewerImages.length).padStart(2, "0")}</span>
                 <button ref={viewerCloseRef} className="viewer-close" onClick={closeViewer} aria-label="Close sequence"><X size={20} /></button>
               </div>
-              <div className="viewer-mode-bar"><div role="group" aria-label="Project viewing mode">{(["SEQUENCE","EDITORIAL","SHEET"] as const).map(mode=><button key={mode} aria-pressed={viewerMode===mode} onClick={()=>setViewerMode(mode)}>{mode==="SHEET"?"CONTACT SHEET":mode}</button>)}</div><span>{viewerTitle}</span></div>
+              <div className="viewer-mode-bar"><div role="group" aria-label="Project viewing mode">{(["SEQUENCE","JOURNEY","EDITORIAL","SHEET"] as const).map(mode=><button key={mode} aria-pressed={viewerMode===mode} onClick={()=>setViewerMode(mode)}>{mode==="SHEET"?"CONTACT SHEET":mode}</button>)}</div><span>{viewerTitle}</span></div>
               <div className="viewer-main">
-                {viewerMode === "EDITORIAL" ? <div className="viewer-editorial" key={viewer?.item.id}><div className="editorial-opening"><span>{categoryLabel(viewerCategory)} / {dateLabel(viewerDate)}</span><h3>{viewerTitle}</h3></div>{viewerImages.map((media,index)=><figure className={"editorial-frame editorial-frame-"+(index%3)} key={media.src}><img src={media.src} alt={media.alt || viewerTitle} loading="lazy"/><figcaption>FRAME {String(index+1).padStart(2,"0")} / {String(viewerImages.length).padStart(2,"0")}</figcaption></figure>)}{nextStory && <button className="editorial-next" onClick={()=>switchStory(nextStory)}><span>CONTINUE TO NEXT PROJECT <ArrowUpRight size={20}/></span><img src={nextStory.cover || nextStory.media[0].src} alt=""/><b>{nextStory.title}</b></button>}</div> : viewerMode === "SHEET" ? <div className="viewer-contact-sheet" aria-label="All project frames">{viewerImages.map((media,index)=><button key={media.src} onClick={()=>{setViewerIndex(index);setViewerMode("SEQUENCE");}} aria-label={"Open frame "+(index+1)}><img src={media.src} alt={media.alt || viewerTitle} loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div> : <div className="viewer-image">
+                {viewerMode === "JOURNEY" ? <div className={"viewer-journey journey-" + journeyLayout.toLowerCase()} key={viewer?.item.id}><div className="journey-opening"><span>PROJECT JOURNEY / {categoryLabel(viewerCategory)}</span><h3>{viewerTitle}</h3></div>{viewerImages.map((media,index)=><figure className="journey-frame" key={media.src}><img src={media.src} alt={media.alt || viewerTitle} loading={index===0?"eager":"lazy"}/><figcaption>{String(index+1).padStart(2,"0")} / {String(viewerImages.length).padStart(2,"0")}</figcaption></figure>)}<div className="journey-dock"><button onClick={()=>previousStory && switchStory(previousStory)} disabled={!previousStory}><ArrowLeft size={16}/><span>PREVIOUS</span></button><div className="journey-category"><small>CATEGORY</small><b>{categoryLabel(viewerCategory)}</b></div><button onClick={()=>setJourneyLayout(layout=>layout==="WIDE"?"ALTERNATING":"WIDE")}><span>LAYOUT / {journeyLayout}</span></button><button onClick={()=>nextStory && switchStory(nextStory)} disabled={!nextStory}><span>NEXT</span><ArrowRight size={16}/></button></div></div> : viewerMode === "EDITORIAL" ? <div className="viewer-editorial" key={viewer?.item.id}><div className="editorial-opening"><span>{categoryLabel(viewerCategory)} / {dateLabel(viewerDate)}</span><h3>{viewerTitle}</h3></div>{viewerImages.map((media,index)=><figure className={"editorial-frame editorial-frame-"+(index%3)} key={media.src}><img src={media.src} alt={media.alt || viewerTitle} loading="lazy"/><figcaption>FRAME {String(index+1).padStart(2,"0")} / {String(viewerImages.length).padStart(2,"0")}</figcaption></figure>)}{nextStory && <button className="editorial-next" onClick={()=>switchStory(nextStory)}><span>CONTINUE TO NEXT PROJECT <ArrowUpRight size={20}/></span><img src={nextStory.cover || nextStory.media[0].src} alt=""/><b>{nextStory.title}</b></button>}</div> : viewerMode === "SHEET" ? <div className="viewer-contact-sheet" aria-label="All project frames">{viewerImages.map((media,index)=><button key={media.src} onClick={()=>{setViewerIndex(index);setViewerMode("SEQUENCE");}} aria-label={"Open frame "+(index+1)}><img src={media.src} alt={media.alt || viewerTitle} loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div> : <div className="viewer-image">
                   <AnimatePresence mode="wait" initial={false}>{viewerImages[viewerIndex] && <motion.img key={viewerImages[viewerIndex].src} src={viewerImages[viewerIndex].src} alt={viewerImages[viewerIndex].alt || viewerTitle} initial={prefersReducedMotion ? false : {opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:prefersReducedMotion?0:.18}}/>}</AnimatePresence>
                   {viewerImages.length > 1 && (
                     <>
