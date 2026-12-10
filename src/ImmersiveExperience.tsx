@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { flushSync } from "react-dom";
 import "./journey.css";
+import LivingSpace from "./LivingSpace";
 import rawPortfolio from "./data/portfolio.json";
 
 type Media = { src: string; alt?: string; width?: number; height?: number };
@@ -101,6 +102,7 @@ const reduced=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function App(){
   const [route,setRoute]=useState(location.hash.slice(1)||"home");
   const [realm,setRealm]=useState(0);
+  const [spaceSelection,setSpaceSelection]=useState<Record<string,string>>({});
   const [filter,setFilter]=useState("ALL");
   const [archiveMode,setArchiveMode]=useState<ArchiveMode>("wall");
   const [view,setView]=useState<View>("sequence");
@@ -283,8 +285,8 @@ function App(){
       <section className="j-home-selection"><div className="j-section-heading"><span>01 / SELECTED WORK</span><h2>Look closer.</h2><button onClick={()=>go("archive")}>Complete archive <ArrowUpRight size={18}/></button></div>{archive(projects.slice(0,6))}</section>
     </>}
     {(page==="world"||page==="archive")&&<>
-      <section className="j-collection-head"><span>{page==="world"?"WORLD / "+number(worldIndex+1):"THE PHOTOGRAPHIC ARCHIVE"}</span><h1>{page==="world"?selectedRealm.name:"All work"}<i>.</i></h1><p>{page==="world"?selectedRealm.sub:"A collection of moments, people and places."}</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>
-      <div className="j-filter"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setRibbonIndex(0);ribbon.current?.scrollTo({left:0,behavior:"instant"})}}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>{setArchiveMode("wall");setRibbonIndex(0)}}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>{setArchiveMode("index");setRibbonIndex(0)}}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>{setArchiveMode("ribbon");setRibbonIndex(0)}}>Filmstrip</button></div></div>
+      {page==="world"&&worldIndex>=0?<LivingSpace key={route} world={routeValue} items={worldProjects} activeId={spaceSelection[routeValue]||selectedRealm.cover} onSelect={id=>setSpaceSelection(old=>({...old,[routeValue]:id}))} onOpen={open} onArchive={()=>document.getElementById("collection-index")?.scrollIntoView({behavior:reduced()?"instant":"smooth"})} label={labelFor}/>:<section className="j-collection-head"><span>THE PHOTOGRAPHIC ARCHIVE</span><h1>All work<i>.</i></h1><p>A collection of moments, people and places.</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>}
+      <div className="j-filter" id="collection-index"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setRibbonIndex(0);ribbon.current?.scrollTo({left:0,behavior:"instant"})}}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>{setArchiveMode("wall");setRibbonIndex(0)}}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>{setArchiveMode("index");setRibbonIndex(0)}}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>{setArchiveMode("ribbon");setRibbonIndex(0)}}>Filmstrip</button></div></div>
       <div className="j-count">{number(filtered.length)} PROJECTS / SELECT TO ENTER</div>{archiveMode==="ribbon"?<section className="j-filmstrip"><div className="j-filmstrip-track" ref={ribbon} onScroll={e=>{const el=e.currentTarget;const children=Array.from(el.children) as HTMLElement[];let nearest=0;let min=Infinity;children.forEach((n,i)=>{const d=Math.abs(n.offsetLeft+n.offsetWidth/2-el.scrollLeft-el.clientWidth/2);if(d<min){min=d;nearest=i}});setRibbonIndex(nearest)}}>{filtered.map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} aria-label={"Open "+p.title}>{image(p)}<span>{number(i+1)} / {p.title}</span></button>)}</div><div className="j-film-controls"><button onClick={()=>moveRibbon(-1)} aria-label="Previous projects"><ArrowLeft/></button><span>{number(Math.min(ribbonIndex+1,filtered.length))} / {number(filtered.length)}<strong>{filtered[ribbonIndex]?.title}</strong></span><button onClick={()=>moveRibbon(1)} aria-label="Next projects"><ArrowRight/></button></div></section>:archive(filtered)}
       <section className="j-world-links"><span>KEEP EXPLORING</span>{realms.map((r,i)=><button key={r.name} onClick={()=>enter(i)}>{r.name}<ArrowUpRight/></button>)}</section>
     </>}
