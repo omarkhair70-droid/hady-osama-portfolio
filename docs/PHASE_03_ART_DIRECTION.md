@@ -15,8 +15,8 @@ The references inform interaction principles and presentation quality only. No e
 The current public sample contains 35 posts, 73 unique Instagram image frames, 72 dimension-validated stills after excluding one zero-dimension media placeholder, 26 grouped stories and 12 first-page Behance project entries. The first 35 posts are not a complete historical archive.
 
 ### Homepage hero
-- Main image: `red-bull-marwan-pablo` — `/assets/instagram/hadygraphy/DZc8XJkDKJa-01.jpg`.
-- Secondary portrait: `eslam-shendy` — `/assets/instagram/dedography/DgtCSHeCBNy-01.jpg`.
+- Main image: `red-bull-marwan-pablo` — `/assets/instagram/hadygraphy/DZc8XJkDKJa-01.webp`.
+- Secondary portrait: `eslam-shendy` — `/assets/instagram/dedography/DgtCSHeCBNy-01.webp`.
 - Purpose: introduce both sides of the practice: production/live work and subject-led portraiture.
 - Avoid text over the subject's face or the key action.
 
@@ -24,14 +24,14 @@ The current public sample contains 35 posts, 73 unique Instagram image frames, 7
 
 | Discipline | Canonical content | Curated cover asset | Art direction |
 |---|---|---|---|
-| On Set & BTS | `breadfast-bts`, `haier-bts`, `arsenic-amira-adeeb`, `3ady-kan-kadab` | `/assets/instagram/hadygraphy/DZDUEWHDIcT-01.jpg` | Cinematic, layered, warm practical light, visible production context |
-| Live Music | `mr1-live`, `marwan-pablo-live`, `disco-misr-live`, `karim-osama-alexandria`, `red-bull-marwan-pablo` | `/assets/instagram/hadygphy/Dffgt1qjE2F-01.jpg` | High contrast, saturated stage light, movement and crowd energy |
-| Events & Performance | `event-portrait-dec-2026`, `event-group-portraits`, `vodafone-business-event` | `/assets/instagram/hadygphy/Dgfv_TbEaQY-01.jpg` | Documentary warmth, room atmosphere, details and people |
-| Portraits & People | `eslam-shendy`, `artist-portrait-dec-2026`, `portrait-dec-03-2026`, `portrait-dec-01-2026`, `samar-gaber`, `red-flag-premiere` | `/assets/instagram/dedography/DgtCSHeCBNy-01.jpg` | Character-led, quiet, expressive, subject-first |
-| Fashion & Beauty | `wear-your-feelings`, `hanady-ali-halloween`, `sarah-el-seoudi`, `fashion-editorial-nov-29`, `fashion-editorial-nov-09`, `fashion-editorial-nov-07` | `/assets/instagram/dedography/Dfz0eUOiFgo-01.jpg` | Editorial, silhouette, styling, negative space and sequence |
-| Lifestyle | `lifestyle-billiards` | `/assets/instagram/dedography/DffJG1UipS2-01.jpg` | Observational, intimate, atmospheric, quieter pacing |
-| Commercial & Brand | Behance `exeed`, `il-nilo`, `coverage-hanimex` | `/assets/behance/exeed.jpg` | Clear product/brand context, confident crop, concise metadata |
-| Sport & Movement | Behance `marathon-the-trifactory` | `/assets/behance/marathon-the-trifactory.jpg` | Movement, scale, participation and event context |
+| On Set & BTS | `breadfast-bts`, `haier-bts`, `arsenic-amira-adeeb`, `3ady-kan-kadab` | `/assets/instagram/hadygraphy/DZDUEWHDIcT-01.webp` | Cinematic, layered, warm practical light, visible production context |
+| Live Music | `mr1-live`, `marwan-pablo-live`, `disco-misr-live`, `karim-osama-alexandria`, `red-bull-marwan-pablo` | `/assets/instagram/hadygphy/Dffgt1qjE2F-01.webp` | High contrast, saturated stage light, movement and crowd energy |
+| Events & Performance | `event-portrait-dec-2026`, `event-group-portraits`, `vodafone-business-event` | `/assets/instagram/hadygphy/Dgfv_TbEaQY-01.webp` | Documentary warmth, room atmosphere, details and people |
+| Portraits & People | `eslam-shendy`, `artist-portrait-dec-2026`, `portrait-dec-03-2026`, `portrait-dec-01-2026`, `samar-gaber`, `red-flag-premiere` | `/assets/instagram/dedography/DgtCSHeCBNy-01.webp` | Character-led, quiet, expressive, subject-first |
+| Fashion & Beauty | `wear-your-feelings`, `hanady-ali-halloween`, `sarah-el-seoudi`, `fashion-editorial-nov-29`, `fashion-editorial-nov-09`, `fashion-editorial-nov-07` | `/assets/instagram/dedography/Dfz0eUOiFgo-01.webp` | Editorial, silhouette, styling, negative space and sequence |
+| Lifestyle | `lifestyle-billiards` | `/assets/instagram/dedography/DffJG1UipS2-01.webp` | Observational, intimate, atmospheric, quieter pacing |
+| Commercial & Brand | Behance `exeed`, `il-nilo`, `coverage-hanimex` | `/assets/behance/exeed.webp` | Clear product/brand context, confident crop, concise metadata |
+| Sport & Movement | Behance `marathon-the-trifactory` | `/assets/behance/marathon-the-trifactory.webp` | Movement, scale, participation and event context |
 
 The image choices above are initial curation decisions based on the current contact sheets and local asset manifest. Final hero crops must be reviewed in the browser at desktop and mobile sizes before production.
 
@@ -155,12 +155,14 @@ The surface changes must remain part of one identity; do not create eight unrela
 ## 6. Image quality and performance
 
 - Remove media with missing/zero width or height from visible sequences.
-- Use the original local files; no hotlinked Instagram CDN images.
+- Use local files; no hotlinked Instagram CDN images.
+- Use the 37 optimized WebP cover derivatives for hero, chapter and Behance-card display; keep source JPEGs for full-resolution originals and archival integrity.
 - Hero image eager-loads; all below-the-fold images lazy-load.
+- Selected story and Behance covers use 37 WebP display derivatives (about 4.94 MB total), averaging 65% smaller than their JPEG originals; canonical JPEGs remain in the project for full-resolution sequences.
 - Provide width/height or aspect ratio to avoid layout shift.
 - Use `object-fit: cover` for designed thumbnails only; viewer displays the whole source frame.
 - Review every selected cover at 1440px, 768px and 390px.
-- Create responsive WebP/AVIF derivatives only if the build pipeline can preserve the source originals and quality.
+- Do not add further responsive WebP/AVIF variants unless the build pipeline can preserve the source originals and demonstrate a meaningful quality/performance gain beyond the 37 validated WebP covers already in use.
 - Keep the original files as canonical assets.
 - Track broken images and network failures in browser QA.
 
@@ -195,6 +197,7 @@ The surface changes must remain part of one identity; do not create eight unrela
 - [x] Behance index is a responsive grid and remains filterable.
 - [x] Viewer shows source-backed production credits where available.
 - [x] Invalid zero-dimension media is excluded from all visible galleries.
+- [x] Selected hero, chapter and Behance cover assets use optimized WebP derivatives while retaining JPEG originals.
 - [ ] Desktop, tablet and mobile crop review is complete for every curated cover and chapter image.
 - [ ] Reduced motion, keyboard operation, sound defaults and focus states are verified in a dedicated accessibility pass.
 - [x] Production build passes.

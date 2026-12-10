@@ -16,11 +16,11 @@ See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the original visual direc
 
 - 35 posts currently visible on the three public Instagram profile grids.
 - 73 unique Instagram image frames captured as local assets (30.90 MB); 72 dimension-validated stills are eligible for display and one zero-dimension media placeholder is excluded.
+- 84 canonical JPEG image assets (Instagram frames + Behance covers), approximately 31.65 MB, plus 37 unique optimized WebP cover derivatives (approximately 4.94 MB). The selected cover derivatives are 65% smaller than their JPEG originals; all source JPEGs are preserved for full-resolution sequences.
 - 26 grouped stories across on-set stills, live music, events, portraits, fashion and lifestyle.
 - 8 discipline entry points: On Set & BTS, Live Music, Events & Performance, Portraits & People, Fashion & Beauty, Lifestyle, Commercial & Brand, and Sport & Movement.
 - 6 distinct narrative chapters (On Set, Live Music, Events, Portraits, Fashion and Lifestyle), a 35-post archive with List/Grid views and discipline filters, and a separately filterable responsive Behance project grid.
 - 12 first-page Behance project entries: 11 original public cover images and one clearly labelled related Instagram frame for Party MR1, whose Behance cover could not be retrieved in this session.
-- 84 local image files total (Instagram frames + Behance covers), approximately 31.65 MB.
 
 The site uses local image assets rather than hotlinked Instagram CDN URLs. Food & Drink and Weddings remain pending until Hady supplies enough original work to support dedicated galleries. External award winners are research references only; their awards and photographs are not presented as Hady's.
 

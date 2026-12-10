@@ -11,7 +11,7 @@ Audit date: 10 December 2026
 
 Instagram extraction total: 35 posts, 73 unique image files, 30.90 MB.
 Behance covers: 11 files, 0.75 MB.
-Combined local image library: 84 files, 31.65 MB.
+Canonical local image library: 84 source JPEG files, 31.65 MB. In addition, 37 unique WebP cover derivatives (4.94 MB) are used for hero, chapter and Behance-card display; this reduces selected-cover transfer size by approximately 65% while preserving all JPEG originals.
 
 ## Instagram access boundary
 
@@ -48,7 +48,7 @@ These are retained as retrieval leads only. The profile's next-page route and in
 
 The site now has eight discipline entry points: On Set & BTS, Live Music, Events & Performance, Portraits & People, Fashion & Beauty, Lifestyle, Commercial & Brand, and Sport & Movement. Six separate editorial chapters cover On Set, Live Music, Events, Portraits, Fashion and Lifestyle. Commercial and Sport remain discoverable through the Behance project index until the original archive supports deeper galleries.
 
-The Instagram archive now has List and Grid modes, category filters, a full-screen viewer, keyboard navigation and source-backed production-credit extraction. The Behance project archive is a responsive grid with independent category filters. Invalid zero-dimension media is excluded from rendered galleries: 73 image files were captured, 72 stills pass dimension validation, and one zero-dimension placeholder is not displayed.
+The Instagram archive now has List and Grid modes, category filters, a full-screen viewer, keyboard navigation and source-backed production-credit extraction. The Behance project archive is a responsive grid with independent category filters. Invalid zero-dimension media is excluded from rendered galleries: 73 image files were captured, 72 stills pass dimension validation, and one zero-dimension placeholder is not displayed. Thirty-seven selected story and Behance covers use WebP derivatives (about 4.94 MB total), approximately 65% smaller than their JPEG originals; canonical JPEGs are retained for full-resolution sequences.
 
 The AOP, IPA, Sony World Photography Awards, Abbey Road Music Photography Awards and World Food Photography Awards research is documented in `docs/PHOTOGRAPHY_BENCHMARK.md`. Award-winning website research, exact award tiers and live site analysis are documented in `docs/PHASE_03_WEB_AWARDS_RESEARCH.md`. The curation map, discipline art direction and Phase 03 acceptance criteria are in `docs/PHASE_03_ART_DIRECTION.md`. These awards and external photographers remain internal benchmarks only; the public site does not attribute their work, clients or awards to Hady.
 

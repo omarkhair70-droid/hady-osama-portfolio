@@ -65,7 +65,7 @@ const categories = ["ALL", "ON SET", "LIVE", "EVENTS", "PEOPLE", "FASHION", "LIF
 const validMedia = (media: MediaItem[]) => media.filter((item) => (item.width ?? 1) > 0 && (item.height ?? 1) > 0);
 const stories: Story[] = portfolio.stories.map((story): Story => {
   const media = validMedia(story.media);
-  const cover = story.cover && media.some((item) => item.src === story.cover) ? story.cover : media[0]?.src ?? null;
+  const cover = story.cover || media[0]?.src || null;
   return { ...story, media, cover };
 }).filter((story) => story.media.length > 0);
 const posts: Post[] = portfolio.posts.map((post): Post => ({ ...post, media: validMedia(post.media) })).filter((post) => post.media.length > 0);
@@ -127,7 +127,7 @@ function ImageFrame({
 }) {
   return (
     <div className={`image-frame ${className}`}>
-      <img src={src} alt={alt} loading={priority ? "eager" : "lazy"} />
+      <img src={src} alt={alt} loading={priority ? "eager" : "lazy"} decoding="async" fetchPriority={priority ? "high" : "auto"} />
       <span className="image-frame-grain" aria-hidden="true" />
     </div>
   );
@@ -541,7 +541,7 @@ function App() {
             {filteredBehanceProjects.map((project, index) => (
               <a className="behance-project" href={project.url} target="_blank" rel="noreferrer" key={project.slug}>
                 <div className="behance-project-image">
-                  {project.image && <img src={project.image} alt={project.title} loading="eager" />}
+                  {project.image && <img src={project.image} alt={project.title} loading="lazy" decoding="async" />}
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <ArrowUpRight size={17} />
                 </div>
