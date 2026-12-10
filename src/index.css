@@ -824,6 +824,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-o
   display: flex;
   flex-direction: column;
   min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
   padding: clamp(24px, 3.2vw, 52px) clamp(20px, 2.8vw, 42px) 20px;
   border-right: 1px solid var(--line);
 }
@@ -1107,7 +1110,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-o
   .fashion-study-counter { font-size: 7px; }
   .fashion-study-close { width: 36px; height: 36px; }
   .fashion-study-body { display: flex; flex-direction: column; min-height: 0; }
-  .fashion-study-index { flex: 0 0 auto; padding: 17px 17px 10px; border-right: 0; }
+  .fashion-study-index { flex: 0 0 auto; overflow: visible; padding: 17px 17px 10px; border-right: 0; }
   .fashion-study-index h1 { margin: 9px 0 8px; font-size: 42px; }
   .fashion-study-intro { display: none; }
   .fashion-study-story-nav { flex-direction: row; gap: 8px; margin-top: 10px; overflow-x: auto; border-top: 0; }
