@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, LazyMotion, m, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
@@ -53,6 +53,14 @@ type BehanceProject = {
 };
 
 const loadMotionFeatures = () => import("./motion-features").then((module) => module.default);
+const mobileMediaQuery = "(max-width: 760px)";
+const subscribeMobileViewport = (callback: () => void) => {
+  const media = window.matchMedia(mobileMediaQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+};
+const getMobileViewportSnapshot = () => window.matchMedia(mobileMediaQuery).matches;
+const getMobileViewportServerSnapshot = () => false;
 
 const portfolio = portfolioData as {
   profiles: { handle: string; label: string; category: string; description: string; url: string }[];
@@ -153,7 +161,7 @@ function ImageFrame({
 
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const isMobileViewport = useSyncExternalStore(subscribeMobileViewport, getMobileViewportSnapshot, getMobileViewportServerSnapshot);
   const [activeSection, setActiveSection] = useState("disciplines");
   const readingProgressRef = useRef<HTMLDivElement>(null);
   const [archiveFilter, setArchiveFilter] = useState("ALL");
@@ -317,20 +325,12 @@ function App() {
     window.addEventListener("hashchange", syncProject);
     return () => { window.removeEventListener("popstate", syncProject); window.removeEventListener("hashchange", syncProject); };
   }, []);
-  useEffect(() => { discoveryRailRef.current?.scrollTo({ left: 0, behavior: "instant" }); setDiscoveryIndex(0); }, [discoveryFilter]);
-  useEffect(() => { setProjectWallIndex(0); }, [behanceFilter]);
 
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 760px)");
-    const update = () => setIsMobileViewport(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     if (!projectDetailOpen) return;
     const previousOverflow = document.body.style.overflow;
+    const triggerElement = projectDetailTriggerRef.current;
     document.body.style.overflow = "hidden";
     projectDetailCloseRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
@@ -349,13 +349,14 @@ function App() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
-      if (projectDetailTriggerRef.current?.isConnected) projectDetailTriggerRef.current.focus();
+      if (triggerElement?.isConnected) triggerElement.focus();
     };
   }, [projectDetailOpen]);
 
   useEffect(() => {
     if (!projectIndexOpen) return;
     const previousOverflow = document.body.style.overflow;
+    const triggerElement = projectIndexTriggerRef.current;
     document.body.style.overflow = "hidden";
     projectIndexCloseRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
@@ -372,7 +373,7 @@ function App() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
-      if (projectIndexTriggerRef.current?.isConnected) projectIndexTriggerRef.current.focus();
+      if (triggerElement?.isConnected) triggerElement.focus();
     };
   }, [projectIndexOpen]);
 
@@ -664,7 +665,7 @@ function App() {
         <section className="discovery-section" id="discover">
           <div className="discovery-top"><span>THE PHOTOGRAPHIC INDEX / 01</span><a href="#disciplines">ALL DISCIPLINES <ArrowDown size={15}/></a></div>
           <div className="discovery-heading"><h2>Follow<br/>the <em>frame.</em></h2><p>Move through the work. A collection of separate photographic stories, each with its own sequence and original context.</p></div>
-          <div className="discovery-filters" role="group" aria-label="Explore by discipline">{categories.map(category => <button key={category} aria-pressed={discoveryFilter===category} onClick={()=>setDiscoveryFilter(category)}>{category==="ALL"?"ALL STORIES":categoryLabel(category)}</button>)}</div>
+          <div className="discovery-filters" role="group" aria-label="Explore by discipline">{categories.map(category => <button key={category} aria-pressed={discoveryFilter===category} onClick={()=>{setDiscoveryFilter(category);setDiscoveryIndex(0);discoveryRailRef.current?.scrollTo({left:0,behavior:"instant"});}}>{category==="ALL"?"ALL STORIES":categoryLabel(category)}</button>)}</div>
           <div ref={discoveryRailRef} className="discovery-rail" onScroll={updateDiscovery} aria-label="Photographic stories">
             {discoveryStories.map((story,index)=><m.button layout key={story.id} className="discovery-card" onClick={()=>openStory(story)} aria-label={"Open "+story.title} initial={prefersReducedMotion?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} whileHover={prefersReducedMotion?undefined:{y:-7}} transition={{duration:prefersReducedMotion?0:.5,delay:prefersReducedMotion?0:(index%4)*.04}}><div className="discovery-photo"><img src={story.cover || story.media[0].src} alt={story.title} loading="lazy" decoding="async"/><span className="discovery-number">{String(index+1).padStart(2,"0")}</span><span className="discovery-open"><ArrowUpRight size={22}/></span></div><div className="discovery-caption"><small>{categoryLabel(story.category)} / {story.media.length} FRAMES</small><h3>{story.title}</h3></div></m.button>)}
           </div>
@@ -938,7 +939,7 @@ function App() {
             <span>PROJECT INDEX / {String(filteredBehanceProjects.length).padStart(2, "0")} PROJECTS</span>
             <div className="behance-filters" role="group" aria-label="Filter Behance projects">
               {["ALL", "ON SET", "LIVE", "EVENTS", "PEOPLE", "COMMERCIAL", "SPORT"].map((category) => (
-                <button key={category} className={behanceFilter === category ? "behance-filter active" : "behance-filter"} onClick={() => setBehanceFilter(category)}>
+                <button key={category} className={behanceFilter === category ? "behance-filter active" : "behance-filter"} onClick={() => { setBehanceFilter(category); setProjectWallIndex(0); }}>
                   {category}
                 </button>
               ))}
