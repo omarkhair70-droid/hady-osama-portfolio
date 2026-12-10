@@ -151,6 +151,7 @@ function ImageFrame({
 
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [activeSection, setActiveSection] = useState("disciplines");
   const readingProgressRef = useRef<HTMLDivElement>(null);
   const [archiveFilter, setArchiveFilter] = useState("ALL");
@@ -173,6 +174,7 @@ function App() {
   const previousHashRef = useRef("#discover");
   const viewerOpen = Boolean(viewer);
   const prefersReducedMotion = useReducedMotion();
+  const heroStackStep = isMobileViewport ? 10 : 60;
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
   const viewerPanelRef = useRef<HTMLDivElement>(null);
   const viewerCloseRef = useRef<HTMLButtonElement>(null);
@@ -311,6 +313,14 @@ function App() {
   }, []);
   useEffect(() => { discoveryRailRef.current?.scrollTo({ left: 0, behavior: "instant" }); setDiscoveryIndex(0); }, [discoveryFilter]);
   useEffect(() => { setProjectWallIndex(0); }, [behanceFilter]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 760px)");
+    const update = () => setIsMobileViewport(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (!projectIndexOpen) return;
@@ -596,7 +606,7 @@ function App() {
                     animate={{
                       opacity: 1,
                       y: heroMode === "RIBBON" ? (index % 2 ? 7 : -7) : heroMode === "MOSAIC" ? ((index % 3) - 1) * 18 : 0,
-                      x: heroMode === "STACK" ? (index - heroIndex) * 60 : 0,
+                      x: heroMode === "STACK" ? (index - heroIndex) * heroStackStep : 0,
                       rotate: heroMode === "RIBBON" ? 0 : heroMode === "MOSAIC" ? (index % 2 ? 3 : -3) : (index - heroIndex) * 1.8,
                       scale: heroMode === "RIBBON" ? 1 : heroMode === "MOSAIC" ? (index === 4 ? 1.04 : .94) : (index === heroIndex ? 1.08 : .91),
                       zIndex: heroMode === "STACK" ? 10 - Math.abs(index - heroIndex) : 1,
