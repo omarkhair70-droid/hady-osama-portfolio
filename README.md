@@ -48,7 +48,7 @@ npm run dev
 npm run build
 ```
 
-The V05/V06 baseline build and archive checks passed, including the full-size contain-fit regression check for portrait and landscape images. The V07 TypeScript and Vite build also passes (2,655 modules transformed). The new signature ribbon, Project Wall and Journey mode still require direct interaction and responsive visual QA; do not treat the current preview as Production-approved. Remaining work includes complete archive acquisition, project/credit review with Hady and final approval before production promotion.
+The V05/V06 baseline build and archive checks passed, including the full-size contain-fit regression check for portrait and landscape images. V07 TypeScript and Vite build passes (2,655 modules transformed). Focused desktop interaction QA verified Ribbon/Mosaic, hero-to-project opening, Journey layout switching and Project Wall selection; a 400px responsive review checked the mobile hero and Project Wall. Full discipline-by-discipline, keyboard/focus, filter and complete archive QA remain before production approval. Remaining work includes complete archive acquisition, project/credit review with Hady and final approval before production promotion.
 
 ## Public sources
 
