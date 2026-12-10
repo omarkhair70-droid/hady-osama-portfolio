@@ -157,6 +157,9 @@ function App() {
   const [behanceFilter, setBehanceFilter] = useState("ALL");
   const [viewer, setViewer] = useState<({ kind: "story"; item: Story } | { kind: "post"; item: Post }) | null>(null);
   const [viewerIndex, setViewerIndex] = useState(0);
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [workMode, setWorkMode] = useState<"VISUAL" | "INDEX">("VISUAL");
+  const [viewerMode, setViewerMode] = useState<"SEQUENCE" | "SHEET">("SEQUENCE");
   const prefersReducedMotion = useReducedMotion();
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
   const viewerPanelRef = useRef<HTMLDivElement>(null);
@@ -174,8 +177,8 @@ function App() {
   const commercialProjects = ["exeed", "il-nilo", "coverage-hanimex"].map((slug) => behanceProjects.find((project) => project.slug === slug)).filter((project): project is BehanceProject => Boolean(project));
   const sportProjects = ["marathon-the-trifactory"].map((slug) => behanceProjects.find((project) => project.slug === slug)).filter((project): project is BehanceProject => Boolean(project));
 
-  const heroStory = storyById("red-bull-marwan-pablo") || onSetStories[0] || stories[0];
-  const heroPortrait = storyById("eslam-shendy") || portraitStories[0];
+  const heroStories = orderedStories(["red-bull-marwan-pablo", "wear-your-feelings", "eslam-shendy", "breadfast-bts", "mr1-live", "lifestyle-billiards"]);
+  const heroStory = heroStories[heroIndex] || stories[0];
 
   const disciplineItems = [
     { label: "On Set & BTS", category: "ON SET", description: "Production stills, process and the world behind the frame.", cover: storyById("breadfast-bts")?.cover, count: posts.filter((post) => post.category === "ON SET").length },
@@ -199,6 +202,10 @@ function App() {
   );
 
   const viewerImages = viewer?.item.media ?? [];
+  const viewerStoryIndex = viewer?.kind === "story" ? stories.findIndex((story) => story.id === viewer.item.id) : -1;
+  const nextStory = viewerStoryIndex >= 0 ? stories[(viewerStoryIndex + 1) % stories.length] : undefined;
+  const previousStory = viewerStoryIndex >= 0 ? stories[(viewerStoryIndex - 1 + stories.length) % stories.length] : undefined;
+  const switchStory = (story: Story) => { setViewer({ kind: "story", item: story }); setViewerIndex(0); setViewerMode("SEQUENCE"); };
   const viewerTitle = viewer?.item.title ?? "";
   const viewerCategory = viewer?.item.category ?? "";
   const viewerDate = viewer?.kind === "post"
@@ -217,6 +224,7 @@ function App() {
     restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setViewer({ kind: "story", item: story });
     setViewerIndex(0);
+    setViewerMode("SEQUENCE");
     setMobileOpen(false);
   };
 
@@ -224,10 +232,11 @@ function App() {
     restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setViewer({ kind: "post", item: post });
     setViewerIndex(0);
+    setViewerMode("SEQUENCE");
     setMobileOpen(false);
   };
 
-  const closeViewer = () => setViewer(null);
+  const closeViewer = () => { setViewer(null); setViewerMode("SEQUENCE"); };
 
 
   useEffect(() => {
@@ -308,10 +317,10 @@ function App() {
         event.preventDefault();
         closeViewer();
       }
-      if (event.key === "ArrowRight" && viewerImages.length > 1) {
+      if (viewerMode === "SEQUENCE" && event.key === "ArrowRight" && viewerImages.length > 1) {
         setViewerIndex((current) => (current + 1) % viewerImages.length);
       }
-      if (event.key === "ArrowLeft" && viewerImages.length > 1) {
+      if (viewerMode === "SEQUENCE" && event.key === "ArrowLeft" && viewerImages.length > 1) {
         setViewerIndex((current) => (current - 1 + viewerImages.length) % viewerImages.length);
       }
       if (event.key === "Tab") {
@@ -334,10 +343,16 @@ function App() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
-      if (restoreFocusRef.current?.isConnected) restoreFocusRef.current.focus();
-      restoreFocusRef.current = null;
+
     };
-  }, [viewer, viewerImages.length]);
+  }, [Boolean(viewer), viewerImages.length, viewerMode]);
+
+  useEffect(() => {
+    if (!viewer && restoreFocusRef.current) {
+      if (restoreFocusRef.current.isConnected) restoreFocusRef.current.focus();
+      restoreFocusRef.current = null;
+    }
+  }, [viewer]);
 
   const closeMobile = () => setMobileOpen(false);
 
@@ -373,7 +388,7 @@ function App() {
           <p className="chapter-description">{description}</p>
           <div className="chapter-rule" />
           <div className="chapter-story-list">
-            {list.slice(0, 5).map((story, index) => (
+            {list.map((story, index) => (
               <button className="chapter-story-link" key={story.id} onClick={() => openStory(story)}>
                 <span className="chapter-story-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="chapter-story-title">{story.title}</span>
@@ -381,6 +396,9 @@ function App() {
                 <ArrowUpRight size={15} />
               </button>
             ))}
+          </div>
+          <div className="chapter-visual-index" aria-label={label + " photo stories"}>
+            {list.map((story) => <button key={story.id} onClick={() => openStory(story)} aria-label={"Open " + story.title}><img src={story.cover || story.media[0].src} alt="" loading="lazy" /><span>{story.title}</span></button>)}
           </div>
           <a className="chapter-account-link" href={portfolio.profiles.find((profile) => profile.handle === feature.account.replace("@", ""))?.url || portfolio.profiles[0].url} target="_blank" rel="noreferrer">
             FOLLOW THIS STREAM <ArrowUpRight size={14} />
@@ -449,31 +467,19 @@ function App() {
 
       <main id="main-content" className="site-main">
         <section className="hero-section" id="top">
-          <div className="hero-topline">
-            <span>PHOTOGRAPHY / BTS / FASHION / PORTRAIT / COMMERCIAL</span>
-            <span className="hero-location">{portfolio.location} <i /> {portfolio.availability}</span>
-          </div>
+          <div className="hero-topline"><span>INDEPENDENT PHOTOGRAPHER / CAIRO</span><span className="hero-location">{portfolio.availability}</span></div>
           <div className="hero-composition">
-            <div className="hero-copy">
-              <span className="hero-overline"><span className="red-dot" /> PHOTOGRAPHER / {portfolio.location}</span>
-              <h1>Hady<br /><em>Osama.</em></h1>
-              <p>Between the set, the stage<br />and everything in between</p>
-              <a className="hero-cta" href="#disciplines">EXPLORE THE WORK <ArrowDown size={15} /></a>
-            </div>
             <div className="hero-image-stage">
-              {heroStory && <ImageFrame src={heroStory.cover || heroStory.media[0].src} alt={heroStory.title} className="hero-main-image" priority />}
-              {heroPortrait && <ImageFrame src={heroPortrait.cover || heroPortrait.media[0].src} alt={heroPortrait.title} className="hero-inset-image" priority />}
-              <div className="hero-image-meta">
-                <span>FRAME / 001</span>
-                <span>ON FILE — HADY OSAMA</span>
-              </div>
-              <div className="hero-side-note">BTS / LIVE / EVENTS / PORTRAITS / FASHION / COMMERCIAL</div>
+              {heroStory && <AnimatePresence mode="wait" initial={false}><motion.button key={heroStory.id} className="hero-artwork" onClick={() => openStory(heroStory)} aria-label={"Open " + heroStory.title} initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: prefersReducedMotion ? 0 : .32 }}><img src={heroStory.cover || heroStory.media[0].src} alt={heroStory.title} fetchPriority="high" /><span className="hero-artwork-link">VIEW PROJECT <ArrowUpRight size={16} /></span></motion.button></AnimatePresence>}
+            </div>
+            <div className="hero-copy">
+              <span className="hero-overline">HADY OSAMA / SELECTED WORK</span>
+              <h1>Hady<br /><em>Osama.</em></h1>
+              <p>Photography across the set, the stage and the spaces in between.</p>
+              <a className="hero-cta" href="#disciplines">EXPLORE THE WORK <ArrowDown size={16} /></a>
             </div>
           </div>
-          <div className="hero-bottomline">
-            <span>01 — A PHOTOGRAPHIC PRACTICE</span>
-            <span>SCROLL TO EXPLORE <ArrowDown size={13} /></span>
-          </div>
+          <div className="hero-selector"><div className="hero-selected" aria-live="polite"><span>{String(heroIndex+1).padStart(2,"0")} / {String(heroStories.length).padStart(2,"0")}</span><b>{heroStory?.title}</b></div><div className="hero-thumbs" aria-label="Selected projects">{heroStories.map((story,i)=><button key={story.id} onClick={()=>setHeroIndex(i)} aria-pressed={heroIndex===i} aria-label={"Preview "+story.title}><img src={story.cover || story.media[0].src} alt="" /><span>{String(i+1).padStart(2,"0")}</span></button>)}</div><div className="hero-arrows"><button onClick={()=>setHeroIndex((i)=>(i-1+heroStories.length)%heroStories.length)} aria-label="Previous selected project"><ArrowLeft size={18}/></button><button onClick={()=>setHeroIndex((i)=>(i+1)%heroStories.length)} aria-label="Next selected project"><ArrowRight size={18}/></button></div></div>
         </section>
 
         <section className="intro-section" id="work">
@@ -496,7 +502,8 @@ function App() {
             </div>
             <p>Explore Hady's work by discipline. Each stream has its own visual language, pace and photographic brief.</p>
           </div>
-          <div className="discipline-grid">
+          <div className="work-mode-bar"><span>WORK INDEX / {String(disciplineItems.length).padStart(2,"0")} DISCIPLINES</span><div role="group" aria-label="Work index view">{(["VISUAL","INDEX"] as const).map(mode=><button key={mode} onClick={()=>setWorkMode(mode)} aria-pressed={workMode===mode}>{mode}</button>)}</div></div>
+          <div className={"discipline-grid " + (workMode === "INDEX" ? "discipline-list-mode" : "discipline-visual-mode")}>
             {disciplineItems.map((item, index) => (
               <button className="discipline-card" key={item.category} onClick={() => {
                 const chapterTargets: Record<string, string> = {
@@ -597,7 +604,7 @@ function App() {
             <p>Browse the visible Instagram archive across all three channels. Select a frame to open its sequence and original post</p>
           </div>
           <div className="archive-toolbar">
-            <span>FILTER / {String(filteredPosts.length).padStart(2, "0")} FRAMES</span>
+            <span>FILTER / {String(filteredPosts.length).padStart(2, "0")} POSTS</span>
             <div className="archive-toolbar-actions">
               <div className="archive-filters" role="group" aria-label="Filter frame archive">
               {categories.map((category) => (
@@ -727,8 +734,9 @@ function App() {
                 <span>HADY OSAMA / {categoryLabel(viewerCategory)} / {String(viewerIndex + 1).padStart(2, "0")} — {String(viewerImages.length).padStart(2, "0")}</span>
                 <button ref={viewerCloseRef} className="viewer-close" onClick={closeViewer} aria-label="Close sequence"><X size={20} /></button>
               </div>
+              <div className="viewer-mode-bar"><div role="group" aria-label="Project viewing mode">{(["SEQUENCE","SHEET"] as const).map(mode=><button key={mode} aria-pressed={viewerMode===mode} onClick={()=>setViewerMode(mode)}>{mode==="SHEET"?"CONTACT SHEET":mode}</button>)}</div><span>{viewerTitle}</span></div>
               <div className="viewer-main">
-                <div className="viewer-image">
+                {viewerMode === "SHEET" ? <div className="viewer-contact-sheet" aria-label="All project frames">{viewerImages.map((media,index)=><button key={media.src} onClick={()=>{setViewerIndex(index);setViewerMode("SEQUENCE");}} aria-label={"Open frame "+(index+1)}><img src={media.src} alt={media.alt || viewerTitle} loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div> : <div className="viewer-image">
                   {viewerImages[viewerIndex] && <img src={viewerImages[viewerIndex].src} alt={viewerImages[viewerIndex].alt || viewerTitle} />}
                   {viewerImages.length > 1 && (
                     <>
@@ -736,7 +744,7 @@ function App() {
                       <button className="viewer-arrow viewer-next" onClick={() => setViewerIndex((current) => (current + 1) % viewerImages.length)} aria-label="Next frame"><ArrowRight size={19} /></button>
                     </>
                   )}
-                </div>
+                </div>}
                 <aside className="viewer-info">
                   <span className="section-eyebrow">{viewerCategory} / {dateLabel(viewerDate)}</span>
                   <h2 id="viewer-title">{viewerTitle}</h2>
@@ -752,10 +760,11 @@ function App() {
                   <div className="viewer-info-rule" />
                   <span className="viewer-source">{viewer?.kind === "post" ? `@${viewer.item.handle}` : viewer?.item.account}</span>
                   {viewerSource && <a href={viewerSource} target="_blank" rel="noreferrer">OPEN SOURCE <ArrowUpRight size={14} /></a>}
+                  {nextStory && previousStory && <div className="viewer-project-nav"><button onClick={()=>switchStory(previousStory)}><ArrowLeft size={14}/> PREVIOUS PROJECT</button><button onClick={()=>switchStory(nextStory)}>NEXT PROJECT <ArrowRight size={14}/><b>{nextStory.title}</b></button></div>}
                   <span className="viewer-frame-count">{String(viewerIndex + 1).padStart(2, "0")} / {String(viewerImages.length).padStart(2, "0")}</span>
                 </aside>
               </div>
-              {viewerImages.length > 1 && (
+              {viewerMode === "SEQUENCE" && viewerImages.length > 1 && (
                 <div className="viewer-filmstrip">
                   {viewerImages.map((media, index) => (
                     <button className={viewerIndex === index ? "filmstrip-thumb active" : "filmstrip-thumb"} key={media.src} onClick={() => setViewerIndex(index)} aria-label={`View frame ${index + 1}`}>
