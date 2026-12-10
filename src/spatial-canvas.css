@@ -28,3 +28,7 @@
 @media(min-width:701px){.sc-space{padding-top:78px;padding-bottom:86px}.sc-head{margin-bottom:14px}.sc-head h1{font-size:clamp(58px,7vw,112px);margin-top:10px}.sc-stage{height:clamp(265px,calc(100svh - 310px),680px)}.sc-console{padding-top:12px;gap:18px}.sc-active h2{font-size:clamp(25px,3.2vw,52px);margin:5px 0 8px}.sc-map{width:72px}.sc-controls button{padding:7px;min-height:33px;min-width:33px}}
 @media(max-width:700px){.sc-space{padding-top:78px}.sc-head h1{font-size:clamp(45px,11vw,80px)}.sc-head{margin-bottom:14px}.sc-stage{height:43svh;min-height:260px}.sc-console{padding-bottom:10px}.journey[data-page="canvas"] .j-dock{right:4vw}}
 @media(prefers-reduced-motion:reduce){.sc-piece{transition:none}}
+
+/* Field of vision already has its own navigation console. */
+.journey[data-page="canvas"] .j-dock{display:none}
+.sc-space{padding-bottom:38px}
