@@ -50,7 +50,9 @@ Implemented for Hady:
 - Selected project, category, count, previous / next and source-opening actions.
 - Separate full-screen Projects Index overlay with twelve source-backed cover entries.
 - Selecting a project closes the overlay and updates the active wall card.
-- Close button, Escape dismissal, focus trapping and scroll locking.
+- Each selected Behance cover can open an editorial Project Detail view with the available cover, title, category, previous / next navigation and a direct original-project link.
+- The detail view does not invent a gallery or metadata that is absent from the current import; the original Behance page remains the source for the full published presentation.
+- Close button, Escape dismissal, focus trapping and scroll locking on the Projects Index and Project Detail overlays.
 - Site-wide Light / Dark theme switch, available from desktop and mobile navigation.
 
 ## Whole-site motion
@@ -76,9 +78,9 @@ Implemented for Hady:
 ## V08 verification — 10 December 2026
 
 Latest Preview deployment:
-- ID: `dpl_3B4zahukdANNZSbQqnvvJJeAm21U`
+- ID: `dpl_5i9bmKcsgWyjKFKFhbBkFSttB6Jo`
 - State: `READY`
-- Commit: `0da0c1c`
+- Commit: `3fe6a28`
 - Build command: `tsc -b && vite build`
 - TypeScript passed.
 - Vite transformed 2,655 modules and completed successfully.
