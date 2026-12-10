@@ -104,6 +104,7 @@ function App(){
   const [route,setRoute]=useState(location.hash.slice(1)||"home");
   const [realm,setRealm]=useState(0);
   const [editIndex,setEditIndex]=useState(0);
+  const [editFull,setEditFull]=useState(true);
   const [spaceSelection,setSpaceSelection]=useState<Record<string,string>>({});
   const [filter,setFilter]=useState("ALL");
   const [archiveMode,setArchiveMode]=useState<ArchiveMode>("wall");
@@ -286,7 +287,7 @@ function App(){
       </section>
       <section className="sig-invitation"><div><small>THE SIGNATURE EDIT / 12 PHOTOGRAPHS</small><strong>Between one moment and the next.</strong></div><button onClick={()=>go("edit")}>Enter the interval <ArrowUpRight size={20}/></button></section><section className="j-home-selection"><div className="j-section-heading"><span>01 / SELECTED WORK</span><h2>Look closer.</h2><button onClick={()=>go("archive")}>Complete archive <ArrowUpRight size={18}/></button></div>{archive(projects.slice(0,6))}</section>
     </>}
-    {page==="edit"&&<Signature projects={projects} selected={editIndex} onSelect={setEditIndex} onOpen={open} onWorld={enter} onArchive={()=>go("archive")}/>}
+    {page==="edit"&&<Signature projects={projects} selected={editIndex} full={editFull} onFull={setEditFull} onSelect={setEditIndex} onOpen={open} onWorld={enter} onArchive={()=>go("archive")}/>}
     {(page==="world"||page==="archive")&&<>
       {page==="world"&&worldIndex>=0?<LivingSpace key={route} world={routeValue} items={worldProjects} activeId={spaceSelection[routeValue]||selectedRealm.cover} onSelect={id=>setSpaceSelection(old=>({...old,[routeValue]:id}))} onOpen={open} onArchive={()=>document.getElementById("collection-index")?.scrollIntoView({behavior:reduced()?"instant":"smooth"})} label={labelFor}/>:<section className="j-collection-head"><span>THE PHOTOGRAPHIC ARCHIVE</span><h1>All work<i>.</i></h1><p>A collection of moments, people and places.</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>}
       <div className="j-filter" id="collection-index"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setRibbonIndex(0);ribbon.current?.scrollTo({left:0,behavior:"instant"})}}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>{setArchiveMode("wall");setRibbonIndex(0)}}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>{setArchiveMode("index");setRibbonIndex(0)}}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>{setArchiveMode("ribbon");setRibbonIndex(0)}}>Filmstrip</button></div></div>
