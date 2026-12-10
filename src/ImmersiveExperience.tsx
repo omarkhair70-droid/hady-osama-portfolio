@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type CSSProperties } from "react";
-import { AnimatePresence, LazyMotion, m, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, MoveUpRight, X } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import "./journey.css";
 import rawPortfolio from "./data/portfolio.json";
 
 type Media = { src: string; alt?: string; width?: number; height?: number };
@@ -22,7 +22,6 @@ type Portfolio = {
   socials: { label: string; short: string; url: string }[];
   phone: string; phoneDisplay: string; taplink: string;
 };
-type Scene = "HOME" | "PROJECT" | "INDEX" | "WORLDS" | "ABOUT" | "CONTACT";
 
 const portfolio = rawPortfolio as Portfolio;
 const roleNames = [
@@ -86,391 +85,163 @@ const dateFor = (value: string | null) => {
   return Number.isNaN(date.getTime()) ? "UNDATED" : date.toLocaleDateString("en-US", { month: "short", year: "numeric" }).toUpperCase();
 };
 const wrapIndex = (index: number, length: number) => length ? (index + length) % length : 0;
-const loadMotionFeatures = () => import("./motion-features").then(module => module.default);
 
-function App() {
-  const prefersReducedMotion = useReducedMotion();
-  const [scene, setScene] = useState<Scene>("HOME");
-  const [activeCategory, setActiveCategory] = useState("ALL");
-  const [activeId, setActiveId] = useState(projects[0]?.id ?? "");
-  const [frameIndex, setFrameIndex] = useState(0);
-  const [indexFilter, setIndexFilter] = useState("ALL");
-  const [lightMode, setLightMode] = useState(false);
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const [railProgress, setRailProgress] = useState(0);
-  const previousHash = useRef("#home");
-  const stagePointer = useRef<number | null>(null);
-  const stagePointerX = useRef(0);
-  const railRef = useRef<HTMLDivElement>(null);
 
-  const visibleProjects = useMemo(
-    () => activeCategory === "ALL" ? projects : projects.filter(project => project.category === activeCategory),
-    [activeCategory]
-  );
-  const activeIndex = Math.max(0, visibleProjects.findIndex(project => project.id === activeId));
-  const activeProject = visibleProjects[activeIndex] ?? visibleProjects[0] ?? projects[0];
-  const previousProject = visibleProjects[wrapIndex(activeIndex - 1, visibleProjects.length)];
-  const nextProject = visibleProjects[wrapIndex(activeIndex + 1, visibleProjects.length)];
-  const currentFrames = activeProject?.frames ?? [];
-  const activeFrame = currentFrames[frameIndex] ?? currentFrames[0];
-  const indexProjects = useMemo(
-    () => indexFilter === "ALL" ? projects : projects.filter(project => project.category === indexFilter),
-    [indexFilter]
-  );
-  const categoryCounts = useMemo(
-    () => worlds.map(world => ({
-      ...world,
-      count: projects.filter(project => project.category === world.id).length,
-      cover: projects.find(project => project.category === world.id)?.cover ?? ""
-    })),
-    []
-  );
-
-  const selectProject = useCallback((project: Project, open = false) => {
-    setActiveId(project.id);
-    setFrameIndex(0);
-    setMobileMenu(false);
-    if (open) {
-      previousHash.current = window.location.hash || "#home";
-      window.history.pushState(null, "", "#project/" + encodeURIComponent(project.id));
-      setScene("PROJECT");
-    }
-  }, []);
-
-  const moveProject = useCallback((step: number) => {
-    const next = visibleProjects[wrapIndex(activeIndex + step, visibleProjects.length)];
-    if (next) {
-      setActiveId(next.id);
-      setFrameIndex(0);
-      if (window.location.hash.startsWith("#project/")) {
-        window.history.replaceState(null, "", "#project/" + encodeURIComponent(next.id));
+const realms = [
+  {name:"On set", sub:"Production / Commercial", tone:"#bd815f", categories:["ON SET","COMMERCIAL"], cover:"breadfast-bts"},
+  {name:"Live", sub:"Music / Events / Sport", tone:"#b8a1dc", categories:["LIVE","EVENTS","SPORT"], cover:"mr1-live"},
+  {name:"Lifestyle", sub:"Fashion / Portraits / Life", tone:"#a4b7a3", categories:["FASHION","PEOPLE","LIFE"], cover:"wear-your-feelings"}
+];
+const coverOf = (id:string) => projects.find(p=>p.id===id)?.cover || projects[0].cover;
+const number = (n:number) => String(n).padStart(2,"0");
+type View = "sequence"|"contact"|"layout";
+function App(){
+  const [route,setRoute]=useState(location.hash.slice(1)||"home");
+  const [realm,setRealm]=useState(0);
+  const [filter,setFilter]=useState("ALL");
+  const [archiveMode,setArchiveMode]=useState<"wall"|"index">("wall");
+  const [view,setView]=useState<View>("sequence");
+  const [frame,setFrame]=useState<number|null>(null);
+  const [progress,setProgress]=useState(0);
+  const [handoff,setHandoff]=useState(0);
+  const [menu,setMenu]=useState(false);
+  const [auto,setAuto]=useState(true);
+  const [light,setLight]=useState(false);
+  const main=useRef<HTMLElement>(null);
+  const nextRef=useRef<HTMLElement>(null);
+  const viewer=useRef<HTMLDialogElement>(null);
+  const touch=useRef(0);
+  const lastScroll=useRef(0);
+  const armed=useRef(false);
+  const returning=useRef("archive");
+  const page=route.split("/")[0];
+  const routeValue=route.split("/")[1]||"";
+  const worldIndex=realms.findIndex(r=>r.name.toLowerCase().replace(" ","-")===routeValue);
+  const selectedRealm=realms[worldIndex]||realms[realm];
+  const worldProjects=projects.filter(p=>selectedRealm.categories.includes(p.category));
+  const collection=page==="world"?worldProjects:projects;
+  const filtered=collection.filter(p=>filter==="ALL"||p.category===filter);
+  const project=page==="project"?projects.find(p=>p.id===routeValue):undefined;
+  const storyList=returning.current.startsWith("world/")?projects.filter(p=>realms.find(r=>"world/"+r.name.toLowerCase().replace(" ","-")===returning.current)?.categories.includes(p.category)):projects;
+  const projectOrder=storyList.includes(project!)?storyList:projects;
+  const projectIndex=project?projectOrder.indexOf(project):0;
+  const next=projectOrder[wrapIndex(projectIndex+1,projectOrder.length)];
+  const prev=projectOrder[wrapIndex(projectIndex-1,projectOrder.length)];
+  const go=(path:string)=>{
+    if(path===route)return;
+    location.hash=path;
+    setRoute(path);
+  };
+  const open=(p:Project)=>{
+    if(page!=="project")returning.current=page==="world"?route:"archive";
+    go("project/"+p.id);
+  };
+  const enter=(i:number)=>go("world/"+realms[i].name.toLowerCase().replace(" ","-"));
+  useEffect(()=>{
+    const sync=()=>setRoute(location.hash.slice(1)||"home");
+    window.addEventListener("hashchange",sync);
+    return()=>window.removeEventListener("hashchange",sync);
+  },[]);
+  useEffect(()=>{
+    window.scrollTo({top:0,behavior:"instant"});
+    setView("sequence");setFrame(null);setFilter("ALL");setProgress(0);setHandoff(0);setMenu(false);
+    armed.current=false;lastScroll.current=0;
+  },[route]);
+  useEffect(()=>{
+    if(!project)return;
+    const update=()=>{
+      const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+      const y=window.scrollY;
+      setProgress(Math.min(100,Math.round(y/max*100)));
+      if(nextRef.current){
+        const rect=nextRef.current.getBoundingClientRect();
+        const fraction=Math.max(0,Math.min(1,(window.innerHeight-rect.top)/(rect.height+window.innerHeight*.15)));
+        setHandoff(Math.round(fraction*100));
+        if(y>lastScroll.current+2&&fraction>.12)armed.current=true;
+        if(auto&&armed.current&&y>lastScroll.current&&y>=max-2&&fraction>.85&&frame===null&&!menu&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+          armed.current=false;location.hash="project/"+next.id;
+        }
       }
-    }
-  }, [visibleProjects, activeIndex]);
-
-  const closeScene = useCallback(() => {
-    if (scene === "PROJECT" && window.location.hash.startsWith("#project/")) {
-      window.history.replaceState(null, "", previousHash.current);
-    }
-    setScene("HOME");
-    setFrameIndex(0);
-    setMobileMenu(false);
-  }, [scene]);
-
-  const openPanel = (nextScene: Scene) => {
-    setScene(nextScene);
-    setMobileMenu(false);
-    if (nextScene === "INDEX") setIndexFilter("ALL");
-  };
-
-  const chooseWorld = (category: string) => {
-    setActiveCategory(category);
-    setIndexFilter(category);
-    const first = projects.find(project => project.category === category);
-    if (first) setActiveId(first.id);
-    setFrameIndex(0);
-    setScene("HOME");
-  };
-
-  const moveFrame = useCallback((step: number) => {
-    setFrameIndex(index => wrapIndex(index + step, currentFrames.length));
-  }, [currentFrames.length]);
-
-  useEffect(() => {
-    const syncHash = () => {
-      const hash = window.location.hash;
-      if (!hash.startsWith("#project/")) {
-        setScene(current => current === "PROJECT" ? "HOME" : current);
-        return;
+      lastScroll.current=y;
+    };
+    window.addEventListener("scroll",update,{passive:true});update();
+    return()=>window.removeEventListener("scroll",update);
+  },[project,next,auto,frame,menu,view]);
+  useEffect(()=>{
+    const d=viewer.current;
+    if(frame!==null&&d&&!d.open)d.showModal();
+    if(frame===null&&d?.open)d.close();
+    if(frame===null)return;
+    const old=document.body.style.overflow;document.body.style.overflow="hidden";
+    return()=>{document.body.style.overflow=old};
+  },[frame]);
+  useEffect(()=>{
+    const keys=(e:KeyboardEvent)=>{
+      if(frame!==null&&project){
+        if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();setFrame(i=>wrapIndex((i??0)+(e.key==="ArrowRight"?1:-1),project.frames.length))}
+      }else if(page==="home"&&!menu&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){
+        e.preventDefault();setRealm(i=>wrapIndex(i+(e.key==="ArrowRight"?1:-1),realms.length));
       }
-      let id = "";
-      try { id = decodeURIComponent(hash.slice(9)); } catch { return; }
-      const project = projects.find(item => item.id === id);
-      if (project) {
-        setActiveCategory("ALL");
-        setActiveId(project.id);
-        setFrameIndex(0);
-        setScene("PROJECT");
-      }
+      if(e.key==="Escape"){setFrame(null);setMenu(false)}
     };
-    syncHash();
-    window.addEventListener("popstate", syncHash);
-    window.addEventListener("hashchange", syncHash);
-    return () => {
-      window.removeEventListener("popstate", syncHash);
-      window.removeEventListener("hashchange", syncHash);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (scene === "HOME") return;
-    const oldOverflow = document.body.style.overflow;
-    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    document.body.style.overflow = "hidden";
-    const focusTimer = window.setTimeout(() => document.querySelector<HTMLElement>("[data-scene-close]")?.focus(), prefersReducedMotion ? 0 : 180);
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { event.preventDefault(); closeScene(); }
-      if (scene === "PROJECT" && event.key === "ArrowLeft") { event.preventDefault(); moveFrame(-1); }
-      if (scene === "PROJECT" && event.key === "ArrowRight") { event.preventDefault(); moveFrame(1); }
-      if (event.key === "Tab") {
-        const panel = document.querySelector<HTMLElement>(".project-scene, .archive-scene, .worlds-scene, .about-scene, .contact-scene");
-        const focusable = Array.from(panel?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], summary, [tabindex]:not([tabindex="-1"])') ?? []);
-        if (!focusable.length) return;
-        const first = focusable[0], last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.clearTimeout(focusTimer);
-      document.body.style.overflow = oldOverflow;
-      window.removeEventListener("keydown", onKey);
-      if (previousFocus?.isConnected) previousFocus.focus();
-    };
-  }, [scene, closeScene, moveFrame, prefersReducedMotion]);
-
-  useEffect(() => {
-    if (scene !== "HOME") return;
-    const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target?.closest("button, a, input, textarea, select")) return;
-      if (event.key === "ArrowLeft") { event.preventDefault(); moveProject(-1); }
-      if (event.key === "ArrowRight") { event.preventDefault(); moveProject(1); }
-      if (event.key === "Enter" && activeProject) { event.preventDefault(); selectProject(activeProject, true); }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [scene, moveProject, activeProject, selectProject]);
-
-  const updatePointer = (event: ReactPointerEvent<HTMLElement>) => {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    setPointer({
-      x: ((event.clientX - bounds.left) / Math.max(1, bounds.width) - 0.5) * 2,
-      y: ((event.clientY - bounds.top) / Math.max(1, bounds.height) - 0.5) * 2
-    });
-  };
-  const onStagePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse") return;
-    stagePointer.current = event.pointerId;
-    stagePointerX.current = event.clientX;
-  };
-  const onStagePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (stagePointer.current !== event.pointerId) return;
-    const delta = event.clientX - stagePointerX.current;
-    if (Math.abs(delta) > 55) moveProject(delta < 0 ? 1 : -1);
-    stagePointer.current = null;
-  };
-
-  const setCategory = (category: string) => {
-    setActiveCategory(category);
-    const first = projects.find(project => category === "ALL" || project.category === category);
-    if (first) setActiveId(first.id);
-    setFrameIndex(0);
-    setRailProgress(0);
-  };
-  const scrollRail = (direction: number) => {
-    const rail = railRef.current;
-    if (rail) rail.scrollBy({ left: direction * Math.max(220, rail.clientWidth * 0.7), behavior: prefersReducedMotion ? "auto" : "smooth" });
-  };
-
-  const frameSource = frameIndex === 0 ? (activeProject?.cover ?? activeFrame?.src ?? "") : (activeFrame?.src ?? "");
-  const sceneVariants = {
-    initial: { opacity: 0, y: prefersReducedMotion ? 0 : 16 },
-    animate: { opacity: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.48 } },
-    exit: { opacity: 0, y: prefersReducedMotion ? 0 : -10, transition: { duration: prefersReducedMotion ? 0 : 0.22 } }
-  };
-
-  return (
-    <LazyMotion features={loadMotionFeatures}>
-      <div className={"immersive-app" + (lightMode ? " is-light" : "")} data-scene={scene}>
-        <div className="ambient-grain" aria-hidden="true" />
-        <div className="ambient-orbit ambient-orbit-one" aria-hidden="true" />
-        <div className="ambient-orbit ambient-orbit-two" aria-hidden="true" />
-
-        <header className="immersive-header">
-          <button className="brand-mark" onClick={() => { closeScene(); setCategory("ALL"); }} aria-label="Hady Osama home">
-            <span className="brand-monogram">H<span>.</span></span>
-            <span className="brand-caption">HADY OSAMA<br/>PHOTOGRAPHER</span>
-          </button>
-          <div className="header-center">
-            <span className="header-location"><i /> CAIRO / EGYPT</span>
-            <span className="header-divider">/</span>
-            <span className="header-availability">AVAILABLE WORLDWIDE</span>
-          </div>
-          <nav className="desktop-nav" aria-label="Main navigation">
-            <button onClick={() => openPanel("INDEX")} aria-pressed={scene === "INDEX"}>INDEX</button>
-            <button onClick={() => openPanel("WORLDS")} aria-pressed={scene === "WORLDS"}>WORLDS</button>
-            <button onClick={() => openPanel("ABOUT")} aria-pressed={scene === "ABOUT"}>ABOUT</button>
-            <button onClick={() => openPanel("CONTACT")} aria-pressed={scene === "CONTACT"}>CONTACT <MoveUpRight size={13}/></button>
-            <button className="theme-toggle" onClick={() => setLightMode(value => !value)}>{lightMode ? "DARK" : "LIGHT"}</button>
-          </nav>
-          <button className="mobile-menu-trigger" onClick={() => setMobileMenu(value => !value)} aria-label={mobileMenu ? "Close menu" : "Open menu"}><Menu size={20}/></button>
-        </header>
-
-        <AnimatePresence>
-          {mobileMenu && (
-            <m.nav className="mobile-nav-overlay" initial={{opacity:0,y:-10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}} aria-label="Mobile navigation">
-              <button onClick={() => openPanel("INDEX")}>INDEX <ArrowUpRight size={16}/></button>
-              <button onClick={() => openPanel("WORLDS")}>WORLDS <ArrowUpRight size={16}/></button>
-              <button onClick={() => openPanel("ABOUT")}>ABOUT <ArrowUpRight size={16}/></button>
-              <button onClick={() => openPanel("CONTACT")}>CONTACT <ArrowUpRight size={16}/></button>
-              <button onClick={() => setLightMode(value => !value)}>{lightMode ? "DARK MODE" : "LIGHT MODE"}</button>
-            </m.nav>
-          )}
-        </AnimatePresence>
-
-        <AnimatePresence mode="sync" initial={false}>
-          {scene === "HOME" && activeProject && (
-            <m.main className="home-scene" key="home" variants={sceneVariants} initial="initial" animate="animate" exit="exit" onPointerMove={updatePointer} onPointerDown={onStagePointerDown} onPointerUp={onStagePointerUp}>
-              <div className="home-scene-top">
-                <span>INDEPENDENT IMAGE-MAKING / SELECTED WORK</span>
-                <span>{String(projects.length).padStart(2,"0")} PROJECTS / {String(storyProjects.length).padStart(2,"0")} STORIES</span>
-              </div>
-              <div className="home-composition" style={{"--pointer-x": pointer.x, "--pointer-y": pointer.y} as CSSProperties}>
-                <aside className="composition-left">
-                  <div className="vertical-index"><span>SCROLL / SWIPE</span><i /></div>
-                  <div className="composition-note"><span>01 — 08</span><p>Different worlds.<br/>One way of seeing.</p></div>
-                </aside>
-                <div className="visual-stage">
-                  <div className="stage-backdrop-type" aria-hidden="true">{labelFor(activeProject.category).toUpperCase()}</div>
-                  {previousProject && (
-                    <button className="neighbour-frame neighbour-previous" onClick={() => selectProject(previousProject)} aria-label={"Select previous project: " + previousProject.title}>
-                      <img src={previousProject.cover} alt="" loading="lazy"/>
-                      <span><ArrowLeft size={13}/> PREVIOUS FRAME</span>
-                    </button>
-                  )}
-                  <m.button className="featured-project-frame" onClick={() => selectProject(activeProject, true)} aria-label={"Enter project " + activeProject.title}
-                    whileHover={prefersReducedMotion ? undefined : {scale:1.012}} transition={{duration:.45,ease:[.22,1,.36,1]}}>
-                    <m.img layoutId={"project-image-" + activeProject.id} src={activeProject.cover} alt={activeProject.title} fetchPriority="high"/>
-                    <span className="frame-topline"><span>{activeProject.kind === "STORY" ? "PHOTOGRAPHIC STORY" : "SELECTED PROJECT"}</span><span>{String(activeIndex+1).padStart(2,"0")} / {String(visibleProjects.length).padStart(2,"0")}</span></span>
-                    <span className="frame-bottomline"><span>OPEN THE STORY <ArrowUpRight size={16}/></span><span>{activeProject.frames.length} {activeProject.frames.length === 1 ? "FRAME" : "FRAMES"}</span></span>
-                    <span className="frame-vignette" aria-hidden="true"/>
-                  </m.button>
-                  {nextProject && (
-                    <button className="neighbour-frame neighbour-next" onClick={() => selectProject(nextProject)} aria-label={"Select next project: " + nextProject.title}>
-                      <img src={nextProject.cover} alt="" loading="lazy"/>
-                      <span>NEXT FRAME <ArrowRight size={13}/></span>
-                    </button>
-                  )}
-                  <div className="stage-crosshair stage-crosshair-one" aria-hidden="true"/>
-                  <div className="stage-crosshair stage-crosshair-two" aria-hidden="true"/>
-                </div>
-                <aside className="composition-right">
-                  <div className="composition-counter"><span>{String(activeIndex+1).padStart(2,"0")}</span><i/><span>{String(visibleProjects.length).padStart(2,"0")}</span></div>
-                  <div className="composition-title">
-                    <span>{labelFor(activeProject.category)} / {dateFor(activeProject.date)}</span>
-                    <h1>Hady<br/><em>Osama.</em></h1>
-                    <p>Photography across the set, the stage and the spaces in between.</p>
-                  </div>
-                  <div className="composition-current"><span>NOW VIEWING</span><b>{activeProject.title}</b><button onClick={() => selectProject(activeProject, true)}>ENTER PROJECT <ArrowUpRight size={15}/></button></div>
-                </aside>
-              </div>
-              <footer className="home-footer">
-                <div className="category-switcher"><span className="switcher-label">EXPLORE BY WORLD</span><div className="category-options">
-                  <button className={activeCategory === "ALL" ? "active" : ""} onClick={() => setCategory("ALL")}>ALL</button>
-                  {worlds.map(world => <button key={world.id} className={activeCategory === world.id ? "active" : ""} onClick={() => setCategory(world.id)}>{world.name.toUpperCase()}</button>)}
-                </div></div>
-                <div className="project-rail-wrap">
-                  <div className="project-rail-heading"><span>THE IMAGE INDEX</span><span>{String(visibleProjects.length).padStart(2,"0")} SELECTED</span></div>
-                  <div className="project-rail" ref={railRef} onScroll={event => {
-                    const node = event.currentTarget;
-                    setRailProgress(node.scrollWidth <= node.clientWidth ? 1 : node.scrollLeft / (node.scrollWidth-node.clientWidth));
-                  }}>
-                    {visibleProjects.map((project,index) => <button key={project.id} className={"rail-project" + (project.id === activeProject.id ? " active" : "")} onClick={() => selectProject(project)}>
-                      <img src={project.cover} alt="" loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span>
-                    </button>)}
-                  </div>
-                  <div className="rail-progress"><i style={{width:(railProgress*100)+"%"}}/></div>
-                </div>
-                <div className="footer-controls"><span>USE ← → TO MOVE</span><div><button onClick={() => scrollRail(-1)} aria-label="Scroll image index left"><ArrowLeft size={15}/></button><button onClick={() => scrollRail(1)} aria-label="Scroll image index right"><ArrowRight size={15}/></button></div></div>
-              </footer>
-            </m.main>
-          )}
-
-          {scene === "PROJECT" && activeProject && (
-            <m.main className="project-scene" key={"project-" + activeProject.id} variants={sceneVariants} initial="initial" animate="animate" exit="exit">
-              <div className="project-scene-top">
-                <button className="back-to-world" onClick={closeScene} data-scene-close><ArrowLeft size={16}/> BACK TO THE INDEX</button>
-                <span>PROJECT / {String(activeIndex+1).padStart(2,"0")} — {String(visibleProjects.length).padStart(2,"0")}</span>
-                <span>{labelFor(activeProject.category)} / {dateFor(activeProject.date)}</span>
-              </div>
-              <div className="project-experience">
-                <div className="project-image-world">
-                  <div className="project-image-mat">
-                    <m.img layoutId={frameIndex === 0 ? "project-image-" + activeProject.id : undefined} key={frameSource} src={frameSource} alt={activeFrame?.alt || activeProject.title}/>
-                    <span className="project-image-number">{String(frameIndex+1).padStart(2,"0")} / {String(currentFrames.length).padStart(2,"0")}</span>
-                    {currentFrames.length > 1 && <>
-                      <button className="project-image-arrow image-arrow-left" onClick={() => moveFrame(-1)} aria-label="Previous image"><ArrowLeft size={20}/></button>
-                      <button className="project-image-arrow image-arrow-right" onClick={() => moveFrame(1)} aria-label="Next image"><ArrowRight size={20}/></button>
-                    </>}
-                  </div>
-                  <div className="project-frame-strip">{currentFrames.map((frame,index) => <button key={frame.src} className={index === frameIndex ? "active" : ""} onClick={() => setFrameIndex(index)} aria-label={"Show frame " + (index+1)}>
-                    <img src={index === 0 ? activeProject.cover : frame.src} alt="" loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span>
-                  </button>)}</div>
-                </div>
-                <aside className="project-information">
-                  <div className="project-info-top"><span>{activeProject.kind === "STORY" ? "PHOTOGRAPHIC STORY" : "BEHANCE PROJECT"}</span><span>{activeProject.postCount} {activeProject.postCount === 1 ? "SOURCE POST" : "SOURCE POSTS"}</span></div>
-                  <h1>{activeProject.title}</h1>
-                  <p className="project-intro">{activeProject.description || "A photographic story by Hady Osama."}</p>
-                  <div className="project-data-pair"><span>WORLD</span><b>{labelFor(activeProject.category)}</b></div>
-                  <div className="project-data-pair"><span>DATE</span><b>{dateFor(activeProject.date)}</b></div>
-                  {activeProject.credits.length > 0 && <div className="project-credits">
-                    <span className="project-credits-heading">PRODUCTION CREDITS / SOURCE CAPTIONS</span>
-                    {activeProject.credits.slice(0,8).map(credit => <div key={credit.role+credit.value}><b>{credit.role}</b><span>{credit.value}</span></div>)}
-                    {activeProject.credits.length > 8 && <details><summary>VIEW ALL {activeProject.credits.length} CREDITS</summary>{activeProject.credits.slice(8).map(credit=><div key={credit.role+credit.value}><b>{credit.role}</b><span>{credit.value}</span></div>)}</details>}
-                  </div>}
-                  {activeProject.kind === "BEHANCE" && <p className="source-limit-note">This is the available project cover. The full published gallery remains on Behance.</p>}
-                  <div className="project-source-links">{activeProject.sources.map((url,index)=><a key={url} href={url} target="_blank" rel="noreferrer">{activeProject.kind === "BEHANCE" ? "OPEN ORIGINAL PROJECT" : "OPEN SOURCE " + String(index+1).padStart(2,"0")} <ArrowUpRight size={14}/></a>)}</div>
-                  <div className="project-next-prev"><button onClick={() => moveProject(-1)}><ArrowLeft size={15}/> PREVIOUS PROJECT</button><button onClick={() => moveProject(1)}>NEXT PROJECT <ArrowRight size={15}/></button></div>
-                </aside>
-              </div>
-            </m.main>
-          )}
-
-          {scene === "INDEX" && (
-            <m.main className="archive-scene" key="index" variants={sceneVariants} initial="initial" animate="animate" exit="exit">
-              <div className="panel-heading"><div><span>THE COMPLETE ARCHIVE / {String(indexProjects.length).padStart(2,"0")} PROJECTS</span><h1>Image<br/><em>Index.</em></h1></div><button onClick={closeScene} data-scene-close aria-label="Close index"><X size={22}/></button></div>
-              <div className="index-filter-row"><span>FILTER THE ARCHIVE</span><div>{["ALL",...worlds.map(world=>world.id)].map(category=><button key={category} className={indexFilter===category?"active":""} onClick={()=>setIndexFilter(category)}>{category === "ALL" ? "ALL WORK" : labelFor(category).toUpperCase()}</button>)}</div></div>
-              <div className="archive-grid">{indexProjects.map((project,index)=><button key={project.id} className="archive-tile" onClick={()=>{setActiveCategory("ALL");selectProject(project,true);}}>
-                <span className="archive-tile-image"><img src={project.cover} alt={project.title} loading="lazy"/><i>{String(index+1).padStart(2,"0")}</i><b><ArrowUpRight size={18}/></b></span>
-                <span className="archive-tile-meta">{labelFor(project.category)} / {project.kind === "STORY" ? project.frames.length + " FRAMES" : "EXTERNAL PROJECT"}</span><strong>{project.title}</strong>
-              </button>)}</div>
-            </m.main>
-          )}
-
-          {scene === "WORLDS" && (
-            <m.main className="worlds-scene" key="worlds" variants={sceneVariants} initial="initial" animate="animate" exit="exit">
-              <div className="panel-heading"><div><span>EIGHT PHOTOGRAPHIC DIRECTIONS</span><h1>Choose a<br/><em>world.</em></h1></div><button onClick={closeScene} data-scene-close aria-label="Close worlds"><X size={22}/></button></div>
-              <div className="worlds-grid">{categoryCounts.map((world,index)=><button className="world-tile" key={world.id} onClick={()=>chooseWorld(world.id)}>
-                <span className="world-tile-image"><img src={world.cover} alt="" loading="lazy"/><i>{String(index+1).padStart(2,"0")}</i><b>{String(world.count).padStart(2,"0")} PROJECTS</b></span>
-                <span className="world-tile-line">{world.line}</span><strong>{world.name}</strong><p>{world.description}</p>
-              </button>)}</div>
-            </m.main>
-          )}
-
-          {scene === "ABOUT" && (
-            <m.main className="about-scene" key="about" variants={sceneVariants} initial="initial" animate="animate" exit="exit">
-              <div className="panel-heading"><div><span>THE PERSON BEHIND THE FRAME</span><h1>Hady<br/><em>Osama.</em></h1></div><button onClick={closeScene} data-scene-close aria-label="Close about"><X size={22}/></button></div>
-              <div className="about-experience-grid"><div className="about-large-mark">H<span>.</span></div><div className="about-copy-block"><p>{portfolio.about}</p><span>{portfolio.location} / {portfolio.availability}</span><div className="about-specialties">{worlds.map(world=><button key={world.id} onClick={()=>chooseWorld(world.id)}>{world.name} <ArrowUpRight size={13}/></button>)}</div></div></div>
-              <div className="social-index">{portfolio.socials.map(social=><a key={social.label} href={social.url} target="_blank" rel="noreferrer"><span>{social.label}</span><b>{social.short}</b><ArrowUpRight size={16}/></a>)}</div>
-            </m.main>
-          )}
-
-          {scene === "CONTACT" && (
-            <m.main className="contact-scene" key="contact" variants={sceneVariants} initial="initial" animate="animate" exit="exit">
-              <div className="panel-heading"><div><span>BOOKINGS / COLLABORATIONS / ENQUIRIES</span><h1>Let's make<br/><em>something.</em></h1></div><button onClick={closeScene} data-scene-close aria-label="Close contact"><X size={22}/></button></div>
-              <div className="contact-main"><p>For production stills, live coverage, portraits, fashion, commercial assignments and creative collaborations.</p><span>{portfolio.location} / {portfolio.availability}</span><div className="contact-actions"><a href={portfolio.phone}>CALL / {portfolio.phoneDisplay} <ArrowUpRight size={18}/></a><a href={portfolio.taplink} target="_blank" rel="noreferrer">BOOKINGS & ENQUIRIES <ArrowUpRight size={18}/></a></div></div>
-              <div className="contact-social-row">{portfolio.socials.map(social=><a key={social.label} href={social.url} target="_blank" rel="noreferrer">{social.short} <ArrowUpRight size={13}/></a>)}</div>
-            </m.main>
-          )}
-        </AnimatePresence>
-
-        <div className="global-status"><span><i/> INDEPENDENT PHOTOGRAPHER</span><span>CAIRO / EGYPT</span><span>© HADY OSAMA 2026</span></div>
-      </div>
-    </LazyMotion>
-  );
+    window.addEventListener("keydown",keys);return()=>window.removeEventListener("keydown",keys);
+  },[frame,project,page,menu]);
+  const image=(p:Project,cls="",eager=false)=><img className={cls} src={p.cover} alt={p.title} loading={eager?"eager":"lazy"} decoding="async"/>;
+  const archive=(items:Project[])=><div className={"j-archive "+(archiveMode==="index"?"j-index":"j-wall")}>
+    {items.map((p,i)=><button key={p.id} onClick={()=>open(p)} className="j-work" style={{"--i":i%5} as CSSProperties}>
+      <span className="j-work-image">{image(p)}<span>{number(i+1)}</span></span>
+      <span className="j-work-info"><small>{labelFor(p.category)} / {p.kind==="BEHANCE"?"Source project":p.frames.length+" frames"}</small><strong>{p.title}</strong><ArrowUpRight size={18}/></span>
+    </button>)}
+  </div>;
+  return <div className={"journey"+(light?" j-light":"")} style={{"--world-tone":selectedRealm.tone} as CSSProperties}>
+    <header className="j-header">
+      <button className="j-brand" onClick={()=>go("home")}>Hady Osama<span> / PHOTOGRAPHER</span></button>
+      <span className="j-location">CAIRO · AVAILABLE WORLDWIDE</span>
+      <button className="j-menu-trigger" aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?"Close":"Menu"} {menu?<X size={20}/>:<Menu size={20}/>}</button>
+    </header>
+    {menu&&<nav className="j-menu" aria-label="Site navigation"><span>Explore the archive / 01—04</span>{[["home","Home"],["archive","All work"],["about","About"],["contact","Contact"]].map(([id,label],i)=><button key={id} onClick={()=>{setMenu(false);go(id)}}><small>{number(i+1)}</small>{label}<ArrowUpRight/></button>)}<button className="j-theme" onClick={()=>setLight(v=>!v)}>{light?"Dark":"Light"} mode</button></nav>}
+    <main ref={main} key={route} className="j-main">
+    {page==="home"&&<>
+      <section className="j-entry" onTouchStart={e=>touch.current=e.touches[0].clientX} onTouchEnd={e=>{const d=e.changedTouches[0].clientX-touch.current;if(Math.abs(d)>45)setRealm(i=>wrapIndex(i+(d<0?1:-1),3))}}>
+        <div className="j-entry-label"><span>SELECTED PHOTOGRAPHY / 2026</span><span>THREE WORLDS · ONE PERSPECTIVE</span></div>
+        <h1 className="j-monument">Through<br/><i>my eyes.</i></h1>
+        <div className="j-orbit" aria-label="Choose photographic world">
+          {realms.map((r,i)=>{const offset=(i-realm+3)%3;return <button key={r.name} className={"j-realm r"+offset} onClick={()=>i===realm?enter(i):setRealm(i)} aria-label={(i===realm?"Enter ":"Select ")+r.name}><img src={coverOf(r.cover)} alt="" fetchPriority={i===realm?"high":"auto"}/><span>{r.name}<small>{r.sub}</small></span></button>})}
+        </div>
+        <div className="j-entry-controls"><button onClick={()=>setRealm(i=>wrapIndex(i-1,3))} aria-label="Previous world"><ArrowLeft/></button><button className="j-enter" onClick={()=>enter(realm)}><small>{number(realm+1)} / 03</small> Enter {realms[realm].name}<ArrowUpRight size={18}/></button><button onClick={()=>setRealm(i=>wrapIndex(i+1,3))} aria-label="Next world"><ArrowRight/></button></div>
+        <div className="j-entry-bottom"><span>SCROLL TO DISCOVER THE ARCHIVE</span><button onClick={()=>go("archive")}>All {projects.length} projects <ArrowUpRight size={15}/></button></div>
+      </section>
+      <section className="j-home-selection"><div className="j-section-heading"><span>01 / SELECTED WORK</span><h2>Look closer.</h2><button onClick={()=>go("archive")}>Complete archive <ArrowUpRight size={18}/></button></div>{archive(projects.slice(0,6))}</section>
+    </>}
+    {(page==="world"||page==="archive")&&<>
+      <section className="j-collection-head"><span>{page==="world"?"WORLD / "+number(worldIndex+1):"THE PHOTOGRAPHIC ARCHIVE"}</span><h1>{page==="world"?selectedRealm.name:"All work"}<i>.</i></h1><p>{page==="world"?selectedRealm.sub:"A collection of moments, people and places."}</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={()=>open(p)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>
+      <div className="j-filter"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>setArchiveMode("wall")}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>setArchiveMode("index")}>Index</button></div></div>
+      <div className="j-count">{number(filtered.length)} PROJECTS / SELECT TO ENTER</div>{archive(filtered)}
+      <section className="j-world-links"><span>KEEP EXPLORING</span>{realms.map((r,i)=><button key={r.name} onClick={()=>enter(i)}>{r.name}<ArrowUpRight/></button>)}</section>
+    </>}
+    {project&&<>
+      <section className="j-project-cover"><img src={project.cover} alt={project.title} fetchPriority="high"/><div className="j-cover-shade"/><div className="j-cover-title"><small>{labelFor(project.category)} / {dateFor(project.date)}</small><h1>{project.title}</h1><span>{number(projectIndex+1)} / {number(projectOrder.length)} · {project.frames.length} {project.frames.length===1?"FRAME":"FRAMES"}</span></div><button className="j-cover-scroll" onClick={()=>document.getElementById("story")?.scrollIntoView({behavior:"smooth"})}>Discover the story ↓</button></section>
+      <section id="story" className="j-story">
+        <div className="j-story-intro"><div><span>THE STORY / {project.kind==="STORY"?"PHOTOGRAPHIC SEQUENCE":"ORIGINAL PROJECT"}</span><h2>{project.title}</h2></div><div><p>{project.description||"A photographic story by Hady Osama."}</p><small>{project.account} · {dateFor(project.date)}</small>{project.kind==="BEHANCE"&&<p className="j-note">Only the project cover is available here. View the original for the complete published work.</p>}</div></div>
+        <div className="j-view-switch"><span>{number(project.frames.length)} FRAMES</span>{(["sequence","contact","layout"] as View[]).map(v=><button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v==="contact"?"Contact sheet":v}</button>)}</div>
+        <div className={"j-frames j-"+view}>{project.frames.map((f,i)=><figure key={f.src} style={{"--i":i%6} as CSSProperties}><button onClick={()=>setFrame(i)} aria-label={"Open frame "+(i+1)}><img src={f.src} alt={f.alt||project.title} width={f.width} height={f.height} loading="lazy" decoding="async"/></button><figcaption>[{number(i+1)}] <span>VIEW FRAME ↗</span></figcaption></figure>)}</div>
+        <section className="j-credits"><div><span>PROJECT RECORD</span><h2>Behind the image.</h2></div><div>{project.credits.map(c=><div className="j-credit" key={c.role+c.value}><span>{c.role}</span><span>{c.value}</span></div>)}<div className="j-sources">{project.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">{project.kind==="BEHANCE"?"Original Behance project":"Source post "+number(i+1)} <ArrowUpRight size={15}/></a>)}</div></div></section>
+      </section>
+      <section ref={nextRef} className="j-handoff"><div className="j-handoff-top"><button onClick={()=>open(prev)}><ArrowLeft size={17}/> Previous story</button><button onClick={()=>setAuto(v=>!v)} aria-pressed={auto}>Auto continue: {auto?"On":"Off"}</button></div><button className="j-next-cover" onClick={()=>open(next)}>{image(next)}<div><small>NEXT STORY / {number(wrapIndex(projectIndex+1,projectOrder.length)+1)}</small><h2>{next.title}</h2><span>Enter next story <ArrowUpRight/></span></div></button><div className="j-handoff-progress"><i style={{width:handoff+"%"}}/></div><p>{auto?"Continue scrolling to enter the next story, or select it.":"Select the next story to continue."} {handoff}%</p></section>
+    </>}
+    {(page==="about"||page==="contact")&&<section className="j-info"><span>{page==="about"?"THE PERSON BEHIND THE FRAME":"BOOKINGS / COLLABORATIONS"}</span><h1>{page==="about"?"Hady Osama":"Let's make something."}</h1><p>{page==="about"?portfolio.about:"For production stills, live coverage, portraits, fashion and commercial assignments."}</p><small>{portfolio.location} / {portfolio.availability}</small><div className="j-socials">{page==="contact"&&<><a href={portfolio.phone}>Call / {portfolio.phoneDisplay} <ArrowUpRight/></a><a href={portfolio.taplink} target="_blank" rel="noreferrer">Bookings & enquiries <ArrowUpRight/></a></>}{portfolio.socials.map(s=><a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}<ArrowUpRight/></a>)}</div></section>}
+    {!["home","world","archive","project","about","contact"].includes(page)||(page==="project"&&!project)?<section className="j-info"><h1>Not in the archive.</h1><button onClick={()=>go("archive")}>See all work</button></section>:null}
+    </main>
+    <div className="j-dock" aria-label="Journey controls">
+      <button onClick={()=>go(page==="project"?returning.current:"home")} aria-label="Back to discovery"><ArrowLeft size={18}/></button>
+      <button className="j-dock-main" onClick={()=>go("archive")}>{project?<><img src={project.cover} alt=""/><span>{project.title}<small>STORY / {progress}%</small></span></>:<span>{page==="world"?selectedRealm.name:"Hady Osama"}<small>PROJECT INDEX</small></span>}</button>
+      <button onClick={()=>setMenu(v=>!v)} aria-label="Open navigation"><Menu size={18}/></button>
+      {project&&<i className="j-dock-progress" style={{width:progress+"%"}}/>}
+    </div>
+    {project&&<dialog className="j-viewer" ref={viewer} onCancel={()=>setFrame(null)} onClose={()=>setFrame(null)} onClick={e=>{if(e.target===e.currentTarget)setFrame(null)}}>
+      {frame!==null&&<><button className="j-view-close" onClick={()=>setFrame(null)} aria-label="Close image"><X/></button><img src={project.frames[frame].src} alt={project.frames[frame].alt||project.title}/><div><button onClick={()=>setFrame(i=>wrapIndex((i??0)-1,project.frames.length))} aria-label="Previous image"><ArrowLeft/></button><span>{number(frame+1)} / {number(project.frames.length)}</span><button onClick={()=>setFrame(i=>wrapIndex((i??0)+1,project.frames.length))} aria-label="Next image"><ArrowRight/></button></div></>}
+    </dialog>}
+    <footer className="j-footer">HADY OSAMA / SELECTED PHOTOGRAPHY <span>CAIRO, EGYPT</span></footer>
+  </div>
 }
-
 export default App;
