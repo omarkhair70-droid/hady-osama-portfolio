@@ -1200,3 +1200,5 @@ html{scroll-padding-top:86px}
 .project-wall-controls{flex-wrap:nowrap;white-space:nowrap}
 .project-wall-controls button:nth-of-type(3),.project-wall-controls a{white-space:nowrap;flex:0 0 auto}
 @media(max-width:760px){.project-wall-controls{flex-wrap:wrap}.project-wall-controls button:nth-of-type(3),.project-wall-controls a{font-size:7px}}
+
+.project-wall-controls button:nth-of-type(3){width:auto;height:auto;min-width:max-content}
