@@ -303,7 +303,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   .home-composition{display:flex;flex-direction:column;gap:0;justify-content:flex-start;min-height:0}
   .composition-left{display:none}
   .visual-stage{order:1;width:100%;height:clamp(320px,53svh,510px);min-height:320px;flex:0 0 auto}
-  .featured-project-frame{width:64%;height:88%;min-height:280px}
+  .neighbour-frame{display:none}
+  .featured-project-frame{width:84%;height:92%;min-height:280px}
   .neighbour-frame{width:22%;height:48%;font-size:6px;gap:6px}
   .neighbour-previous{left:-1%}.neighbour-next{right:-1%}
   .neighbour-frame img{height:calc(100% - 17px)}
