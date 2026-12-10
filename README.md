@@ -45,7 +45,7 @@ The production build has passed. Desktop and mobile QA covers 8 discipline cards
 
 A dedicated, full-screen fashion photo-story experience is available from the Fashion & Beauty chapter. It uses six existing source-backed fashion stories (15 valid frames), with a sequence viewer, keyboard navigation, filmstrip, contact-sheet view, project switching and original Instagram source links. It does not replace the main archive viewer and does not introduce third-party imagery or invented project credits.
 
-The research, reference deconstruction, implementation scope and verification checklist are documented in [docs/PHASE_05_CREATIVE_EXPERIENCE.md](docs/PHASE_05_CREATIVE_EXPERIENCE.md). The prototype is isolated on `feat/hady-fashion-study-experience`; production remains unchanged pending preview QA and creative review.
+The research, reference deconstruction, implementation scope and verification checklist are documented in [docs/PHASE_05_CREATIVE_EXPERIENCE.md](docs/PHASE_05_CREATIVE_EXPERIENCE.md). The prototype is isolated on `feat/hady-fashion-study-experience`; its Vercel preview is READY and `npm run build` passed. Direct interaction QA and creative review remain before merge; production is unchanged.
 
 ## Public sources
 
