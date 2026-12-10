@@ -351,7 +351,7 @@
       "id": "Dgfv_TbEaQY",
       "handle": "hadygphy",
       "title": "Event Portrait / December 2026",
-      "category": "LIVE",
+      "category": "EVENTS",
       "date": "2026-12-03T18:15:06.000Z",
       "caption": "7 likes, 0 comments - hadygphy on December 3, 2026",
       "description": "7 likes, 0 comments - hadygphy on December 3, 2026",
@@ -501,7 +501,7 @@
       "id": "DfP2ZrGjhG73VTQGhjdgQ60mIah9LWsduPG6yk0",
       "handle": "hadygphy",
       "title": "Hanady Ali / Event Portrait",
-      "category": "LIVE",
+      "category": "PEOPLE",
       "date": null,
       "caption": "In my ANGELIC ERA 🪽👼🏽🪄🤍",
       "description": "1,100 likes, 10 comments - hanadyalii_ on November 2, 2026: \"In my ANGELIC ERA 🪽👼🏽🪄🤍\". ",
@@ -595,7 +595,7 @@
       "id": "DehqOsOjIeK",
       "handle": "hadygphy",
       "title": "Vodafone Business / Event Details",
-      "category": "LIVE",
+      "category": "EVENTS",
       "date": "2026-10-15T19:00:28.000Z",
       "caption": "21 likes, 0 comments - hadygphy on October 15, 2026",
       "description": "21 likes, 0 comments - hadygphy on October 15, 2026",
@@ -620,7 +620,7 @@
       "id": "DecuFYXDIxH",
       "handle": "hadygphy",
       "title": "Event / Group Portraits",
-      "category": "LIVE",
+      "category": "EVENTS",
       "date": "2026-10-13T20:57:57.000Z",
       "caption": "51 likes, 0 comments - hadygphy on October 13, 2026",
       "description": "51 likes, 0 comments - hadygphy on October 13, 2026",
@@ -1533,7 +1533,7 @@
     {
       "id": "event-portrait-dec-2026",
       "title": "Event Portrait / December 2026",
-      "category": "LIVE",
+      "category": "EVENTS",
       "postIds": [
         "Dgfv_TbEaQY"
       ],
@@ -1847,7 +1847,7 @@
     {
       "id": "hanady-ali-event",
       "title": "Hanady Ali / Event Portrait",
-      "category": "LIVE",
+      "category": "PEOPLE",
       "postIds": [
         "DfP2ZrGjhG73VTQGhjdgQ60mIah9LWsduPG6yk0"
       ],
@@ -2055,7 +2055,7 @@
     {
       "id": "vodafone-business-event",
       "title": "Vodafone Business / Event Details",
-      "category": "LIVE",
+      "category": "EVENTS",
       "postIds": [
         "DehqOsOjIeK"
       ],
@@ -2110,7 +2110,7 @@
     {
       "id": "event-group-portraits",
       "title": "Event / Group Portraits",
-      "category": "LIVE",
+      "category": "EVENTS",
       "postIds": [
         "DecuFYXDIxH"
       ],
@@ -2780,7 +2780,7 @@
     {
       "slug": "marathon-the-trifactory",
       "title": "Marathon The Trifactory",
-      "category": "LIVE",
+      "category": "SPORT",
       "url": "https://www.behance.net/gallery/242316263",
       "image": "/assets/behance/marathon-the-trifactory.jpg",
       "source": "Behance project cover"
@@ -2796,7 +2796,7 @@
     {
       "slug": "international-show",
       "title": "International Show",
-      "category": "LIVE",
+      "category": "EVENTS",
       "url": "https://www.behance.net/gallery/242312907",
       "image": "/assets/behance/international-show.jpg",
       "source": "Behance project cover"
@@ -2812,7 +2812,7 @@
     {
       "slug": "event-kokomo",
       "title": "Event Kokomo",
-      "category": "LIVE",
+      "category": "EVENTS",
       "url": "https://www.behance.net/gallery/241319737",
       "image": "/assets/behance/event-kokomo.jpg",
       "source": "Behance project cover"

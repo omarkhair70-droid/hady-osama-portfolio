@@ -61,7 +61,7 @@ const portfolio = portfolioData as {
   taplink: string;
 };
 
-const categories = ["ALL", "ON SET", "LIVE", "PEOPLE", "FASHION", "LIFE"];
+const categories = ["ALL", "ON SET", "LIVE", "EVENTS", "PEOPLE", "FASHION", "LIFE"];
 const stories = portfolio.stories.filter((story) => story.media.length > 0);
 const posts = portfolio.posts.filter((post) => post.media.length > 0);
 const behanceProjects = portfolio.behanceProjects.filter((project) => project.image);
@@ -75,7 +75,10 @@ const dateLabel = (date: string | null) => {
 
 const categoryLabel = (category: string) => {
   if (category === "ON SET") return "ON-SET STILLS";
-  if (category === "LIVE") return "LIVE / EVENTS";
+  if (category === "LIVE") return "LIVE MUSIC";
+  if (category === "EVENTS") return "EVENTS / PERFORMANCE";
+  if (category === "SPORT") return "SPORT / MOVEMENT";
+  if (category === "COMMERCIAL") return "COMMERCIAL / BRAND";
   if (category === "PEOPLE") return "PORTRAITS";
   if (category === "FASHION") return "FASHION";
   if (category === "LIFE") return "LIFESTYLE";
@@ -104,12 +107,18 @@ function ImageFrame({
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [archiveFilter, setArchiveFilter] = useState("ALL");
+  const [behanceFilter, setBehanceFilter] = useState("ALL");
   const [viewer, setViewer] = useState<({ kind: "story"; item: Story } | { kind: "post"; item: Post }) | null>(null);
   const [viewerIndex, setViewerIndex] = useState(0);
 
   const onSetStories = stories.filter((story) => story.category === "ON SET");
   const liveStories = stories.filter((story) => story.category === "LIVE");
-  const lifeStories = stories.filter((story) => ["PEOPLE", "FASHION", "LIFE"].includes(story.category));
+  const eventStories = ["event-group-portraits", "vodafone-business-event", "event-portrait-dec-2026"].map((id) => stories.find((story) => story.id === id)).filter((story): story is Story => Boolean(story));
+  const portraitStories = ["eslam-shendy", "artist-portrait-dec-2026", "portrait-dec-03-2026", "portrait-dec-01-2026", "red-flag-premiere", "samar-gaber"].map((id) => stories.find((story) => story.id === id)).filter((story): story is Story => Boolean(story));
+  const lifeStories = [...portraitStories, ...stories.filter((story) => ["FASHION", "LIFE"].includes(story.category))];
+  const fashionStories = stories.filter((story) => story.category === "FASHION");
+  const lifestyleStories = stories.filter((story) => story.category === "LIFE");
+  const commercialProjects = behanceProjects.filter((project) => project.category === "COMMERCIAL");
 
   const heroStory =
     stories.find((story) => story.id === "red-bull-marwan-pablo") ||
@@ -119,9 +128,25 @@ function App() {
     stories.find((story) => story.id === "eslam-shendy") ||
     stories.find((story) => story.category === "PEOPLE");
 
+  const disciplineItems = [
+    { label: "On Set & BTS", category: "ON SET", description: "Production stills, process and the world behind the frame.", cover: onSetStories[0]?.cover || onSetStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "ON SET").length },
+    { label: "Live Music", category: "LIVE", description: "Artists, performances, stages and the energy around them.", cover: liveStories[0]?.cover || liveStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "LIVE").length },
+    { label: "Events & Performance", category: "EVENTS", description: "People, moments and the atmosphere of an occasion.", cover: eventStories[0]?.cover || eventStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "EVENTS").length },
+    { label: "Portraits & People", category: "PEOPLE", description: "Character-led portraits, artists and people in context.", cover: stories.find((story) => story.id === "eslam-shendy")?.cover || portraitStories[0]?.cover || portraitStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "PEOPLE").length },
+    { label: "Fashion & Beauty", category: "FASHION", description: "Editorial image-making, styling, movement and detail.", cover: fashionStories[0]?.cover || fashionStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "FASHION").length },
+    { label: "Lifestyle", category: "LIFE", description: "Personal moments and visual stories beyond the set.", cover: lifestyleStories[0]?.cover || lifestyleStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "LIFE").length },
+    { label: "Commercial & Brand", category: "COMMERCIAL", description: "Selected brand and commissioned projects from Behance.", cover: commercialProjects[0]?.image || null, count: commercialProjects.length },
+    { label: "Sport & Movement", category: "SPORT", description: "Movement-led work and sports coverage in the project archive.", cover: behanceProjects.find((project) => project.category === "SPORT")?.image || null, count: behanceProjects.filter((project) => project.category === "SPORT").length },
+  ].filter((item) => item.cover && item.count > 0);
+
   const filteredPosts = useMemo(
     () => archiveFilter === "ALL" ? posts : posts.filter((post) => post.category === archiveFilter),
     [archiveFilter],
+  );
+
+  const filteredBehanceProjects = useMemo(
+    () => behanceFilter === "ALL" ? behanceProjects : behanceProjects.filter((project) => project.category === behanceFilter),
+    [behanceFilter],
   );
 
   const viewerImages = viewer?.item.media ?? [];
@@ -188,7 +213,7 @@ function App() {
         <div className="chapter-visual">
           <button className="chapter-image-button" onClick={() => openStory(feature)} aria-label={`Open ${feature.title}`}>
             <ImageFrame src={feature.cover || feature.media[0].src} alt={feature.title} />
-            <span className="chapter-image-index">{number} / 03</span>
+            <span className="chapter-image-index">{number} / 04</span>
             <span className="chapter-image-action">OPEN SEQUENCE <ArrowUpRight size={15} /></span>
           </button>
           {list[1] && (
@@ -199,7 +224,7 @@ function App() {
           )}
         </div>
         <div className="chapter-copy">
-          <div className="chapter-kicker"><span>{number} / 03</span><span>{label}</span></div>
+          <div className="chapter-kicker"><span>{number} / 04</span><span>{label}</span></div>
           <h2>{title}</h2>
           <p className="chapter-description">{description}</p>
           <div className="chapter-rule" />
@@ -234,11 +259,12 @@ function App() {
         <div className="sidebar-divider" />
         <nav className="sidebar-nav" aria-label="Main navigation">
           <a href="#work"><span>01</span> Selected work</a>
-          <a href="#on-set"><span>02</span> On set</a>
-          <a href="#live"><span>03</span> Live</a>
-          <a href="#life"><span>04</span> People / life</a>
-          <a href="#behance"><span>05</span> Behance archive</a>
-          <a href="#info"><span>06</span> Info</a>
+          <a href="#disciplines"><span>02</span> Disciplines</a>
+          <a href="#on-set"><span>03</span> On set</a>
+          <a href="#live"><span>04</span> Live music</a>
+          <a href="#events"><span>05</span> Events</a>
+          <a href="#behance"><span>06</span> Project archive</a>
+          <a href="#info"><span>07</span> Info</a>
         </nav>
         <div className="sidebar-bottom">
           <span className="sidebar-small-label">THREE CHANNELS</span>
@@ -267,10 +293,11 @@ function App() {
           <motion.nav className="mobile-menu" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} aria-label="Mobile navigation">
             {[
               ["Selected work", "#work"],
+              ["Disciplines", "#disciplines"],
               ["On set", "#on-set"],
-              ["Live", "#live"],
-              ["People / life", "#life"],
-              ["Behance archive", "#behance"],
+              ["Live music", "#live"],
+              ["Events", "#events"],
+              ["Project archive", "#behance"],
               ["Info", "#info"],
             ].map(([label, href], index) => (
               <a href={href} onClick={closeMobile} key={href}><span>{String(index + 1).padStart(2, "0")}</span>{label}</a>
@@ -283,7 +310,7 @@ function App() {
       <main className="site-main">
         <section className="hero-section" id="top">
           <div className="hero-topline">
-            <span>PHOTOGRAPHY / ON-SET STILLS / LIVE</span>
+            <span>PHOTOGRAPHY / ON SET / LIVE / PEOPLE</span>
             <span className="hero-location">GIZA, EGYPT <i /> 2026</span>
           </div>
           <div className="hero-composition">
@@ -300,7 +327,7 @@ function App() {
                 <span>FRAME / 001</span>
                 <span>ON FILE — HADY OSAMA</span>
               </div>
-              <div className="hero-side-note">STILLS / LIVE / LIFE</div>
+              <div className="hero-side-note">ON SET / LIVE / PORTRAITS / FASHION</div>
             </div>
           </div>
           <div className="hero-bottomline">
@@ -313,12 +340,45 @@ function App() {
           <div className="intro-index"><span>INDEX / 00</span><span>THE WORK</span></div>
           <div className="intro-body">
             <h2>A still record<br />of <em>moving worlds.</em></h2>
-            <p>On-set stills, live events and portraits — a photographic practice shaped by the people, places and moments around the frame</p>
+            <p>On-set stills, live music, events, portraits and fashion — a photographic practice shaped by people, places and moments around the frame</p>
           </div>
           <div className="intro-bottom">
-            <span>35 PUBLIC POSTS / 3 CHANNELS</span>
-            <span>ON SET <b /> LIVE <b /> PEOPLE <b /> LIFE</span>
+            <span>THREE CHANNELS / SELECTED WORK</span>
+            <span>ON SET <b /> LIVE <b /> EVENTS <b /> PEOPLE <b /> FASHION</span>
           </div>
+        </section>
+
+        <section className="discipline-index-section" id="disciplines">
+          <div className="discipline-index-heading">
+            <div>
+              <span className="section-eyebrow">PHOTOGRAPHIC DISCIPLINES / 01</span>
+              <h2>One practice.<br /><em>Many worlds.</em></h2>
+            </div>
+            <p>Explore Hady's work by discipline. Each stream has its own visual language, pace and photographic brief.</p>
+          </div>
+          <div className="discipline-grid">
+            {disciplineItems.map((item, index) => (
+              <button className="discipline-card" key={item.category} onClick={() => {
+                if (item.category === "COMMERCIAL" || item.category === "SPORT") {
+                  setBehanceFilter(item.category);
+                  document.getElementById("behance")?.scrollIntoView({ behavior: "smooth" });
+                } else {
+                  setArchiveFilter(item.category);
+                  document.getElementById("archive")?.scrollIntoView({ behavior: "smooth" });
+                }
+              }}>
+                <div className="discipline-card-image">
+                  <img src={item.cover || ""} alt="" loading="lazy" />
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <ArrowUpRight size={17} />
+                </div>
+                <div className="discipline-card-meta"><span>{item.category}</span><span>{String(item.count).padStart(2, "0")} ITEMS</span></div>
+                <h3>{item.label}</h3>
+                <p>{item.description}</p>
+              </button>
+            ))}
+          </div>
+          <div className="discipline-index-foot"><span>THREE CONNECTED PHOTOGRAPHIC STREAMS</span><span>EXPLORE THE FULL WORK INDEX</span></div>
         </section>
 
         <div className="chapters-wrap">
@@ -334,21 +394,31 @@ function App() {
           {renderChapter(
             "live",
             "02",
-            "LIVE",
+            "LIVE MUSIC",
             "In the\nmiddle of it.",
-            "Music, events and live moments — photographed from inside the energy, not from the edge of it",
+            "Music, artists and performance moments — photographed from inside the energy, not from the edge of it",
             liveStories[0],
             liveStories,
             true,
           )}
           {renderChapter(
-            "life",
+            "events",
             "03",
-            "PEOPLE / LIFE",
+            "EVENTS",
+            "The room's\nfull story.",
+            "Event coverage built around people, atmosphere, details and the moments that define the occasion",
+            eventStories[0],
+            eventStories,
+          )}
+          {renderChapter(
+            "life",
+            "04",
+            "PEOPLE / FASHION / LIFE",
             "People,\nwithout a pose.",
             "Portrait, fashion and lifestyle work from the @dedography and @hadygphy streams",
             lifeStories[0],
             lifeStories,
+            true,
           )}
         </div>
 
@@ -397,8 +467,18 @@ function App() {
             </div>
             <a href={portfolio.behanceProfile} target="_blank" rel="noreferrer">OPEN FULL BEHANCE <ArrowUpRight size={15} /></a>
           </div>
+          <div className="behance-toolbar">
+            <span>PROJECT INDEX / {String(filteredBehanceProjects.length).padStart(2, "0")} PROJECTS</span>
+            <div className="behance-filters" role="group" aria-label="Filter Behance projects">
+              {["ALL", "ON SET", "LIVE", "EVENTS", "PEOPLE", "COMMERCIAL", "SPORT"].map((category) => (
+                <button key={category} className={behanceFilter === category ? "behance-filter active" : "behance-filter"} onClick={() => setBehanceFilter(category)}>
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="behance-strip">
-            {behanceProjects.map((project, index) => (
+            {filteredBehanceProjects.map((project, index) => (
               <a className="behance-project" href={project.url} target="_blank" rel="noreferrer" key={project.slug}>
                 <div className="behance-project-image">
                   {project.image && <img src={project.image} alt={project.title} loading="eager" />}
@@ -417,11 +497,11 @@ function App() {
           <div className="about-layout">
             <h2>Hady<br /><em>Osama.</em></h2>
             <div className="about-copy">
-              <p className="about-lead">A photographer based in Giza, Egypt, working across on-set stills, events, fashion, food, portraits and lifestyle</p>
+              <p className="about-lead">A photographer based in Giza, Egypt. Hady's current public work spans on-set stills, live music, events, portraits, fashion and lifestyle.</p>
               <p>From production sets to live stages and portrait sessions, the work follows the details that give a moment its atmosphere — light, gesture, place and the people within it</p>
               <div className="about-experience">
-                <span>SELECTED EXPERIENCE</span>
-                <p>Sahel Night Life <i /> Yalla Night Life <i /> Render</p>
+                <span>PHOTOGRAPHIC DISCIPLINES</span>
+                <p>ON SET <i /> LIVE MUSIC <i /> EVENTS <i /> PORTRAITS <i /> FASHION <i /> LIFESTYLE</p>
               </div>
               <div className="about-channels">
                 {portfolio.profiles.map((profile) => (
@@ -435,14 +515,14 @@ function App() {
         </section>
 
         <section className="contact-section" id="contact">
-          <div className="contact-topline"><span>CONTACT / 02</span><span>GIZA / CAIRO / EVERYWHERE</span></div>
+          <div className="contact-topline"><span>CONTACT / 02</span><span>GIZA / CAIRO / EGYPT</span></div>
           <div className="contact-content">
-            <span className="section-eyebrow"><span className="red-dot" /> AVAILABLE FOR FREELANCE & FULL-TIME</span>
+            <span className="section-eyebrow"><span className="red-dot" /> BOOKINGS & CREATIVE COLLABORATIONS</span>
             <h2>Have a story<br />worth <em>keeping?</em></h2>
             <a className="contact-cta" href={portfolio.taplink} target="_blank" rel="noreferrer">START AN ENQUIRY <ArrowUpRight size={19} /></a>
           </div>
           <div className="contact-bottom">
-            <span>ON-SET STILLS / LIVE EVENTS / LIFESTYLE</span>
+            <span>ON-SET / LIVE MUSIC / EVENTS / PORTRAITS / FASHION</span>
             <span>© HADY OSAMA — 2026</span>
           </div>
         </section>

@@ -43,3 +43,13 @@ These are retained as retrieval leads only. The profile's next-page route and in
 - Commit `cc7eb13` on `feat/hady-cinematic-archive` has a Vercel preview deployment in `READY` state.
 - The production deployment still points to `main` at `8b36dc2`; the new portfolio has not been promoted to production.
 - The preview is protected by Vercel Authentication. A temporary review link was generated for the user and expires on 11 December 2026 at 09:18 (local Vercel display time).
+
+## Updated portfolio architecture — 10 December 2026
+
+The current site build now separates the work into eight discipline entry points: On Set & BTS, Live Music, Events & Performance, Portraits & People, Fashion & Beauty, Lifestyle, Commercial & Brand, and Sport & Movement. The narrative area uses four chapters (On Set, Live Music, Events, People/Fashion/Life), while the Instagram archive and Behance project archive have separate category filters.
+
+The AOP, IPA, Sony World Photography Awards, Abbey Road Music Photography Awards and World Food Photography Awards research is documented in `docs/PHOTOGRAPHY_BENCHMARK.md`. The category-level photography and project briefs are documented in `docs/CREATIVE_BRIEFS.md`. These award winners and photographers are internal benchmarks only; the public site does not attribute their awards, work or clients to Hady.
+
+Food & Drink and Weddings remain conditional disciplines. Hady's Behance profile mentions them, but the current 35-post public Instagram sample does not provide a substantial dedicated set. Do not publish empty or stock-filled galleries.
+
+Browser QA for this iteration: 8 discipline cards, 4 chapters, 35 archive rows, 3 Events rows after filtering, 3 Commercial Behance projects, 1 Sport Behance project, viewer open/close with Escape, mobile menu, zero page errors and zero failed network requests.

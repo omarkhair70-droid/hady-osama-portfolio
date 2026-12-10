@@ -10,17 +10,19 @@ The site is conceived as **THE IMAGE INDEX**: a photographic archive organized a
 - Live events — `@hadygphy`
 - Lifestyle / fashion — `@dedography`
 
-See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the international visual research, source map and design rationale. See [docs/ASSET_HANDOFF.md](docs/ASSET_HANDOFF.md) for the official Instagram export handoff required to complete the historical archive.
+See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the original visual direction. [docs/PHOTOGRAPHY_BENCHMARK.md](docs/PHOTOGRAPHY_BENCHMARK.md) contains the award-winning photographer research, official award references and portfolio comparisons. [docs/CREATIVE_BRIEFS.md](docs/CREATIVE_BRIEFS.md) contains the project brief, discipline briefs and proposed site architecture. See [docs/ASSET_HANDOFF.md](docs/ASSET_HANDOFF.md) for the official Instagram export handoff required to complete the historical archive.
 
 ## Imported work
 
 - 35 posts currently visible on the three public Instagram profile grids.
 - 73 unique Instagram image frames captured as local assets (30.90 MB).
-- 26 grouped stories across on-set stills, live, portraits, fashion and lifestyle.
+- 26 grouped stories across on-set stills, live music, events, portraits, fashion and lifestyle.
+- 8 discipline entry points: On Set & BTS, Live Music, Events & Performance, Portraits & People, Fashion & Beauty, Lifestyle, Commercial & Brand, and Sport & Movement.
+- 4 narrative chapters, a 35-post archive with discipline filters, and a separately filterable Behance project index.
 - 12 first-page Behance project entries: 11 original public cover images and one clearly labelled related Instagram frame for Party MR1, whose Behance cover could not be retrieved in this session.
 - 84 local image files total (Instagram frames + Behance covers), approximately 31.65 MB.
 
-The site uses local image assets rather than hotlinked Instagram CDN URLs.
+The site uses local image assets rather than hotlinked Instagram CDN URLs. Food & Drink and Weddings remain pending until Hady supplies enough original work to support dedicated galleries. External award winners are research references only; their awards and photographs are not presented as Hady's.
 
 ## Important archive limits
 
@@ -36,7 +38,7 @@ npm run dev
 npm run build
 ```
 
-The production build has passed. Desktop and mobile layout, category filtering, project viewer, keyboard dismissal and mobile navigation have been exercised in browser QA. The remaining work is final content review, extended archive acquisition, and approval before public deployment.
+The production build has passed. Desktop and mobile QA now covers 8 discipline cards, 4 narrative chapters, 35 Instagram archive rows, event filtering, Behance category filters (including Commercial and Sport), project viewer, keyboard dismissal and mobile navigation. The remaining work is full archive acquisition, project/credit verification with Hady, and final art-direction review before production promotion.
 
 ## Public sources
 
