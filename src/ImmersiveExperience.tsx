@@ -272,7 +272,7 @@ function App() {
   const frameSource = frameIndex === 0 ? (activeProject?.cover ?? activeFrame?.src ?? "") : (activeFrame?.src ?? "");
   const sceneVariants = {
     initial: { opacity: 0, y: prefersReducedMotion ? 0 : 16 },
-    animate: { opacity: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.48, ease: "easeOut" } },
+    animate: { opacity: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.48 } },
     exit: { opacity: 0, y: prefersReducedMotion ? 0 : -10, transition: { duration: prefersReducedMotion ? 0 : 0.22 } }
   };
 
