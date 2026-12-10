@@ -596,7 +596,7 @@ function App() {
                     animate={{
                       opacity: 1,
                       y: heroMode === "RIBBON" ? (index % 2 ? 7 : -7) : heroMode === "MOSAIC" ? ((index % 3) - 1) * 18 : 0,
-                      x: heroMode === "STACK" ? (index - heroIndex) * 11 : 0,
+                      x: heroMode === "STACK" ? (index - heroIndex) * 60 : 0,
                       rotate: heroMode === "RIBBON" ? 0 : heroMode === "MOSAIC" ? (index % 2 ? 3 : -3) : (index - heroIndex) * 1.8,
                       scale: heroMode === "RIBBON" ? 1 : heroMode === "MOSAIC" ? (index === 4 ? 1.04 : .94) : (index === heroIndex ? 1.08 : .91),
                       zIndex: heroMode === "STACK" ? 10 - Math.abs(index - heroIndex) : 1,
