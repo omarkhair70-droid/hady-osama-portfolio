@@ -115,8 +115,8 @@ function App(){
   const [moving,setMoving]=useState(false);
   const ribbon=useRef<HTMLDivElement>(null);
   const transitionLock=useRef(false);
-  const positions=useRef(new Map<string,{y:number;filter:string;mode:ArchiveMode}>());
-  const restore=useRef<{y:number;filter:string;mode:ArchiveMode}|undefined>(undefined);
+  const positions=useRef(new Map<string,{y:number;filter:string;mode:ArchiveMode;ribbonX:number;ribbonIndex:number}>());
+  const restore=useRef<{y:number;filter:string;mode:ArchiveMode;ribbonX:number;ribbonIndex:number}|undefined>(undefined);
   const drag=useRef<{id:number;x:number;dx:number;target:HTMLElement}|null>(null);
   const suppressClick=useRef(false);
   const nextTimer=useRef<number|undefined>(undefined);
@@ -141,14 +141,14 @@ function App(){
   const projectIndex=project?projectOrder.indexOf(project):0;
   const next=projectOrder[wrapIndex(projectIndex+1,projectOrder.length)];
   const prev=projectOrder[wrapIndex(projectIndex-1,projectOrder.length)];
-  const resetScene=useCallback((saved?:{y:number;filter:string;mode:ArchiveMode})=>{
+  const resetScene=useCallback((saved?:{y:number;filter:string;mode:ArchiveMode;ribbonX:number;ribbonIndex:number})=>{
     setView("sequence");setFrame(null);setFilter(saved?.filter||"ALL");if(saved)setArchiveMode(saved.mode);
-    setProgress(0);setHandoff(0);setMenu(false);setActiveFrame(0);setRibbonIndex(0);
+    setProgress(0);setHandoff(0);setMenu(false);setActiveFrame(0);setRibbonIndex(saved?.ribbonIndex||0);
     armed.current=false;lastScroll.current=saved?.y||0;
   },[]);
   const go=useCallback((path:string,source?:HTMLElement,back=false)=>{
     if(path===route||transitionLock.current)return;
-    positions.current.set(route,{y:window.scrollY,filter,mode:archiveMode});
+    positions.current.set(route,{y:window.scrollY,filter,mode:archiveMode,ribbonX:ribbon.current?.scrollLeft||0,ribbonIndex});
     restore.current=back?positions.current.get(path):undefined;
     const commit=()=>flushSync(()=>{
       history.pushState(null,"","#"+path);
@@ -163,7 +163,7 @@ function App(){
     if(shot&&path.startsWith("project/"))shot.style.viewTransitionName="j-shot";
     const t=start.call(document,commit);
     void t.finished.catch(()=>{}).finally(()=>{transitionLock.current=false;if(shot?.isConnected)shot.style.viewTransitionName="";if(previous?.isConnected)previous.style.viewTransitionName="";});
-  },[route,filter,archiveMode,resetScene]);
+  },[route,filter,archiveMode,resetScene,ribbonIndex]);
   const open=useCallback((p:Project,source?:HTMLElement)=>{
     if(page!=="project")setReturning(page==="world"?route:"archive");
     go("project/"+p.id,source);
@@ -177,10 +177,8 @@ function App(){
   useLayoutEffect(()=>{
     const saved=restore.current;restore.current=undefined;
     window.scrollTo({top:saved?.y||0,behavior:"instant"});
+    if(saved?.mode==="ribbon")ribbon.current?.scrollTo({left:saved.ribbonX,behavior:"instant"});
   },[route]);
-  useEffect(()=>{
-    ribbon.current?.scrollTo({left:0,behavior:"instant"});
-  },[filter,archiveMode,page]);
   useEffect(()=>{
     if(!main.current||reduced())return;
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -254,7 +252,7 @@ function App(){
     window.addEventListener("keydown",keys);return()=>window.removeEventListener("keydown",keys);
   },[frame,project,page,menu]);
   const image=(p:Project,cls="",eager=false)=><img className={cls} src={p.cover} alt={p.title} loading={eager?"eager":"lazy"} decoding="async"/>;
-  const moveRibbon=(direction:number)=>{const el=ribbon.current;if(el)el.scrollBy({left:direction*el.clientWidth*.66,behavior:reduced()?"instant":"smooth"})};
+  const moveRibbon=(direction:number)=>{const el=ribbon.current;if(!el)return;const index=Math.max(0,Math.min(filtered.length-1,ribbonIndex+direction));const target=el.children[index] as HTMLElement|undefined;if(target)el.scrollTo({left:target.offsetLeft+target.offsetWidth/2-el.clientWidth/2,behavior:reduced()?"instant":"smooth"})};
   const startDrag=(e:ReactPointerEvent<HTMLDivElement>)=>{if(e.button!==0)return;drag.current={id:e.pointerId,x:e.clientX,dx:0,target:e.currentTarget};suppressClick.current=false};
   const moveDrag=(e:ReactPointerEvent<HTMLDivElement>)=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;d.dx=e.clientX-d.x;if(Math.abs(d.dx)>12){suppressClick.current=true;setMoving(true);d.target.setPointerCapture(e.pointerId);d.target.style.setProperty("--drag",Math.max(-150,Math.min(150,d.dx))+"px")}};
   const endDrag=(e:ReactPointerEvent<HTMLDivElement>)=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;if(Math.abs(d.dx)>45)setRealm(i=>wrapIndex(i+(d.dx<0?1:-1),3));d.target.style.removeProperty("--drag");drag.current=null;setMoving(false);window.setTimeout(()=>suppressClick.current=false,80)};
@@ -286,7 +284,7 @@ function App(){
     </>}
     {(page==="world"||page==="archive")&&<>
       <section className="j-collection-head"><span>{page==="world"?"WORLD / "+number(worldIndex+1):"THE PHOTOGRAPHIC ARCHIVE"}</span><h1>{page==="world"?selectedRealm.name:"All work"}<i>.</i></h1><p>{page==="world"?selectedRealm.sub:"A collection of moments, people and places."}</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>
-      <div className="j-filter"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setRibbonIndex(0)}}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>{setArchiveMode("wall");setRibbonIndex(0)}}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>{setArchiveMode("index");setRibbonIndex(0)}}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>{setArchiveMode("ribbon");setRibbonIndex(0)}}>Filmstrip</button></div></div>
+      <div className="j-filter"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setRibbonIndex(0);ribbon.current?.scrollTo({left:0,behavior:"instant"})}}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>{setArchiveMode("wall");setRibbonIndex(0)}}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>{setArchiveMode("index");setRibbonIndex(0)}}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>{setArchiveMode("ribbon");setRibbonIndex(0)}}>Filmstrip</button></div></div>
       <div className="j-count">{number(filtered.length)} PROJECTS / SELECT TO ENTER</div>{archiveMode==="ribbon"?<section className="j-filmstrip"><div className="j-filmstrip-track" ref={ribbon} onScroll={e=>{const el=e.currentTarget;const children=Array.from(el.children) as HTMLElement[];let nearest=0;let min=Infinity;children.forEach((n,i)=>{const d=Math.abs(n.offsetLeft+n.offsetWidth/2-el.scrollLeft-el.clientWidth/2);if(d<min){min=d;nearest=i}});setRibbonIndex(nearest)}}>{filtered.map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} aria-label={"Open "+p.title}>{image(p)}<span>{number(i+1)} / {p.title}</span></button>)}</div><div className="j-film-controls"><button onClick={()=>moveRibbon(-1)} aria-label="Previous projects"><ArrowLeft/></button><span>{number(Math.min(ribbonIndex+1,filtered.length))} / {number(filtered.length)}<strong>{filtered[ribbonIndex]?.title}</strong></span><button onClick={()=>moveRibbon(1)} aria-label="Next projects"><ArrowRight/></button></div></section>:archive(filtered)}
       <section className="j-world-links"><span>KEEP EXPLORING</span>{realms.map((r,i)=><button key={r.name} onClick={()=>enter(i)}>{r.name}<ArrowUpRight/></button>)}</section>
     </>}
