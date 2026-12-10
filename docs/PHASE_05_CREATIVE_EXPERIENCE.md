@@ -2,7 +2,7 @@
 
 Date: 10 December 2026  
 Project: HADY OSAMA — THE IMAGE INDEX  
-Status: Implemented on `feat/hady-fashion-study-experience`; preview build verification pending. Production remains unchanged.
+Status: Implemented on `feat/hady-fashion-study-experience`; Vercel preview READY and production build verified. Manual interactive review remains before merge. Production remains unchanged.
 
 ## 1. Purpose
 
@@ -119,3 +119,18 @@ The existing archive viewer remains unchanged. The new experience is an addition
 ## 7. Next research / implementation gates
 
 This phase establishes the interaction pattern for one discipline only. It does not automatically apply the same layout to On Set, Live Music, Portraits or Events. Each discipline must be reviewed against its own photographs, story structure and practical audience needs before it receives a dedicated experience.
+
+
+## 8. Preview verification — 10 December 2026
+
+- Vercel preview deployment: `dpl_CH95cEthpgLq87gShR3RXZJXGRXy`.
+- Branch: `feat/hady-fashion-study-experience`.
+- Commit: `63e22b7`.
+- Deployment state: `READY`.
+- Vercel ran `npm run build`, which executed `tsc -b && vite build`; TypeScript completed, 2,656 modules transformed, and Vite completed the production build.
+- Preview HTML, compiled JavaScript and compiled CSS returned HTTP 200.
+- The JavaScript bundle contains the Fashion Study entry point, Change View control, story navigation and contact-sheet implementation.
+- JavaScript-rendered page extraction confirmed the Fashion & Beauty chapter, all six story entries and the `ENTER THE FASHION STUDY` launch control.
+- The rendered page exposes the expected local Hady image assets and existing source links.
+
+The deployed build is verified. The remaining checklist items that require direct interaction (open/close, keyboard, focus, contact-sheet selection and device-size visual review) remain pending and must be completed before merging or production promotion.
