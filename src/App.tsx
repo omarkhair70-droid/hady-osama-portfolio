@@ -121,7 +121,8 @@ const creditRoles = [
   "2nd unit camera", "Artist Manager", "Head of Production", "Graphic Designer",
   "Camera Assist", "Art Director", "Line producer", "1st AD", "2nd AD", "1st AC",
   "2nd AC", "Make-up", "Colorist", "Producer", "Director", "Stylist", "Agency",
-  "Editor", "Model", "Drone", "VO", "DOP", "Dop",
+  "Editor", "Model", "Drone", "VO", "DOP", "Dop", "Creative Director", "Production team",
+  "Orchestra Music arrangement", "Photographer📸", "Photographer", "Star", "Corset", "📸",
 ];
 
 const extractCredits = (caption: string) => caption
@@ -285,12 +286,12 @@ function App() {
     : viewer?.item.posts[0]?.date ?? null;
   const viewerCaption = viewer?.kind === "post"
     ? viewer.item.caption
-    : viewer?.item.posts.map((post) => post.caption).find(Boolean) ?? "";
+    : viewer?.item.posts.map((post) => post.caption).filter(Boolean).join("\n") ?? "";
   const viewerSource = viewer?.kind === "post"
     ? viewer.item.url
     : viewer?.item.sourceUrls[0] ?? "";
   const viewerCredits = extractCredits(viewerCaption);
-  const viewerDescription = viewerCaption.split(/\r?\n/).map((line) => line.trim()).find((line) => line && extractCredits(line).length === 0) ?? "";
+  const viewerDescription = viewerCaption.split(/\r?\n/).map((line) => line.trim()).find((line) => line && line.toLowerCase() !== viewerTitle.toLowerCase() && !line.startsWith("#") && extractCredits(line).length === 0) ?? "";
 
   const openStory = (story: Story) => {
     restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
