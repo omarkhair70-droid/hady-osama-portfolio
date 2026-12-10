@@ -1195,3 +1195,8 @@ html{scroll-padding-top:86px}
   .hero-animation-stack .signature-stage{min-height:300px;max-height:360px}
   .hero-animation-stack .signature-ribbon{height:clamp(205px,18vw,260px)}
 }
+
+/* V08 project action controls remain legible beside the selected title. */
+.project-wall-controls{flex-wrap:nowrap;white-space:nowrap}
+.project-wall-controls button:nth-of-type(3),.project-wall-controls a{white-space:nowrap;flex:0 0 auto}
+@media(max-width:760px){.project-wall-controls{flex-wrap:wrap}.project-wall-controls button:nth-of-type(3),.project-wall-controls a{font-size:7px}}
