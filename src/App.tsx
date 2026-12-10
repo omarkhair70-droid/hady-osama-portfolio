@@ -62,8 +62,13 @@ const portfolio = portfolioData as {
 };
 
 const categories = ["ALL", "ON SET", "LIVE", "EVENTS", "PEOPLE", "FASHION", "LIFE"];
-const stories = portfolio.stories.filter((story) => story.media.length > 0);
-const posts = portfolio.posts.filter((post) => post.media.length > 0);
+const validMedia = (media: MediaItem[]) => media.filter((item) => (item.width ?? 1) > 0 && (item.height ?? 1) > 0);
+const stories: Story[] = portfolio.stories.map((story): Story => {
+  const media = validMedia(story.media);
+  const cover = story.cover && media.some((item) => item.src === story.cover) ? story.cover : media[0]?.src ?? null;
+  return { ...story, media, cover };
+}).filter((story) => story.media.length > 0);
+const posts: Post[] = portfolio.posts.map((post): Post => ({ ...post, media: validMedia(post.media) })).filter((post) => post.media.length > 0);
 const behanceProjects = portfolio.behanceProjects.filter((project) => project.image);
 
 const dateLabel = (date: string | null) => {
@@ -84,6 +89,30 @@ const categoryLabel = (category: string) => {
   if (category === "LIFE") return "LIFESTYLE";
   return category;
 };
+
+const creditRoles = [
+  "Sound Mixing & Mastering", "Assistant producer", "Production House", "Director & Dop",
+  "2nd unit camera", "Artist Manager", "Head of Production", "Graphic Designer",
+  "Camera Assist", "Art Director", "Line producer", "1st AD", "2nd AD", "1st AC",
+  "2nd AC", "Make-up", "Colorist", "Producer", "Director", "Stylist", "Agency",
+  "Editor", "Model", "Drone", "VO", "DOP", "Dop",
+];
+
+const extractCredits = (caption: string) => caption
+  .split(/\r?\n/)
+  .map((line) => line.trim())
+  .filter(Boolean)
+  .flatMap((line) => {
+    const role = creditRoles.find((candidate) => {
+      const lower = line.toLowerCase();
+      const name = candidate.toLowerCase();
+      return lower.startsWith(name + " ") || lower.startsWith(name + ":");
+    });
+    if (!role) return [];
+    const value = line.slice(role.length).replace(/^\s*:\s*|^\s+/, "").trim();
+    return value ? [{ role, value }] : [];
+  })
+  .filter((credit, index, all) => all.findIndex((item) => item.role === credit.role && item.value === credit.value) === index);
 
 function ImageFrame({
   src,
@@ -107,36 +136,34 @@ function ImageFrame({
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [archiveFilter, setArchiveFilter] = useState("ALL");
+  const [archiveView, setArchiveView] = useState<"LIST" | "GRID">("GRID");
   const [behanceFilter, setBehanceFilter] = useState("ALL");
   const [viewer, setViewer] = useState<({ kind: "story"; item: Story } | { kind: "post"; item: Post }) | null>(null);
   const [viewerIndex, setViewerIndex] = useState(0);
 
-  const onSetStories = stories.filter((story) => story.category === "ON SET");
-  const liveStories = stories.filter((story) => story.category === "LIVE");
-  const eventStories = ["event-group-portraits", "vodafone-business-event", "event-portrait-dec-2026"].map((id) => stories.find((story) => story.id === id)).filter((story): story is Story => Boolean(story));
-  const portraitStories = ["eslam-shendy", "artist-portrait-dec-2026", "portrait-dec-03-2026", "portrait-dec-01-2026", "red-flag-premiere", "samar-gaber"].map((id) => stories.find((story) => story.id === id)).filter((story): story is Story => Boolean(story));
-  const lifeStories = [...portraitStories, ...stories.filter((story) => ["FASHION", "LIFE"].includes(story.category))];
-  const fashionStories = stories.filter((story) => story.category === "FASHION");
-  const lifestyleStories = stories.filter((story) => story.category === "LIFE");
-  const commercialProjects = behanceProjects.filter((project) => project.category === "COMMERCIAL");
+  const storyById = (id: string) => stories.find((story) => story.id === id);
+  const orderedStories = (ids: string[]) => ids.map(storyById).filter((story): story is Story => Boolean(story));
+  const onSetStories = orderedStories(["breadfast-bts", "arsenic-amira-adeeb", "3ady-kan-kadab", "haier-bts"]);
+  const liveStories = orderedStories(["mr1-live", "marwan-pablo-live", "disco-misr-live", "karim-osama-alexandria", "red-bull-marwan-pablo"]);
+  const eventStories = orderedStories(["event-portrait-dec-2026", "event-group-portraits", "vodafone-business-event"]);
+  const portraitStories = orderedStories(["eslam-shendy", "artist-portrait-dec-2026", "samar-gaber", "portrait-dec-03-2026", "portrait-dec-01-2026", "red-flag-premiere"]);
+  const fashionStories = orderedStories(["wear-your-feelings", "fashion-editorial-nov-29", "sarah-el-seoudi", "hanady-ali-halloween", "fashion-editorial-nov-09", "fashion-editorial-nov-07"]);
+  const lifestyleStories = orderedStories(["lifestyle-billiards"]);
+  const commercialProjects = ["exeed", "il-nilo", "coverage-hanimex"].map((slug) => behanceProjects.find((project) => project.slug === slug)).filter((project): project is BehanceProject => Boolean(project));
+  const sportProjects = ["marathon-the-trifactory"].map((slug) => behanceProjects.find((project) => project.slug === slug)).filter((project): project is BehanceProject => Boolean(project));
 
-  const heroStory =
-    stories.find((story) => story.id === "red-bull-marwan-pablo") ||
-    stories.find((story) => story.id === "breadfast-bts") ||
-    stories[0];
-  const heroPortrait =
-    stories.find((story) => story.id === "eslam-shendy") ||
-    stories.find((story) => story.category === "PEOPLE");
+  const heroStory = storyById("red-bull-marwan-pablo") || onSetStories[0] || stories[0];
+  const heroPortrait = storyById("eslam-shendy") || portraitStories[0];
 
   const disciplineItems = [
-    { label: "On Set & BTS", category: "ON SET", description: "Production stills, process and the world behind the frame.", cover: onSetStories[0]?.cover || onSetStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "ON SET").length },
-    { label: "Live Music", category: "LIVE", description: "Artists, performances, stages and the energy around them.", cover: liveStories[0]?.cover || liveStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "LIVE").length },
-    { label: "Events & Performance", category: "EVENTS", description: "People, moments and the atmosphere of an occasion.", cover: eventStories[0]?.cover || eventStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "EVENTS").length },
-    { label: "Portraits & People", category: "PEOPLE", description: "Character-led portraits, artists and people in context.", cover: stories.find((story) => story.id === "eslam-shendy")?.cover || portraitStories[0]?.cover || portraitStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "PEOPLE").length },
-    { label: "Fashion & Beauty", category: "FASHION", description: "Editorial image-making, styling, movement and detail.", cover: fashionStories[0]?.cover || fashionStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "FASHION").length },
-    { label: "Lifestyle", category: "LIFE", description: "Personal moments and visual stories beyond the set.", cover: lifestyleStories[0]?.cover || lifestyleStories[0]?.media[0]?.src, count: posts.filter((post) => post.category === "LIFE").length },
-    { label: "Commercial & Brand", category: "COMMERCIAL", description: "Selected brand and commissioned projects from Behance.", cover: commercialProjects[0]?.image || null, count: commercialProjects.length },
-    { label: "Sport & Movement", category: "SPORT", description: "Movement-led work and sports coverage in the project archive.", cover: behanceProjects.find((project) => project.category === "SPORT")?.image || null, count: behanceProjects.filter((project) => project.category === "SPORT").length },
+    { label: "On Set & BTS", category: "ON SET", description: "Production stills, process and the world behind the frame.", cover: storyById("breadfast-bts")?.cover, count: posts.filter((post) => post.category === "ON SET").length },
+    { label: "Live Music", category: "LIVE", description: "Artists, performances, stages and the energy around them.", cover: storyById("mr1-live")?.cover, count: posts.filter((post) => post.category === "LIVE").length },
+    { label: "Events & Performance", category: "EVENTS", description: "People, moments and the atmosphere of an occasion.", cover: storyById("event-portrait-dec-2026")?.cover, count: posts.filter((post) => post.category === "EVENTS").length },
+    { label: "Portraits & People", category: "PEOPLE", description: "Character-led portraits, artists and people in context.", cover: storyById("eslam-shendy")?.cover, count: posts.filter((post) => post.category === "PEOPLE").length },
+    { label: "Fashion & Beauty", category: "FASHION", description: "Editorial image-making, styling, movement and detail.", cover: storyById("wear-your-feelings")?.cover, count: posts.filter((post) => post.category === "FASHION").length },
+    { label: "Lifestyle", category: "LIFE", description: "Personal moments and visual stories beyond the set.", cover: storyById("lifestyle-billiards")?.cover, count: posts.filter((post) => post.category === "LIFE").length },
+    { label: "Commercial & Brand", category: "COMMERCIAL", description: "Selected brand and commercial projects from Behance.", cover: commercialProjects[0]?.image || null, count: commercialProjects.length },
+    { label: "Sport & Movement", category: "SPORT", description: "Movement-led coverage in the project archive.", cover: sportProjects[0]?.image || null, count: sportProjects.length },
   ].filter((item) => item.cover && item.count > 0);
 
   const filteredPosts = useMemo(
@@ -161,6 +188,8 @@ function App() {
   const viewerSource = viewer?.kind === "post"
     ? viewer.item.url
     : viewer?.item.sourceUrls[0] ?? "";
+  const viewerCredits = extractCredits(viewerCaption);
+  const viewerDescription = viewerCaption.split(/\r?\n/).map((line) => line.trim()).find((line) => line && extractCredits(line).length === 0) ?? "";
 
   const openStory = (story: Story) => {
     setViewer({ kind: "story", item: story });
@@ -209,11 +238,11 @@ function App() {
   ) => {
     if (!feature) return null;
     return (
-      <section className={`chapter-section ${reverse ? "chapter-reverse" : ""}`} id={id}>
+      <section className={["chapter-section", "chapter-" + id, reverse ? "chapter-reverse" : ""].filter(Boolean).join(" ")} id={id}>
         <div className="chapter-visual">
           <button className="chapter-image-button" onClick={() => openStory(feature)} aria-label={`Open ${feature.title}`}>
             <ImageFrame src={feature.cover || feature.media[0].src} alt={feature.title} />
-            <span className="chapter-image-index">{number} / 04</span>
+            <span className="chapter-image-index">{number} / 06</span>
             <span className="chapter-image-action">OPEN SEQUENCE <ArrowUpRight size={15} /></span>
           </button>
           {list[1] && (
@@ -224,7 +253,7 @@ function App() {
           )}
         </div>
         <div className="chapter-copy">
-          <div className="chapter-kicker"><span>{number} / 04</span><span>{label}</span></div>
+          <div className="chapter-kicker"><span>{number} / 06</span><span>{label}</span></div>
           <h2>{title}</h2>
           <p className="chapter-description">{description}</p>
           <div className="chapter-rule" />
@@ -263,8 +292,11 @@ function App() {
           <a href="#on-set"><span>03</span> On set</a>
           <a href="#live"><span>04</span> Live music</a>
           <a href="#events"><span>05</span> Events</a>
-          <a href="#behance"><span>06</span> Project archive</a>
-          <a href="#info"><span>07</span> Info</a>
+          <a href="#people"><span>06</span> Portraits</a>
+          <a href="#fashion"><span>07</span> Fashion</a>
+          <a href="#lifestyle"><span>08</span> Lifestyle</a>
+          <a href="#behance"><span>09</span> Project archive</a>
+          <a href="#info"><span>10</span> Info</a>
         </nav>
         <div className="sidebar-bottom">
           <span className="sidebar-small-label">THREE CHANNELS</span>
@@ -297,6 +329,9 @@ function App() {
               ["On set", "#on-set"],
               ["Live music", "#live"],
               ["Events", "#events"],
+              ["Portraits", "#people"],
+              ["Fashion", "#fashion"],
+              ["Lifestyle", "#lifestyle"],
               ["Project archive", "#behance"],
               ["Info", "#info"],
             ].map(([label, href], index) => (
@@ -310,7 +345,7 @@ function App() {
       <main className="site-main">
         <section className="hero-section" id="top">
           <div className="hero-topline">
-            <span>PHOTOGRAPHY / ON SET / LIVE / PEOPLE</span>
+            <span>PHOTOGRAPHY / ON SET / LIVE / PORTRAITS / FASHION</span>
             <span className="hero-location">GIZA, EGYPT <i /> 2026</span>
           </div>
           <div className="hero-composition">
@@ -327,7 +362,7 @@ function App() {
                 <span>FRAME / 001</span>
                 <span>ON FILE — HADY OSAMA</span>
               </div>
-              <div className="hero-side-note">ON SET / LIVE / PORTRAITS / FASHION</div>
+              <div className="hero-side-note">ON SET / LIVE / EVENTS / PORTRAITS / FASHION</div>
             </div>
           </div>
           <div className="hero-bottomline">
@@ -340,11 +375,11 @@ function App() {
           <div className="intro-index"><span>INDEX / 00</span><span>THE WORK</span></div>
           <div className="intro-body">
             <h2>A still record<br />of <em>moving worlds.</em></h2>
-            <p>On-set stills, live music, events, portraits and fashion — a photographic practice shaped by people, places and moments around the frame</p>
+            <p>On-set stills, live music, events, portraits, fashion and lifestyle — with selected commercial projects and movement-led coverage from the wider archive.</p>
           </div>
           <div className="intro-bottom">
             <span>THREE CHANNELS / SELECTED WORK</span>
-            <span>ON SET <b /> LIVE <b /> EVENTS <b /> PEOPLE <b /> FASHION</span>
+            <span>ON SET <b /> LIVE <b /> EVENTS <b /> PORTRAITS <b /> FASHION <b /> LIFESTYLE</span>
           </div>
         </section>
 
@@ -378,16 +413,16 @@ function App() {
               </button>
             ))}
           </div>
-          <div className="discipline-index-foot"><span>THREE CONNECTED PHOTOGRAPHIC STREAMS</span><span>EXPLORE THE FULL WORK INDEX</span></div>
+          <div className="discipline-index-foot"><span>THREE CHANNELS / EIGHT DISCIPLINES</span><span>EXPLORE THE FULL WORK INDEX</span></div>
         </section>
 
         <div className="chapters-wrap">
           {renderChapter(
             "on-set",
             "01",
-            "ON SET",
+            "ON SET / BTS",
             "Between\nthe takes.",
-            "Production stills and behind-the-scenes work — the people, atmosphere and details that live around a production",
+            "Production stills and behind-the-scenes frames — the crew, the set and the moments around the action.",
             onSetStories[0],
             onSetStories,
           )}
@@ -395,8 +430,8 @@ function App() {
             "live",
             "02",
             "LIVE MUSIC",
-            "In the\nmiddle of it.",
-            "Music, artists and performance moments — photographed from inside the energy, not from the edge of it",
+            "Inside the\nnoise.",
+            "Artists, stages and live moments — photographed from inside the energy, with the crowd and atmosphere in frame.",
             liveStories[0],
             liveStories,
             true,
@@ -404,20 +439,39 @@ function App() {
           {renderChapter(
             "events",
             "03",
-            "EVENTS",
+            "EVENTS / PERFORMANCE",
             "The room's\nfull story.",
-            "Event coverage built around people, atmosphere, details and the moments that define the occasion",
+            "People, details and atmosphere that make an event more than a stage or a guest list.",
             eventStories[0],
             eventStories,
           )}
           {renderChapter(
-            "life",
+            "people",
             "04",
-            "PEOPLE / FASHION / LIFE",
-            "People,\nwithout a pose.",
-            "Portrait, fashion and lifestyle work from the @dedography and @hadygphy streams",
-            lifeStories[0],
-            lifeStories,
+            "PORTRAITS / PEOPLE",
+            "The person\nin frame.",
+            "Portraits shaped by expression, gesture and presence — from artist portraits to people in their environment.",
+            portraitStories[0],
+            portraitStories,
+            true,
+          )}
+          {renderChapter(
+            "fashion",
+            "05",
+            "FASHION / BEAUTY",
+            "Clothes\nin motion.",
+            "Editorial fashion stories built around silhouette, styling, texture and the character of the frame.",
+            fashionStories[0],
+            fashionStories,
+          )}
+          {renderChapter(
+            "lifestyle",
+            "06",
+            "LIFESTYLE",
+            "Outside the\nframe.",
+            "A quieter stream of everyday scenes, personal observation and the details that give a place its atmosphere.",
+            lifestyleStories[0],
+            lifestyleStories,
             true,
           )}
         </div>
@@ -432,25 +486,31 @@ function App() {
           </div>
           <div className="archive-toolbar">
             <span>FILTER / {String(filteredPosts.length).padStart(2, "0")} FRAMES</span>
-            <div className="archive-filters" role="group" aria-label="Filter frame archive">
+            <div className="archive-toolbar-actions">
+              <div className="archive-filters" role="group" aria-label="Filter frame archive">
               {categories.map((category) => (
                 <button key={category} className={archiveFilter === category ? "archive-filter active" : "archive-filter"} onClick={() => setArchiveFilter(category)}>
                   {category}
                 </button>
               ))}
+              </div>
+              <div className="archive-view-toggle" role="group" aria-label="Archive view">
+                <button className={archiveView === "LIST" ? "active" : ""} onClick={() => setArchiveView("LIST")} aria-pressed={archiveView === "LIST"}>LIST</button>
+                <button className={archiveView === "GRID" ? "active" : ""} onClick={() => setArchiveView("GRID")} aria-pressed={archiveView === "GRID"}>GRID</button>
+              </div>
             </div>
           </div>
-          <div className="frame-index-list">
-            {filteredPosts.map((post, index) => (
+          <div className={archiveView === "GRID" ? "frame-index-list frame-index-grid" : "frame-index-list"}>
+            {filteredPosts.map((post, index) => archiveView === "GRID" ? (
+              <button className="frame-grid-card" key={post.id} onClick={() => openPost(post)}>
+                <span className="frame-grid-image">{post.media[0] && <img src={post.media[0].src} alt={post.title} loading="lazy" />}</span>
+                <span className="frame-grid-meta"><b>{post.title}</b><small>{categoryLabel(post.category)} / {dateLabel(post.date)}</small></span>
+              </button>
+            ) : (
               <button className="frame-index-row" key={post.id} onClick={() => openPost(post)}>
                 <span className="frame-index-number">{String(index + 1).padStart(2, "0")}</span>
-                <span className="frame-index-thumb">
-                  {post.media[0] && <img src={post.media[0].src} alt={post.title} loading="lazy" />}
-                </span>
-                <span className="frame-index-name">
-                  <b>{post.title}</b>
-                  <small>@{post.handle}</small>
-                </span>
+                <span className="frame-index-thumb">{post.media[0] && <img src={post.media[0].src} alt={post.title} loading="lazy" />}</span>
+                <span className="frame-index-name"><b>{post.title}</b><small>@{post.handle}</small></span>
                 <span className="frame-index-category">{categoryLabel(post.category)}</span>
                 <span className="frame-index-date">{dateLabel(post.date)}</span>
                 <ArrowUpRight size={16} />
@@ -477,7 +537,7 @@ function App() {
               ))}
             </div>
           </div>
-          <div className="behance-strip">
+          <div className="behance-grid">
             {filteredBehanceProjects.map((project, index) => (
               <a className="behance-project" href={project.url} target="_blank" rel="noreferrer" key={project.slug}>
                 <div className="behance-project-image">
@@ -497,11 +557,11 @@ function App() {
           <div className="about-layout">
             <h2>Hady<br /><em>Osama.</em></h2>
             <div className="about-copy">
-              <p className="about-lead">A photographer based in Giza, Egypt. Hady's current public work spans on-set stills, live music, events, portraits, fashion and lifestyle.</p>
+              <p className="about-lead">A photographer based in Giza, Egypt. Hady's public work spans on-set stills, live music, events, portraits, fashion and lifestyle, alongside selected commercial and sport projects.</p>
               <p>From production sets to live stages and portrait sessions, the work follows the details that give a moment its atmosphere — light, gesture, place and the people within it</p>
               <div className="about-experience">
                 <span>PHOTOGRAPHIC DISCIPLINES</span>
-                <p>ON SET <i /> LIVE MUSIC <i /> EVENTS <i /> PORTRAITS <i /> FASHION <i /> LIFESTYLE</p>
+                <p>ON SET <i /> LIVE MUSIC <i /> EVENTS <i /> PORTRAITS <i /> FASHION <i /> LIFESTYLE <i /> COMMERCIAL <i /> SPORT</p>
               </div>
               <div className="about-channels">
                 {portfolio.profiles.map((profile) => (
@@ -522,7 +582,7 @@ function App() {
             <a className="contact-cta" href={portfolio.taplink} target="_blank" rel="noreferrer">START AN ENQUIRY <ArrowUpRight size={19} /></a>
           </div>
           <div className="contact-bottom">
-            <span>ON-SET / LIVE MUSIC / EVENTS / PORTRAITS / FASHION</span>
+            <span>ON SET / LIVE MUSIC / EVENTS / PORTRAITS / FASHION / LIFESTYLE / COMMERCIAL / SPORT</span>
             <span>© HADY OSAMA — 2026</span>
           </div>
         </section>
@@ -559,7 +619,15 @@ function App() {
                 <aside className="viewer-info">
                   <span className="section-eyebrow">{viewerCategory} / {dateLabel(viewerDate)}</span>
                   <h2>{viewerTitle}</h2>
-                  {viewerCaption && <p>{viewerCaption.slice(0, 260)}</p>}
+                  {viewerDescription && <p className="viewer-description">{viewerDescription.slice(0, 220)}</p>}
+                  {viewerCredits.length > 0 && (
+                    <div className="viewer-credits">
+                      <span className="viewer-credits-label">SOURCE CREDITS</span>
+                      {viewerCredits.map((credit) => (
+                        <div className="viewer-credit-row" key={credit.role + credit.value}><b>{credit.role}</b><span>{credit.value}</span></div>
+                      ))}
+                    </div>
+                  )}
                   <div className="viewer-info-rule" />
                   <span className="viewer-source">{viewer?.kind === "post" ? `@${viewer.item.handle}` : viewer?.item.account}</span>
                   {viewerSource && <a href={viewerSource} target="_blank" rel="noreferrer">OPEN SOURCE <ArrowUpRight size={14} /></a>}

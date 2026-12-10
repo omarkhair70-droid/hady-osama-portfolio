@@ -4,21 +4,21 @@ A bespoke editorial photography archive for Hady Osama, built with React, TypeSc
 
 ## Art direction
 
-The site is conceived as **THE IMAGE INDEX**: a photographic archive organized around three connected streams, with a dark editorial interface, restrained signal-red accents, serif display typography, image-led chapter layouts and a keyboard-accessible frame viewer.
+The site is conceived as **THE IMAGE INDEX**: an editorial photographic archive with eight discipline entry points, six image-led chapters, a dark charcoal / warm paper visual system, restrained signal-red accents, serif display typography, and a keyboard-accessible image viewer with source-backed production credits.
 
 - On-set stills — `@hadygraphy`
 - Live events — `@hadygphy`
 - Lifestyle / fashion — `@dedography`
 
-See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the original visual direction. [docs/PHOTOGRAPHY_BENCHMARK.md](docs/PHOTOGRAPHY_BENCHMARK.md) contains the award-winning photographer research, official award references and portfolio comparisons. [docs/CREATIVE_BRIEFS.md](docs/CREATIVE_BRIEFS.md) contains the project brief, discipline briefs and proposed site architecture. See [docs/ASSET_HANDOFF.md](docs/ASSET_HANDOFF.md) for the official Instagram export handoff required to complete the historical archive.
+See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the original visual direction. [docs/PHOTOGRAPHY_BENCHMARK.md](docs/PHOTOGRAPHY_BENCHMARK.md) contains the photographer and photography-award research. [docs/PHASE_03_WEB_AWARDS_RESEARCH.md](docs/PHASE_03_WEB_AWARDS_RESEARCH.md) documents awarded photography websites, exact award tiers and digital-experience analysis. [docs/PHASE_03_ART_DIRECTION.md](docs/PHASE_03_ART_DIRECTION.md) contains the curation map, per-discipline art direction and Phase 03 acceptance checklist. [docs/CREATIVE_BRIEFS.md](docs/CREATIVE_BRIEFS.md) contains the project brief and discipline briefs. See [docs/ASSET_HANDOFF.md](docs/ASSET_HANDOFF.md) for the official Instagram export handoff required to complete the historical archive.
 
 ## Imported work
 
 - 35 posts currently visible on the three public Instagram profile grids.
-- 73 unique Instagram image frames captured as local assets (30.90 MB).
+- 73 unique Instagram image frames captured as local assets (30.90 MB); 72 dimension-validated stills are eligible for display and one zero-dimension media placeholder is excluded.
 - 26 grouped stories across on-set stills, live music, events, portraits, fashion and lifestyle.
 - 8 discipline entry points: On Set & BTS, Live Music, Events & Performance, Portraits & People, Fashion & Beauty, Lifestyle, Commercial & Brand, and Sport & Movement.
-- 4 narrative chapters, a 35-post archive with discipline filters, and a separately filterable Behance project index.
+- 6 distinct narrative chapters (On Set, Live Music, Events, Portraits, Fashion and Lifestyle), a 35-post archive with List/Grid views and discipline filters, and a separately filterable responsive Behance project grid.
 - 12 first-page Behance project entries: 11 original public cover images and one clearly labelled related Instagram frame for Party MR1, whose Behance cover could not be retrieved in this session.
 - 84 local image files total (Instagram frames + Behance covers), approximately 31.65 MB.
 
@@ -38,7 +38,7 @@ npm run dev
 npm run build
 ```
 
-The production build has passed. Desktop and mobile QA now covers 8 discipline cards, 4 narrative chapters, 35 Instagram archive rows, event filtering, Behance category filters (including Commercial and Sport), project viewer, keyboard dismissal and mobile navigation. The remaining work is full archive acquisition, project/credit verification with Hady, and final art-direction review before production promotion.
+The production build has passed. Desktop and mobile QA covers 8 discipline cards, 6 chapters, 35 archive rows in List and Grid modes, Events filtering, Behance Commercial/Sport filters, source-backed project credits, viewer keyboard dismissal, mobile navigation and responsive layouts. The remaining work is full archive acquisition, project/credit review with Hady and final approval before production promotion.
 
 ## Public sources
 
@@ -50,5 +50,5 @@ The production build has passed. Desktop and mobile QA now covers 8 discipline c
 
 ## Deployment checkpoint (10 December 2026)
 
-The `feat/hady-cinematic-archive` preview is deployed and READY on Vercel at commit `9bcd4c8`. Production remains on `main` at `8b36dc2`; no production promotion has been performed. The preview uses Vercel Authentication, so review access is provided through a temporary share link outside this repository.
+The `feat/hady-cinematic-archive` branch preview is deployed on Vercel and is verified separately from production. Every push updates the branch preview. Production remains on `main` at `8b36dc2`; no production promotion has been performed. The preview uses Vercel Authentication, so review access is provided through a temporary share link outside this repository.
 

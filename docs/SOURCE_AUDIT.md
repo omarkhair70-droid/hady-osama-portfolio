@@ -40,16 +40,18 @@ These are retained as retrieval leads only. The profile's next-page route and in
 
 ## Deployment checkpoint
 
-- Commit `cc7eb13` on `feat/hady-cinematic-archive` has a Vercel preview deployment in `READY` state.
+- The `feat/hady-cinematic-archive` branch has an automatically updated Vercel preview; the Phase 03 preview was verified in `READY` state after the research and design implementation.
 - The production deployment still points to `main` at `8b36dc2`; the new portfolio has not been promoted to production.
-- The preview is protected by Vercel Authentication. A temporary review link was generated for the user and expires on 11 December 2026 at 09:18 (local Vercel display time).
+- The preview is protected by Vercel Authentication. Review access is provided through a temporary share link; verify its current expiry in Vercel before forwarding it.
 
 ## Updated portfolio architecture — 10 December 2026
 
-The current site build now separates the work into eight discipline entry points: On Set & BTS, Live Music, Events & Performance, Portraits & People, Fashion & Beauty, Lifestyle, Commercial & Brand, and Sport & Movement. The narrative area uses four chapters (On Set, Live Music, Events, People/Fashion/Life), while the Instagram archive and Behance project archive have separate category filters.
+The site now has eight discipline entry points: On Set & BTS, Live Music, Events & Performance, Portraits & People, Fashion & Beauty, Lifestyle, Commercial & Brand, and Sport & Movement. Six separate editorial chapters cover On Set, Live Music, Events, Portraits, Fashion and Lifestyle. Commercial and Sport remain discoverable through the Behance project index until the original archive supports deeper galleries.
 
-The AOP, IPA, Sony World Photography Awards, Abbey Road Music Photography Awards and World Food Photography Awards research is documented in `docs/PHOTOGRAPHY_BENCHMARK.md`. The category-level photography and project briefs are documented in `docs/CREATIVE_BRIEFS.md`. These award winners and photographers are internal benchmarks only; the public site does not attribute their awards, work or clients to Hady.
+The Instagram archive now has List and Grid modes, category filters, a full-screen viewer, keyboard navigation and source-backed production-credit extraction. The Behance project archive is a responsive grid with independent category filters. Invalid zero-dimension media is excluded from rendered galleries: 73 image files were captured, 72 stills pass dimension validation, and one zero-dimension placeholder is not displayed.
+
+The AOP, IPA, Sony World Photography Awards, Abbey Road Music Photography Awards and World Food Photography Awards research is documented in `docs/PHOTOGRAPHY_BENCHMARK.md`. Award-winning website research, exact award tiers and live site analysis are documented in `docs/PHASE_03_WEB_AWARDS_RESEARCH.md`. The curation map, discipline art direction and Phase 03 acceptance criteria are in `docs/PHASE_03_ART_DIRECTION.md`. These awards and external photographers remain internal benchmarks only; the public site does not attribute their work, clients or awards to Hady.
 
 Food & Drink and Weddings remain conditional disciplines. Hady's Behance profile mentions them, but the current 35-post public Instagram sample does not provide a substantial dedicated set. Do not publish empty or stock-filled galleries.
 
-Browser QA for this iteration: 8 discipline cards, 4 chapters, 35 archive rows, 3 Events rows after filtering, 3 Commercial Behance projects, 1 Sport Behance project, viewer open/close with Escape, mobile menu, zero page errors and zero failed network requests.
+Browser QA for Phase 03: 8 discipline cards, 6 chapters, 35 archive rows in both List and Grid modes, 3 Events rows after filtering, 3 Commercial Behance projects, 1 Sport Behance project, viewer open/close with Escape, 4 source-backed credits on the Breadfast sequence, mobile menu, no horizontal overflow at 390px, zero page errors and zero failed network requests.

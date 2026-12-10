@@ -30,21 +30,22 @@ Make the quality and range of Hady's photographic work immediately legible to a 
 ### Positioning
 Use the verified positioning already present in Hady's main profile: **On-Set Stills Photographer**, with connected streams for live/events and lifestyle/fashion. Behance also describes a wider practice spanning fashion, food, BTS, events and weddings. The current public Instagram sample visibly supports on-set/BTS, live music/events, portraits, fashion and lifestyle. Food and wedding work need further source material before becoming prominent public disciplines.
 
-Do not write a generic claim such as "capturing every moment". The positioning should be specific to the three connected bodies of work and the actual images.
+Do not write a generic claim such as "capturing every moment". The site uses three connected source channels to present eight discipline entry points, but the public wording must describe only work that is actually visible and verified.
 
 ## 2. Proposed site map
 
 ### Primary navigation
-- Home / Selected Work
-- On Set & Production
+- Selected Work
+- Disciplines
+- On Set & BTS
 - Live Music
 - Events & Performance
-- Portraits
+- Portraits & People
 - Fashion & Beauty
-- Commercial & Lifestyle
-- Archive
-- About
-- Contact
+- Lifestyle
+- Project Archive (Behance)
+- About / Info
+- Contact / Enquiries
 
 ### Conditional disciplines
 - Food & Drink — create a dedicated landing page only after a meaningful set of Hady's original food images is collected.
@@ -260,3 +261,28 @@ Do not publish a direct email, phone number, "available full-time" claim, agent 
 - Never invent a client, project brief, job title, production credit, result, award, or metric.
 - Never label a campaign "commissioned by" a brand unless the commission is confirmed.
 - The site should show the range of Hady's work without claiming he has equal depth in every photographic genre.
+
+## 11. Phase 03 — award-informed digital art direction
+
+The award-winning photographer website research and exact award tiers are documented in `docs/PHASE_03_WEB_AWARDS_RESEARCH.md`. The implementation decisions, curation map, per-discipline art direction, responsive rules, motion, accessibility and acceptance checklist are documented in `docs/PHASE_03_ART_DIRECTION.md`.
+
+### Awarded website principles adopted
+- A dual project index: a clear text/list route and an image-led visual route.
+- Distinct entry points into each photographic discipline.
+- A continuous next/previous project path and a proper archive.
+- Editorial typography that frames images rather than competes with them.
+- A deliberate mix of dark cinematic and warm paper surfaces, while keeping one coherent identity.
+- One or two signature interactions; no unnecessary WebGL, forced preloader or autoplay sound.
+- Responsive image sequencing, keyboard-accessible viewer, reduced-motion support and accurate project credits.
+
+### Current Phase 03 implementation
+- Eight discipline cards: On Set & BTS, Live Music, Events & Performance, Portraits & People, Fashion & Beauty, Lifestyle, Commercial & Brand, Sport & Movement.
+- Six dedicated editorial chapters: On Set, Live Music, Events, Portraits, Fashion, Lifestyle.
+- Commercial and Sport remain within the Behance project index because the currently imported evidence is limited to three commercial projects and one sport project.
+- Instagram archive has List and Grid views, with category filtering.
+- Behance archive is a responsive grid with independent category filters.
+- Image viewer displays source-backed production credits when the original caption includes known role labels.
+- Media with zero width or height is excluded from visible sequences.
+
+### Content gates
+Food & Drink and Weddings remain pending until Hady supplies enough original work for coherent galleries. Do not use stock imagery or infer that a profile bio proves a substantial portfolio in those disciplines.

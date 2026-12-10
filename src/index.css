@@ -259,7 +259,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-o
   .mobile-wordmark { font-size: 22px; }
   .mobile-wordmark span { font-size: .5em; margin-top: 4px; }
   .mobile-menu-toggle { display: grid; place-items: center; border: 0; background: transparent; color: var(--paper); padding: 7px; }
-  .mobile-menu { position: fixed; inset: 62px 0 0; z-index: 39; display: flex; flex-direction: column; gap: 0; padding: 30px 7vw; background: #090a0b; }
+  .mobile-menu { position: fixed; inset: 62px 0 0; z-index: 39; display: flex; flex-direction: column; gap: 0; padding: 30px 7vw 44px; background: #090a0b; overflow-y: auto; overscroll-behavior: contain; }
   .mobile-menu a { display: flex; align-items: center; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--paper); font: 500 25px var(--serif); }
   .mobile-menu a span { color: var(--red); font: 8px var(--mono); }
   .hero-section { min-height: auto; padding: 20px 6vw 16px; }
@@ -504,6 +504,177 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-o
   .behance-toolbar { align-items: flex-start; flex-direction: column; gap: 10px; margin-top: 28px; }
   .behance-filters { gap: 2px; }
   .behance-filter { padding: 7px 7px; font-size: 6px; }
+}
+
+
+/* Phase 03 — award-informed editorial refinements */
+.desktop-sidebar { overflow-y: auto; scrollbar-width: none; }
+.desktop-sidebar::-webkit-scrollbar { display: none; }
+.sidebar-nav a { padding: 9px 0; }
+.hero-image-stage .hero-main-image img { object-position: center 44%; }
+.discipline-card-image { aspect-ratio: .86 / 1; }
+.discipline-card-image img { object-position: center center; }
+
+.chapter-section { transition: background-color .35s ease, color .35s ease; }
+.chapter-section.chapter-on-set { background: #0b0c0d; }
+.chapter-section.chapter-live { background: #08090a; }
+.chapter-section.chapter-events { background: #151719; }
+.chapter-section.chapter-people,
+.chapter-section.chapter-fashion {
+  margin-left: -4.4vw;
+  margin-right: -4.4vw;
+  padding-left: 4.4vw;
+  padding-right: 4.4vw;
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom-color: var(--line-dark);
+}
+.chapter-section.chapter-lifestyle {
+  margin-left: -4.4vw;
+  margin-right: -4.4vw;
+  padding-left: 4.4vw;
+  padding-right: 4.4vw;
+  background: var(--paper-deep);
+  color: var(--ink);
+  border-bottom-color: var(--line-dark);
+}
+.chapter-section.chapter-people .chapter-kicker,
+.chapter-section.chapter-fashion .chapter-kicker,
+.chapter-section.chapter-lifestyle .chapter-kicker { color: #686a65; }
+.chapter-section.chapter-people .chapter-kicker span:first-child,
+.chapter-section.chapter-fashion .chapter-kicker span:first-child,
+.chapter-section.chapter-lifestyle .chapter-kicker span:first-child { color: var(--red-deep); }
+.chapter-section.chapter-people .chapter-copy h2,
+.chapter-section.chapter-fashion .chapter-copy h2,
+.chapter-section.chapter-lifestyle .chapter-copy h2 { color: var(--ink); }
+.chapter-section.chapter-people .chapter-copy h2 em,
+.chapter-section.chapter-fashion .chapter-copy h2 em,
+.chapter-section.chapter-lifestyle .chapter-copy h2 em { color: var(--red-deep); }
+.chapter-section.chapter-people .chapter-description,
+.chapter-section.chapter-fashion .chapter-description,
+.chapter-section.chapter-lifestyle .chapter-description { color: #62645f; }
+.chapter-section.chapter-people .chapter-rule,
+.chapter-section.chapter-fashion .chapter-rule,
+.chapter-section.chapter-lifestyle .chapter-rule { background: var(--line-dark); }
+.chapter-section.chapter-people .chapter-story-link,
+.chapter-section.chapter-fashion .chapter-story-link,
+.chapter-section.chapter-lifestyle .chapter-story-link {
+  color: #171819;
+  border-bottom-color: var(--line-dark);
+}
+.chapter-section.chapter-people .chapter-story-number,
+.chapter-section.chapter-fashion .chapter-story-number,
+.chapter-section.chapter-lifestyle .chapter-story-number { color: var(--red-deep); }
+.chapter-section.chapter-people .chapter-story-count,
+.chapter-section.chapter-fashion .chapter-story-count,
+.chapter-section.chapter-lifestyle .chapter-story-count { color: #77786f; }
+.chapter-section.chapter-people .chapter-story-link svg,
+.chapter-section.chapter-fashion .chapter-story-link svg,
+.chapter-section.chapter-lifestyle .chapter-story-link svg { color: #77786f; }
+.chapter-section.chapter-people .chapter-account-link,
+.chapter-section.chapter-fashion .chapter-account-link,
+.chapter-section.chapter-lifestyle .chapter-account-link { color: var(--ink); }
+.chapter-section.chapter-people .chapter-secondary-image,
+.chapter-section.chapter-fashion .chapter-secondary-image { border-color: var(--paper); background: var(--paper); }
+.chapter-section.chapter-lifestyle .chapter-secondary-image { border-color: var(--paper-deep); background: var(--paper-deep); }
+.chapter-section.chapter-people .chapter-image-index,
+.chapter-section.chapter-fashion .chapter-image-index,
+.chapter-section.chapter-lifestyle .chapter-image-index,
+.chapter-section.chapter-people .chapter-image-action,
+.chapter-section.chapter-fashion .chapter-image-action,
+.chapter-section.chapter-lifestyle .chapter-image-action { text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+
+.archive-toolbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap; }
+.archive-view-toggle { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); }
+.archive-view-toggle button {
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #8f918a;
+  font: 7px var(--mono);
+  letter-spacing: .09em;
+  cursor: pointer;
+}
+.archive-view-toggle button.active { border-color: var(--red); color: var(--paper); background: rgba(201,71,59,.12); }
+.frame-index-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 14px;
+  padding-top: 17px;
+}
+.frame-grid-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  text-align: left;
+  cursor: pointer;
+}
+.frame-grid-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: .82 / 1;
+  overflow: hidden;
+  background: #222629;
+}
+.frame-grid-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .35s;
+  filter: saturate(.88);
+}
+.frame-grid-card:hover .frame-grid-image img { transform: scale(1.04); filter: saturate(1); }
+.frame-grid-meta { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; }
+.frame-grid-meta b { font: 500 12px/1.35 var(--sans); }
+.frame-grid-meta small { color: #858780; font: 7px var(--mono); letter-spacing: .08em; }
+
+.behance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 17px;
+  padding-top: 38px;
+}
+.behance-grid .behance-project-image { height: auto; aspect-ratio: .92 / 1; }
+.behance-grid .behance-project-image img { object-fit: cover; }
+.behance-grid .behance-project h3 { font-size: 19px; }
+
+.viewer-info { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #555 transparent; }
+.viewer-description { color: #a7a9a1; font-size: 10px; line-height: 1.7; margin: 0; }
+.viewer-credits { margin-top: 17px; padding-top: 13px; border-top: 1px solid var(--line); }
+.viewer-credits-label { display: block; margin-bottom: 9px; color: var(--red); font: 7px var(--mono); letter-spacing: .13em; }
+.viewer-credit-row { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 8px; padding: 5px 0; border-bottom: 1px solid rgba(238,234,226,.07); }
+.viewer-credit-row b { color: #a7a9a1; font: 7px/1.5 var(--mono); text-transform: uppercase; }
+.viewer-credit-row span { color: #d4d1ca; font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
+
+@media (max-width: 1150px) {
+  .frame-index-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .behance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .chapter-section.chapter-people,
+  .chapter-section.chapter-fashion,
+  .chapter-section.chapter-lifestyle {
+    margin-left: -6vw;
+    margin-right: -6vw;
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+  .archive-toolbar-actions { width: 100%; align-items: flex-start; flex-direction: column; gap: 10px; }
+  .archive-view-toggle { align-self: flex-end; }
+  .frame-index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
+  .frame-grid-meta b { font-size: 10px; }
+  .frame-grid-meta small { font-size: 6px; }
+  .behance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 10px; padding-top: 28px; }
+  .behance-grid .behance-project-image { aspect-ratio: .82 / 1; }
+  .behance-grid .behance-project h3 { font-size: 16px; }
+  .viewer-info { max-height: 32vh; }
+  .viewer-credits { margin-top: 10px; padding-top: 8px; }
+  .viewer-credit-row { grid-template-columns: 78px minmax(0,1fr); padding: 4px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
