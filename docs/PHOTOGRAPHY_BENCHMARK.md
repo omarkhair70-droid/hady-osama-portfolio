@@ -29,7 +29,7 @@ AOP is especially relevant to Hady's commissioned/commercial practice because it
 Important: AOP's published Food & Drink result lists two Silver winners; do not invent a Gold winner for that category. AOP's Project category explicitly values a long-term subject-led narrative in a 10–20 image sequence.
 
 ### International Photography Awards (IPA) — 2026
-Official winners: https://photoawards.com/winner/?compName=IPA+2026
+Official winners: https://www.photoawards.com/winner/index.php?compName=IPA+2026
 
 The 2026 professional category winners surfaced in the official results include:
 - Advertising: Chris Sorensen — *Alan Cumming*.
@@ -191,6 +191,29 @@ The award status below is only included where the award source above or the phot
 - Verified recognition: Sony World Photography Awards 2026 Professional Sport winner for *Buzkashi* and AOP Portrait Gold (2025).
 - Study: action can be photographed as both spectacle and human character.
 
+### H. Weddings and wedding photojournalism
+
+This is a conditional reference area because Hady's Behance profile mentions wedding photography, but the current public Instagram sample does not yet contain a substantial wedding set.
+
+**Tom Tomeij** — https://www.fearlessphotographers.com/
+- Verified recognition: Fearless Photographer of the Year 2025.
+- Study: documentary timing, authentic reactions, emotional moments and a consistent visual signature across a complete wedding story.
+- Official ranking: https://www.fearlessphotographers.com/top-photographers-of-2025.cfm
+
+**Coralie Garavel** — https://www.wpja.com/
+- Verified recognition: WPJA International Photographer of the Year 2025.
+- Study: wedding photojournalism, documentary observation and a full-day narrative.
+- Official results: https://www.wpja.com/content/wpja-poy-and-top-150-international-wedding-photographers-2025
+
+**Seiji Nishimori** — https://thesocieties.net/
+- Verified recognition: The Society of Photographers Wedding Photographer of the Year 2025.
+- Study: wedding storytelling and professional presentation across a complete wedding portfolio.
+- Official result: https://thesocieties.net/the-society-of-photographers-photographer-of-the-year-2025/wedding-photographer-of-the-year-2025/
+
+**International Wedding Photographer of the Year (IWPOTY)** — https://iwpoty.com/
+- The 2026 awards separate Couple Portrait, Dance Floor, Black & White, From Above, Epic Location, I-Do Crew, Lit!, Solo Portrait, Engagement / Non-Wedding and other specialist wedding-image categories.
+- Study: wedding portfolios can be structured around distinct visual moments and photographic approaches, rather than one undifferentiated gallery.
+
 ## 3. What the research means for Hady's site
 
 1. Do not make one generic gallery called "Photography". The industry treats live music, unit stills, fashion/beauty, portrait, lifestyle, food, advertising and sport as different practices with different visual goals.
@@ -207,10 +230,14 @@ The award status below is only included where the award source above or the phot
 ## 4. Source list
 
 - AOP 40th Awards 2025: https://www.aopawards.com/40th-aop-awards-winners-announced/
-- IPA 2026 winners: https://photoawards.com/winner/?compName=IPA+2026
+- IPA 2026 winners: https://www.photoawards.com/winner/index.php?compName=IPA+2026
 - Sony World Photography Awards 2026: https://www.sony.eu/presscentre/sony-world-photography-awards-2026-overall-winners-announced
 - Abbey Road Music Photography Awards 2025: https://www.abbeyroad.com/news/announcing-the-winners-of-the-music-photography-awards-2025
 - World Food Photography Awards overall winners: https://www.worldfoodphotographyawards.com/category/overall-winners/
 - World Photography Organisation — Hugh Fox: https://www.worldphoto.org/team-profile/hugh-fox-united-kingdom
 - Jonathan Knowles biography and awards: https://jknowles.com/about/
+- Fearless Photographers 2025 ranking: https://www.fearlessphotographers.com/top-photographers-of-2025.cfm
+- WPJA 2025 Photographer of the Year: https://www.wpja.com/content/wpja-poy-and-top-150-international-wedding-photographers-2025
+- The Society of Photographers Wedding Photographer of the Year 2025: https://thesocieties.net/the-society-of-photographers-photographer-of-the-year-2025/wedding-photographer-of-the-year-2025/
+- International Wedding Photographer of the Year: https://iwpoty.com/
 - Hady's source archive: https://www.behance.net/hadyosama2 and the three Instagram profiles recorded in `src/data/portfolio.json`.
