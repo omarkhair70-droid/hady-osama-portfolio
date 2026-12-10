@@ -390,3 +390,5 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   .featured-project-frame{min-width:0;max-width:84%;flex:0 1 auto}
   .featured-project-frame>img{max-width:100%;min-width:0}
 }
+
+@media(max-width:760px){.home-scene{grid-template-columns:minmax(0,1fr)}.home-composition{flex:0 0 auto}}
