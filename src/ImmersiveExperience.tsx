@@ -206,18 +206,30 @@ function App() {
   useEffect(() => {
     if (scene === "HOME") return;
     const oldOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
+    const focusTimer = window.setTimeout(() => document.querySelector<HTMLElement>("[data-scene-close]")?.focus(), prefersReducedMotion ? 0 : 180);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); closeScene(); }
       if (scene === "PROJECT" && event.key === "ArrowLeft") { event.preventDefault(); moveFrame(-1); }
       if (scene === "PROJECT" && event.key === "ArrowRight") { event.preventDefault(); moveFrame(1); }
+      if (event.key === "Tab") {
+        const panel = document.querySelector<HTMLElement>(".project-scene, .archive-scene, .worlds-scene, .about-scene, .contact-scene");
+        const focusable = Array.from(panel?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], summary, [tabindex]:not([tabindex="-1"])') ?? []);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = oldOverflow;
       window.removeEventListener("keydown", onKey);
+      if (previousFocus?.isConnected) previousFocus.focus();
     };
-  }, [scene, closeScene, moveFrame]);
+  }, [scene, closeScene, moveFrame, prefersReducedMotion]);
 
   useEffect(() => {
     if (scene !== "HOME") return;
@@ -231,12 +243,6 @@ function App() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [scene, moveProject, activeProject, selectProject]);
-
-  useEffect(() => {
-    if (scene === "HOME") return;
-    const timer = window.setTimeout(() => document.querySelector<HTMLElement>("[data-scene-close]")?.focus(), prefersReducedMotion ? 0 : 180);
-    return () => window.clearTimeout(timer);
-  }, [scene, prefersReducedMotion]);
 
   const updatePointer = (event: ReactPointerEvent<HTMLElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
