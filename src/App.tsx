@@ -158,10 +158,14 @@ function App() {
   const [behanceFilter, setBehanceFilter] = useState("ALL");
   const [viewer, setViewer] = useState<({ kind: "story"; item: Story } | { kind: "post"; item: Post }) | null>(null);
   const [viewerIndex, setViewerIndex] = useState(0);
-  const [heroMode, setHeroMode] = useState<"RIBBON" | "MOSAIC">("RIBBON");
+  const [heroMode, setHeroMode] = useState<"RIBBON" | "MOSAIC" | "STACK">("RIBBON");
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [siteTheme, setSiteTheme] = useState<"LIGHT" | "DARK">("LIGHT");
   const [journeyLayout, setJourneyLayout] = useState<"WIDE" | "ALTERNATING">("WIDE");
   const [projectWallIndex, setProjectWallIndex] = useState(0);
-  const [workMode, setWorkMode] = useState<"VISUAL" | "INDEX">("VISUAL");
+  const [projectIndexOpen, setProjectIndexOpen] = useState(false);
+  const [categoryIndex, setCategoryIndex] = useState(0);
+  const [workMode, setWorkMode] = useState<"STAGE" | "VISUAL" | "INDEX">("STAGE");
   const [viewerMode, setViewerMode] = useState<"SEQUENCE" | "JOURNEY" | "SHEET" | "EDITORIAL">("SEQUENCE");
   const [discoveryFilter, setDiscoveryFilter] = useState("ALL");
   const [discoveryIndex, setDiscoveryIndex] = useState(0);
@@ -172,6 +176,9 @@ function App() {
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
   const viewerPanelRef = useRef<HTMLDivElement>(null);
   const viewerCloseRef = useRef<HTMLButtonElement>(null);
+  const projectIndexCloseRef = useRef<HTMLButtonElement>(null);
+  const projectIndexTriggerRef = useRef<HTMLButtonElement>(null);
+  const projectIndexPanelRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
   const storyById = (id: string) => stories.find((story) => story.id === id);
@@ -197,6 +204,22 @@ function App() {
     { label: "Commercial & Brand", category: "COMMERCIAL", description: "Selected brand and commercial projects from Behance.", cover: commercialProjects[0]?.image || null, count: commercialProjects.length },
     { label: "Sport & Movement", category: "SPORT", description: "Movement-led coverage in the project archive.", cover: sportProjects[0]?.image || null, count: sportProjects.length },
   ].filter((item) => item.cover && item.count > 0);
+
+  const activeDiscipline = disciplineItems[categoryIndex] || disciplineItems[0];
+  const moveDiscipline = (step: number) => {
+    const total = disciplineItems.length;
+    if (total) setCategoryIndex((current) => (current + step + total) % total);
+  };
+  const openDiscipline = (category: string) => {
+    const chapterTargets: Record<string, string> = { "ON SET": "on-set", LIVE: "live", EVENTS: "events", PEOPLE: "people", FASHION: "fashion", LIFE: "lifestyle" };
+    if (category === "COMMERCIAL" || category === "SPORT") {
+      setBehanceFilter(category);
+      document.getElementById("behance")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    } else {
+      document.getElementById(chapterTargets[category])?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    }
+  };
+  const changeHeroMode = () => setHeroMode((mode) => mode === "RIBBON" ? "MOSAIC" : mode === "MOSAIC" ? "STACK" : "RIBBON");
 
   const filteredPosts = useMemo(
     () => archiveFilter === "ALL" ? posts : posts.filter((post) => post.category === archiveFilter),
@@ -288,6 +311,29 @@ function App() {
   }, []);
   useEffect(() => { discoveryRailRef.current?.scrollTo({ left: 0, behavior: "instant" }); setDiscoveryIndex(0); }, [discoveryFilter]);
   useEffect(() => { setProjectWallIndex(0); }, [behanceFilter]);
+
+  useEffect(() => {
+    if (!projectIndexOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    projectIndexCloseRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); setProjectIndexOpen(false); }
+      if (event.key === "Tab") {
+        const focusable = Array.from(projectIndexPanelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])') ?? []);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      if (projectIndexTriggerRef.current?.isConnected) projectIndexTriggerRef.current.focus();
+    };
+  }, [projectIndexOpen]);
 
 
   useEffect(() => {
@@ -460,7 +506,7 @@ function App() {
   };
 
   return (
-    <div className="site-shell">
+    <div className="site-shell" data-theme={siteTheme.toLowerCase()}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div ref={readingProgressRef} className="reading-progress" aria-hidden="true" />
       <aside className="desktop-sidebar">
@@ -498,6 +544,7 @@ function App() {
 
       <header className="mobile-header">
         <a className="mobile-wordmark" href="#top">HADY<span>OSAMA</span></a>
+        <button className="mobile-theme-toggle" onClick={() => setSiteTheme((theme) => theme === "LIGHT" ? "DARK" : "LIGHT")} aria-label={siteTheme === "LIGHT" ? "Switch to dark mode" : "Switch to light mode"}>{siteTheme === "LIGHT" ? "DARK" : "LIGHT"}</button>
         <button ref={mobileMenuToggleRef} className="mobile-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation">
           {mobileOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
@@ -527,11 +574,12 @@ function App() {
             <nav aria-label="Signature navigation">
               <a href="#discover">INDEX</a><span>/</span><a href="#info">ABOUT</a><span>/</span><a href="#contact">CONTACT</a>
             </nav>
+            <button className="signature-theme-toggle" onClick={() => setSiteTheme((theme) => theme === "LIGHT" ? "DARK" : "LIGHT")} aria-label={siteTheme === "LIGHT" ? "Switch to dark mode" : "Switch to light mode"}>{siteTheme === "LIGHT" ? "DARK MODE" : "LIGHT MODE"}</button>
             <span className="signature-year">(O)</span>
           </header>
           <div className="signature-animation-control">
-            <button onClick={() => setHeroMode((mode) => mode === "RIBBON" ? "MOSAIC" : "RIBBON")} aria-label="Change image animation">
-              CHANGE ANIMATION <span>{heroMode === "RIBBON" ? "01" : "02"}</span>
+            <button onClick={changeHeroMode} aria-label="Change image animation">
+              CHANGE ANIMATION <span>{heroMode === "RIBBON" ? "01 / RIBBON" : heroMode === "MOSAIC" ? "02 / MOSAIC" : "03 / STACK"}</span>
             </button>
           </div>
           <div className="signature-stage" aria-label="Selected photographic stories">
@@ -541,15 +589,17 @@ function App() {
                   <motion.button
                     layout
                     key={story.id}
-                    className="signature-frame"
-                    onClick={() => openStory(story)}
+                    className={"signature-frame" + (heroIndex === index ? " is-selected" : "")}
+                    onClick={() => { setHeroIndex(index); openStory(story); }}
                     aria-label={"Open " + story.title}
                     initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: .96 }}
                     animate={{
                       opacity: 1,
-                      y: heroMode === "RIBBON" ? (index % 2 ? 7 : -7) : ((index % 3) - 1) * 18,
-                      rotate: heroMode === "RIBBON" ? 0 : (index % 2 ? 3 : -3),
-                      scale: heroMode === "RIBBON" ? 1 : (index === 4 ? 1.04 : .94),
+                      y: heroMode === "RIBBON" ? (index % 2 ? 7 : -7) : heroMode === "MOSAIC" ? ((index % 3) - 1) * 18 : 0,
+                      x: heroMode === "STACK" ? (index - heroIndex) * 11 : 0,
+                      rotate: heroMode === "RIBBON" ? 0 : heroMode === "MOSAIC" ? (index % 2 ? 3 : -3) : (index - heroIndex) * 1.8,
+                      scale: heroMode === "RIBBON" ? 1 : heroMode === "MOSAIC" ? (index === 4 ? 1.04 : .94) : (index === heroIndex ? 1.08 : .91),
+                      zIndex: heroMode === "STACK" ? 10 - Math.abs(index - heroIndex) : 1,
                     }}
                     exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -16, scale: .94 }}
                     transition={{ duration: prefersReducedMotion ? 0 : .48, delay: prefersReducedMotion ? 0 : index * .025, layout: { duration: prefersReducedMotion ? 0 : .42 } }}
@@ -565,7 +615,7 @@ function App() {
           <footer className="signature-footer">
             <p>Capturing moments, one frame<br/>at a time. Explore Hady's work.</p>
             <div className="signature-wordmark"><h1>Hady <em>Osama.</em></h1><span>PHOTOGRAPHY / CAIRO / EGYPT</span></div>
-            <div className="signature-index"><span>{String(heroStories.length).padStart(2,"0")} SELECTED STORIES</span><div>{heroStories.map((story,index)=><i key={story.id} className={index === 4 ? "active" : ""}/>)}</div></div>
+            <div className="signature-index"><span>{String(heroIndex + 1).padStart(2,"0")} / {String(heroStories.length).padStart(2,"0")} SELECTED STORIES</span><div className="signature-index-controls"><button onClick={() => setHeroIndex((index) => (index - 1 + heroStories.length) % heroStories.length)} aria-label="Previous selected story"><ArrowLeft size={13}/></button>{heroStories.map((story,index)=><i key={story.id} className={index === heroIndex ? "active" : ""}/>)}<button onClick={() => setHeroIndex((index) => (index + 1) % heroStories.length)} aria-label="Next selected story"><ArrowRight size={13}/></button></div></div>
           </footer>
         </section>
 
