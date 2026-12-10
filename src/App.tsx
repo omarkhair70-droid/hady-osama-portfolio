@@ -649,36 +649,72 @@ function App() {
             </div>
             <p>Explore Hady's work by discipline. Each stream has its own visual language, pace and photographic brief.</p>
           </div>
-          <div className="work-mode-bar"><span>WORK INDEX / {String(disciplineItems.length).padStart(2,"0")} DISCIPLINES</span><div role="group" aria-label="Work index view">{(["VISUAL","INDEX"] as const).map(mode=><button key={mode} onClick={()=>setWorkMode(mode)} aria-pressed={workMode===mode}>{mode}</button>)}</div></div>
-          <div className={"discipline-grid " + (workMode === "INDEX" ? "discipline-list-mode" : "discipline-visual-mode")}>
-            {disciplineItems.map((item, index) => (
-              <button className="discipline-card" key={item.category} onClick={() => {
-                const chapterTargets: Record<string, string> = {
-                  "ON SET": "on-set",
-                  LIVE: "live",
-                  EVENTS: "events",
-                  PEOPLE: "people",
-                  FASHION: "fashion",
-                  LIFE: "lifestyle",
-                };
-                if (item.category === "COMMERCIAL" || item.category === "SPORT") {
-                  setBehanceFilter(item.category);
-                  document.getElementById("behance")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-                } else {
-                  document.getElementById(chapterTargets[item.category])?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-                }
-              }}>
-                <div className="discipline-card-image">
-                  <img src={item.cover || ""} alt="" loading="lazy" />
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <ArrowUpRight size={17} />
-                </div>
-                <div className="discipline-card-meta"><span>{item.category}</span><span>{String(item.count).padStart(2, "0")} ITEMS</span></div>
-                <h3>{item.label}</h3>
-                <p>{item.description}</p>
-              </button>
-            ))}
+          <div className="work-mode-bar">
+            <span>WORK INDEX / {String(disciplineItems.length).padStart(2,"0")} DISCIPLINES</span>
+            <div role="group" aria-label="Work index view">
+              {(["STAGE","VISUAL","INDEX"] as const).map(mode=><button key={mode} onClick={()=>setWorkMode(mode)} aria-pressed={workMode===mode}>{mode}</button>)}
+            </div>
           </div>
+          {workMode === "STAGE" ? (
+            <div className="discipline-stage">
+              <div className="discipline-stage-main">
+                <AnimatePresence mode="wait" initial={false}>
+                  {activeDiscipline && <motion.button
+                    key={activeDiscipline.category}
+                    className="discipline-stage-image"
+                    onClick={() => openDiscipline(activeDiscipline.category)}
+                    initial={prefersReducedMotion ? false : {opacity:0,scale:1.035,x:20}}
+                    animate={{opacity:1,scale:1,x:0}}
+                    exit={prefersReducedMotion ? {opacity:0} : {opacity:0,scale:.98,x:-18}}
+                    transition={{duration:prefersReducedMotion?0:.55,ease:[.22,1,.36,1]}}
+                    aria-label={"Explore "+activeDiscipline.label}
+                  >
+                    <img src={activeDiscipline.cover || ""} alt={activeDiscipline.label} loading="lazy" decoding="async"/>
+                    <span className="discipline-stage-image-index">{String(categoryIndex+1).padStart(2,"0")} / {String(disciplineItems.length).padStart(2,"0")}</span>
+                    <span className="discipline-stage-image-action">ENTER DISCIPLINE <ArrowUpRight size={17}/></span>
+                  </motion.button>}
+                </AnimatePresence>
+                <div className="discipline-stage-copy">
+                  <span>{activeDiscipline?.category} / PHOTOGRAPHIC DISCIPLINE</span>
+                  <h3>{activeDiscipline?.label}</h3>
+                  <p>{activeDiscipline?.description}</p>
+                  <button onClick={() => activeDiscipline && openDiscipline(activeDiscipline.category)}>EXPLORE THIS WORLD <ArrowUpRight size={16}/></button>
+                </div>
+              </div>
+              <div className="discipline-stage-dock">
+                <button onClick={() => moveDiscipline(-1)} aria-label="Previous category"><ArrowLeft size={17}/><span>BACK</span></button>
+                <div><small>CATEGORY</small><b>{activeDiscipline?.label}</b></div>
+                <button onClick={() => setWorkMode("VISUAL")}><span>MODE / VISUAL</span></button>
+                <button onClick={() => moveDiscipline(1)} aria-label="Next category"><span>NEXT CATEGORY</span><ArrowRight size={17}/></button>
+              </div>
+              <div className="discipline-stage-rail" aria-label="All photographic disciplines">
+                {disciplineItems.map((item,index)=><button key={item.category} onClick={()=>setCategoryIndex(index)} aria-pressed={categoryIndex===index} aria-label={"Select "+item.label}><img src={item.cover || ""} alt="" loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}
+              </div>
+            </div>
+          ) : (
+            <div className={"discipline-grid " + (workMode === "INDEX" ? "discipline-list-mode" : "discipline-visual-mode")}>
+              {disciplineItems.map((item, index) => (
+                <motion.button
+                  className="discipline-card"
+                  key={item.category}
+                  onClick={() => openDiscipline(item.category)}
+                  initial={prefersReducedMotion ? false : {opacity:0,y:22}}
+                  whileInView={{opacity:1,y:0}}
+                  viewport={{once:true,amount:.15}}
+                  transition={{duration:prefersReducedMotion?0:.55,delay:prefersReducedMotion?0:(index%4)*.045}}
+                >
+                  <div className="discipline-card-image">
+                    <img src={item.cover || ""} alt="" loading="lazy" />
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <ArrowUpRight size={17} />
+                  </div>
+                  <div className="discipline-card-meta"><span>{item.category}</span><span>{String(item.count).padStart(2, "0")} ITEMS</span></div>
+                  <h3>{item.label}</h3>
+                  <p>{item.description}</p>
+                </motion.button>
+              ))}
+            </div>
+          )}
           <div className="discipline-index-foot"><span>THREE CHANNELS / EIGHT DISCIPLINES</span><span>EXPLORE THE FULL WORK INDEX</span></div>
         </section>
 
