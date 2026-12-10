@@ -41,6 +41,12 @@ npm run build
 
 The production build has passed. Desktop and mobile QA covers 8 discipline cards, 6 chapters, 35 archive rows in List and Grid modes, 12 Behance projects, active navigation, direct phone/booking routes, viewer focus trapping and Escape dismissal, mobile menu focus/scroll locking, SEO metadata, robots/sitemap, and responsive widths from 320px to 1920px. All 68 images loaded with zero broken assets; browser QA reported zero JavaScript errors and zero failed requests. The full-size viewer has an explicit contain-fit regression check for portrait and landscape images on desktop and mobile, so the main frame is never cropped by its container. The remaining work is full archive acquisition, project/credit review with Hady and final approval before production promotion.
 
+## Phase 05 — Fashion Image Study
+
+A dedicated, full-screen fashion photo-story experience is available from the Fashion & Beauty chapter. It uses six existing source-backed fashion stories (15 valid frames), with a sequence viewer, keyboard navigation, filmstrip, contact-sheet view, project switching and original Instagram source links. It does not replace the main archive viewer and does not introduce third-party imagery or invented project credits.
+
+The research, reference deconstruction, implementation scope and verification checklist are documented in [docs/PHASE_05_CREATIVE_EXPERIENCE.md](docs/PHASE_05_CREATIVE_EXPERIENCE.md). The prototype is isolated on `feat/hady-fashion-study-experience`; its Vercel preview is READY and `npm run build` passed. Direct interaction QA and creative review remain before merge; production is unchanged.
+
 ## Public sources
 
 - Taplink profile, public bio and booking/contact details: https://taplink.cc/hadyosamaph

@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import portfolioData from "./data/portfolio.json";
+import FashionStudy from "./components/FashionStudy";
 
 type MediaItem = {
   src: string;
@@ -157,6 +158,7 @@ function App() {
   const [behanceFilter, setBehanceFilter] = useState("ALL");
   const [viewer, setViewer] = useState<({ kind: "story"; item: Story } | { kind: "post"; item: Post }) | null>(null);
   const [viewerIndex, setViewerIndex] = useState(0);
+  const [fashionStudyOpen, setFashionStudyOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
   const viewerPanelRef = useRef<HTMLDivElement>(null);
@@ -382,6 +384,11 @@ function App() {
               </button>
             ))}
           </div>
+          {id === "fashion" && (
+            <button className="chapter-experience-link" onClick={() => setFashionStudyOpen(true)}>
+              ENTER THE FASHION STUDY <ArrowUpRight size={14} />
+            </button>
+          )}
           <a className="chapter-account-link" href={portfolio.profiles.find((profile) => profile.handle === feature.account.replace("@", ""))?.url || portfolio.profiles[0].url} target="_blank" rel="noreferrer">
             FOLLOW THIS STREAM <ArrowUpRight size={14} />
           </a>
@@ -718,6 +725,12 @@ function App() {
           </div>
         </footer>
       </main>
+
+      <AnimatePresence>
+        {fashionStudyOpen && fashionStories.length > 0 && (
+          <FashionStudy stories={fashionStories} onClose={() => setFashionStudyOpen(false)} />
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {viewer && (
