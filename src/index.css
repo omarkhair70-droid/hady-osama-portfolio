@@ -1188,3 +1188,10 @@ html{scroll-padding-top:86px}
   .project-detail-navigation{margin-top:18px;padding-top:16px}
   .project-wall-controls button:nth-of-type(3){margin-left:0;padding:9px;font-size:7px}
 }
+
+
+/* V08 desktop stack height keeps the signature wordmark clear. */
+@media(min-width:761px){
+  .hero-animation-stack .signature-stage{min-height:300px;max-height:360px}
+  .hero-animation-stack .signature-ribbon{height:clamp(205px,18vw,260px)}
+}
