@@ -42,6 +42,20 @@ V09 adds a repeatable quality gate around the whole-site creative work:
 
 See [docs/PHASE_09_ASSET_PERFORMANCE_QA.md](docs/PHASE_09_ASSET_PERFORMANCE_QA.md) for the complete inventory, measurements and remaining QA gates.
 
+## V10 — Complete immersive experience
+
+V10 replaces the section-based portfolio shell with one image-led environment:
+- A selected-image home stage with desktop neighbour previews, mobile single-frame composition, swipe / keyboard navigation, category filtering and a horizontal image index.
+- Shared-image transitions from the home stage into each project experience.
+- A dedicated project scene with contain-fit photography, frame navigation, thumbnails, original source links, project metadata and extracted production credits.
+- A complete 38-project index combining 26 grouped Instagram stories and 12 Behance entries.
+- Eight photographic worlds with original cover images, project counts and category-specific entry.
+- Dedicated About and Contact scenes.
+- A shared editorial navigation shell, optional Light / Dark palette, reduced-motion support, scene focus trapping and Escape dismissal.
+- Desktop and mobile compositions are art-directed separately. At 400px and 320px, the home stage was measured with no document-level horizontal overflow.
+
+The active entry point no longer renders the previous section-based shell. The former page structure and stylesheet have been replaced by the immersive experience architecture. See [docs/PHASE_10_IMMERSIVE_EXPERIENCE.md](docs/PHASE_10_IMMERSIVE_EXPERIENCE.md).
+
 ## Imported work
 
 - 35 posts currently visible on the three public Instagram profile grids.
@@ -69,7 +83,7 @@ npm run dev
 npm run build
 ```
 
-The V05/V06 baseline contain-fit checks remain in place. V09 runs `oxlint && tsc -b && vite build`; the latest tested build passed with 0 lint warnings and 0 errors. Vite transformed 2,657 modules. LazyMotion reduced the main entry from 506.73 kB / 143.55 kB gzip to 402.45 kB / 108.67 kB gzip, with motion features in a separate 54.43 kB / 21.51 kB gzip chunk. Asset audit verified all 110 unique referenced image paths return HTTP 200 and all 73 story media records include alt text. Focused desktop and 400px mobile QA covered the signature hero, three motion arrangements, story sequence, Journey and multi-post source credits. Full keyboard/focus review, all category destinations and filters, all viewer modes and complete archive/project-detail acquisition remain before production approval.
+V10 runs `oxlint && tsc -b && vite build`; the latest tested build passed with 0 lint warnings and 0 errors. Vite transformed 2,658 modules. Main JavaScript is 377.29 kB / 103.91 kB gzip; deferred motion features are 107.22 kB / 37.50 kB gzip. The home scene, shared-image project transition, project viewer, complete index, eight worlds, About and Contact were reviewed on desktop. Responsive QA at 400px and 320px confirmed the home stage fits the viewport without document-level horizontal overflow; the mobile index and project viewer were also reviewed. Keyboard Escape dismissal and focus management were added. Full keyboard-only review, every filter/source link and complete archive acquisition remain before production approval.
 
 ## Public sources
 
