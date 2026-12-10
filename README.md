@@ -39,7 +39,7 @@ npm run dev
 npm run build
 ```
 
-The production build has passed. Desktop and mobile QA covers 8 discipline cards, 6 chapters, 35 archive rows in List and Grid modes, 12 Behance projects, active navigation, direct phone/booking routes, viewer focus trapping and Escape dismissal, mobile menu focus/scroll locking, SEO metadata, robots/sitemap, and responsive widths from 320px to 1920px. All 68 images loaded with zero broken assets; browser QA reported zero JavaScript errors and zero failed requests. The remaining work is full archive acquisition, project/credit review with Hady and final approval before production promotion.
+The production build has passed. Desktop and mobile QA covers 8 discipline cards, 6 chapters, 35 archive rows in List and Grid modes, 12 Behance projects, active navigation, direct phone/booking routes, viewer focus trapping and Escape dismissal, mobile menu focus/scroll locking, SEO metadata, robots/sitemap, and responsive widths from 320px to 1920px. All 68 images loaded with zero broken assets; browser QA reported zero JavaScript errors and zero failed requests. The full-size viewer has an explicit contain-fit regression check for portrait and landscape images on desktop and mobile, so the main frame is never cropped by its container. The remaining work is full archive acquisition, project/credit review with Hady and final approval before production promotion.
 
 ## Public sources
 

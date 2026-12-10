@@ -195,3 +195,22 @@ No email address was published on the inspected Taplink page, so none has been i
 - CSSDA — 2025 Website of the Year: https://www.cssdesignawards.com/blog/2025-website-of-the-year-winners/430/
 - CSSDA — Bruno's Portfolio: https://www.cssdesignawards.com/woty2025/sites/brunos-portfolio/
 - Hady's public profile and contact details: https://taplink.cc/hadyosamaph
+
+## 9. Follow-up defect — full-size viewer image cropping
+
+A real desktop reproduction on the MR1 / Live sequence exposed a viewer-layout defect. The source JPEG was valid (1440 × 1923, HTTP 200), and the filmstrip thumbnails showed it correctly, but the portrait image element exceeded the viewer's landscape grid row. The overflow-hidden viewer container clipped the frame to the center band, leaving mostly the orange stage background visible.
+
+This was not a corrupted asset or a failed image request. It was a CSS sizing issue: the image's intrinsic aspect ratio was affecting its grid-item height because the image remained in normal grid flow.
+
+Fix:
+- The viewer's main image is now absolutely positioned inside its already-bounded relative image stage.
+- The image element fills the stage and uses object-fit: contain with centered positioning.
+- The viewer grid has an explicit minmax(0, 1fr) row so image content cannot expand the available track.
+- The filmstrip and archive thumbnails retain their intentional object-fit: cover crops; only the full-size viewer is changed.
+
+Regression QA:
+- All four MR1 portrait frames render completely on desktop.
+- A landscape 16:9 frame from 3ady Kan Kadab also renders completely.
+- The MR1 portrait frame renders completely on mobile.
+- Browser metrics confirm the image element stays within the viewer stage at desktop and mobile sizes.
+- Zero browser errors, failed requests or 4xx responses in the regression run.
