@@ -141,13 +141,18 @@ function App(){
   const projectIndex=project?projectOrder.indexOf(project):0;
   const next=projectOrder[wrapIndex(projectIndex+1,projectOrder.length)];
   const prev=projectOrder[wrapIndex(projectIndex-1,projectOrder.length)];
+  const resetScene=useCallback((saved?:{y:number;filter:string;mode:ArchiveMode})=>{
+    setView("sequence");setFrame(null);setFilter(saved?.filter||"ALL");if(saved)setArchiveMode(saved.mode);
+    setProgress(0);setHandoff(0);setMenu(false);setActiveFrame(0);setRibbonIndex(0);
+    armed.current=false;lastScroll.current=saved?.y||0;
+  },[]);
   const go=useCallback((path:string,source?:HTMLElement,back=false)=>{
     if(path===route||transitionLock.current)return;
     positions.current.set(route,{y:window.scrollY,filter,mode:archiveMode});
     restore.current=back?positions.current.get(path):undefined;
     const commit=()=>flushSync(()=>{
       history.pushState(null,"","#"+path);
-      setFrame(null);setMenu(false);setRoute(path);
+      resetScene(restore.current);setRoute(path);
     });
     const start=(document as Document & {startViewTransition?:(cb:()=>void)=>{finished:Promise<void>}}).startViewTransition;
     if(!start||reduced()){commit();return;}
@@ -158,22 +163,19 @@ function App(){
     if(shot&&path.startsWith("project/"))shot.style.viewTransitionName="j-shot";
     const t=start.call(document,commit);
     void t.finished.catch(()=>{}).finally(()=>{transitionLock.current=false;if(shot?.isConnected)shot.style.viewTransitionName="";if(previous?.isConnected)previous.style.viewTransitionName="";});
-  },[route,filter,archiveMode]);
+  },[route,filter,archiveMode,resetScene]);
   const open=useCallback((p:Project,source?:HTMLElement)=>{
     if(page!=="project")setReturning(page==="world"?route:"archive");
     go("project/"+p.id,source);
   },[page,route,go]);
   const enter=(i:number)=>go("world/"+realms[i].name.toLowerCase().replace(" ","-"));
   useEffect(()=>{
-    const sync=()=>{const path=location.hash.slice(1)||"home";restore.current=positions.current.get(path);setFrame(null);setMenu(false);setRoute(path)};
+    const sync=()=>{const path=location.hash.slice(1)||"home";restore.current=positions.current.get(path);resetScene(restore.current);setRoute(path)};
     window.addEventListener("hashchange",sync);
     return()=>window.removeEventListener("hashchange",sync);
-  },[]);
+  },[resetScene]);
   useLayoutEffect(()=>{
     const saved=restore.current;restore.current=undefined;
-    setView("sequence");setFrame(null);setFilter(saved?.filter||"ALL");if(saved)setArchiveMode(saved.mode);
-    setProgress(0);setHandoff(0);setMenu(false);setActiveFrame(0);setRibbonIndex(0);
-    armed.current=false;lastScroll.current=saved?.y||0;
     window.scrollTo({top:saved?.y||0,behavior:"instant"});
   },[route]);
   useEffect(()=>{
@@ -268,7 +270,7 @@ function App(){
       <span className="j-location">CAIRO · AVAILABLE WORLDWIDE</span>
       <button className="j-menu-trigger" aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?"Close":"Menu"} {menu?<X size={20}/>:<Menu size={20}/>}</button>
     </header>
-    {menu&&<nav className="j-menu" aria-label="Site navigation"><span>Explore the archive / 01—04</span>{[["home","Home"],["archive","All work"],["about","About"],["contact","Contact"]].map(([id,label],i)=><button key={id} onClick={()=>{setMenu(false);go(id)}}><small>{number(i+1)}</small>{label}<ArrowUpRight/></button>)}<button className="j-theme" onClick={()=>setLight(v=>!v)}>{light?"Dark":"Light"} mode</button></nav>}
+    {menu&&<nav className="j-menu" aria-label="Site navigation"><span>Explore the archive / 01—04</span>{[["home","Home"],["archive","All work"],["about","About"],["contact","Contact"]].map(([id,label],i)=><button key={id} onClick={()=>{setMenu(false);go(id)}}><small>{number(i+1)}</small>{label}<ArrowUpRight/></button>)}<button className="j-theme" onClick={()=>setLight(v=>!v)}>{light?"Light":"Dark"} mode</button></nav>}
     <main ref={main} key={route} className="j-main">
     {page==="home"&&<>
       <section className="j-entry">
