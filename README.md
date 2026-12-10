@@ -45,3 +45,7 @@ The production build has passed. Desktop and mobile layout, category filtering, 
 - Live / events: https://www.instagram.com/hadygphy/
 - Lifestyle: https://www.instagram.com/dedography/
 - Enquiries: https://taplink.cc/hadyosamaph
+
+## Deployment checkpoint (10 December 2026)
+
+The `feat/hady-cinematic-archive` preview is deployed and READY on Vercel at commit `cc7eb13`. Production remains on `main` at `8b36dc2`; no production promotion has been performed. The preview uses Vercel Authentication, so review access is provided through a temporary share link outside this repository.

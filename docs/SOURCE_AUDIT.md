@@ -24,3 +24,22 @@ The public Behance profile's first page exposed 12 projects. Eleven cover assets
 ## Image capture method
 
 Instagram image elements were captured from public post pages at their loaded source resolution. The capture removes the login dimmer, page chrome and carousel controls, then clones the original image element into an isolated browser layer before writing a local JPEG. The contact sheets in the local research folder were visually reviewed for overlays and mismatched media.
+
+## Additional indexed Behance titles (not yet imported)
+
+The public search index for Hady's Behance profile also surfaced these project titles alongside some first-page projects already imported:
+
+- NFSA Bts
+- Ceramica Platino
+- Behind The Scenes (LG)
+- Bts Eyad Elmoogy
+- Party Shehab & Massar Egbari
+- Fashion Photography With Nagham Saleh
+
+These are retained as retrieval leads only. The profile's next-page route and individual project links were not accessible from the current public session, so no project IDs, images, dates or credits are invented and these titles are not yet displayed as live project cards. Revisit them when the second page or direct project URLs are available.
+
+## Deployment checkpoint
+
+- Commit `cc7eb13` on `feat/hady-cinematic-archive` has a Vercel preview deployment in `READY` state.
+- The production deployment still points to `main` at `8b36dc2`; the new portfolio has not been promoted to production.
+- The preview is protected by Vercel Authentication. A temporary review link was generated for the user and expires on 11 December 2026 at 09:18 (local Vercel display time).
