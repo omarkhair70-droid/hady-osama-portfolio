@@ -34,3 +34,15 @@
 .j-menu-trigger[aria-expanded=true] svg{transform:rotate(90deg)}
 @media(max-width:700px){.j-menu{padding:78px 6vw 24px;justify-content:flex-start}.m-menu-content{grid-template-columns:1fr;gap:22px;margin:0}.m-menu-list>button{padding:10px 0;grid-template-columns:22px 1fr auto;gap:8px}.m-menu-list>button>span{font-size:clamp(38px,10vw,63px)}.m-menu-preview{display:grid;grid-template-columns:100px 1fr;gap:8px 14px;align-items:center}.m-menu-picture{grid-row:span 2;aspect-ratio:4/3}.m-menu-preview>span{margin:0;align-self:end}.m-menu-preview p{margin:0;align-self:start;font-size:23px}.m-menu-footer{margin-top:20px;font-size:7px}.motion-lens{display:none}}
 @media(prefers-reduced-motion:reduce){.j-menu,.m-menu-list>button>span,.m-menu-preview,.j-menu-trigger svg{transition:none!important}.m-menu-picture>img{animation:none}.j-orbit img,.ls-live-shot img,.sig-photo img,.j-work-image img,.j-collage img,.j-next-cover img,.ls-life-main img{translate:none!important;scale:1!important}}
+
+/* Keep the full menu composition inside short viewports, without negative flex overflow. */
+.j-menu{justify-content:flex-start}
+.m-menu-content{flex-shrink:0}
+.m-menu-footer{flex-shrink:0}
+@media(min-width:701px) and (max-height:780px){
+ .j-menu{padding:75px 7vw 24px}
+ .m-menu-list>button{padding:7px 0}
+ .m-menu-list>button>span{font-size:clamp(40px, min(6.3vw,10vh),83px)}
+ .m-menu-list>button.j-theme{padding:9px 0}
+ .m-menu-footer{margin-top:14px;padding-top:10px}
+}
