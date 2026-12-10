@@ -1,7 +1,7 @@
 # Phase 03 — Image Curation & Discipline Art Direction
 
-Date: 10 December 2026  
-Status: active implementation brief  
+Date: 10 December 2026
+Status: active implementation brief
 Project identity: **HADY OSAMA — THE IMAGE INDEX**
 
 ## 1. Creative objective

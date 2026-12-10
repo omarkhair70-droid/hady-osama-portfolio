@@ -1,6 +1,6 @@
 # Phase 03 — Awarded Photography Websites & Digital Experience Research
 
-Research date: 10 December 2026  
+Research date: 10 December 2026
 Scope: award-recognised photographer websites, the design studios behind them, their live digital experiences, and the UI/UX decisions that can inform Hady Osama's portfolio. Awards are recorded by their exact published tier; nominees, Special Kudos and Honorable Mentions are not described as Website of the Day winners.
 
 ## 1. How the award evidence is classified
@@ -20,11 +20,11 @@ Official criteria: https://www.cssdesignawards.com/sites/kenichi-aikawa/49549/
 
 ### A. Madeleine Dalla — the editorial restraint benchmark
 
-Live site: https://www.madeleinedalla.art/  
-Awwwards case article: https://www.awwwards.com/madeleine-dalla-wins-site-of-the-month-march-2020.html  
-CSSDA award: https://www.cssdesignawards.com/sites/madeleine-dalla/36823/  
-Designer/motion case study: https://www.yaelbienenstock.com/projects/madeleinedalla  
-FWA: https://thefwa.com/cases/madeleine-dalla  
+Live site: https://www.madeleinedalla.art/
+Awwwards case article: https://www.awwwards.com/madeleine-dalla-wins-site-of-the-month-march-2020.html
+CSSDA award: https://www.cssdesignawards.com/sites/madeleine-dalla/36823/
+Designer/motion case study: https://www.yaelbienenstock.com/projects/madeleinedalla
+FWA: https://thefwa.com/cases/madeleine-dalla
 Webby Gallery: https://winners.webbyawards.com/2021/websites-and-mobile-sites/general-websites-and-mobile-sites/professional-services-self-promotion/168447/madeleine-dalla
 
 **Verified recognition**
@@ -55,10 +55,10 @@ Webby Gallery: https://winners.webbyawards.com/2021/websites-and-mobile-sites/ge
 
 ### B. Kenichi Aikawa — category-led 3D portfolio
 
-Live site: https://aikawakenichi.com/  
-CSSDA award: https://www.cssdesignawards.com/sites/kenichi-aikawa/49549/  
-Garden Eight award announcement (CSSDA): https://patio.garden-eight.com/en/updates/award-css-design-awards-website-of-the-day-kenichi-aikawa-2026/  
-Garden Eight award announcement (FWA): https://patio.garden-eight.com/en/updates/award-the-fwa-fwa-of-the-day-kenichi-aikawa-2026/  
+Live site: https://aikawakenichi.com/
+CSSDA award: https://www.cssdesignawards.com/sites/kenichi-aikawa/49549/
+Garden Eight award announcement (CSSDA): https://patio.garden-eight.com/en/updates/award-css-design-awards-website-of-the-day-kenichi-aikawa-2026/
+Garden Eight award announcement (FWA): https://patio.garden-eight.com/en/updates/award-the-fwa-fwa-of-the-day-kenichi-aikawa-2026/
 Secondary technical walkthrough: https://www.mesh3d.gallery/website/kenichi-aikawa-photographer
 
 **Verified recognition**
@@ -84,8 +84,8 @@ Fashion, portrait, lifestyle, food and corporate advertising — unusually close
 
 ### C. Sofia Shcherbak — image-led motion and sequence
 
-Live site: https://www.phsofia.com/  
-CSSDA award: https://www.cssdesignawards.com/sites/sofia-shcherbak/45343/  
+Live site: https://www.phsofia.com/
+CSSDA award: https://www.cssdesignawards.com/sites/sofia-shcherbak/45343/
 Emotion Agency case study: https://www.emotion-agency.com/projects/sofia-shcherbak
 
 **Verified recognition**
@@ -109,7 +109,7 @@ Emotion Agency case study: https://www.emotion-agency.com/projects/sofia-shcherb
 
 ### D. Richard Prescott — image as a living digital narrative
 
-Live site: https://www.richardprescott.com/  
+Live site: https://www.richardprescott.com/
 Studio case study: https://375.studio/en/projects/richard-prescott
 
 **Verified recognition, as listed by Studio375**
@@ -131,7 +131,7 @@ Studio case study: https://375.studio/en/projects/richard-prescott
 
 ### E. Brice Darmon — colour as navigation
 
-Case study: https://bonhommeparis.com/en/projects/brice-darmon  
+Case study: https://bonhommeparis.com/en/projects/brice-darmon
 Photographer's studio site: https://www.bricedarmonstudio.com/
 
 **Verified recognition, as listed by Bonhomme**
@@ -154,7 +154,7 @@ Photographer's studio site: https://www.bricedarmonstudio.com/
 
 ### F. Daria Izbash — typography and scroll
 
-CSSDA award: https://www.cssdesignawards.com/sites/daria-izbash/40189/  
+CSSDA award: https://www.cssdesignawards.com/sites/daria-izbash/40189/
 Design exploration: https://dribbble.com/shots/17091413-Daria-Izbash
 
 **Verified recognition**
@@ -172,8 +172,8 @@ Design exploration: https://dribbble.com/shots/17091413-Daria-Izbash
 
 ### Celso Marrero — commercial photography
 
-Live site: https://www.celsomarrero.com/  
-CSSDA listing: https://www.cssdesignawards.com/sites/celso-marrero/49854/  
+Live site: https://www.celsomarrero.com/
+CSSDA listing: https://www.cssdesignawards.com/sites/celso-marrero/49854/
 About: https://www.celsomarrero.com/about
 
 **Award status:** CSSDA Special Kudos — 29 July 2026 (not Website of the Day).
