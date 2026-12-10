@@ -628,7 +628,9 @@ function App() {
           <div className="signature-stage" aria-label="Selected photographic stories">
             <div className="signature-ribbon">
               <AnimatePresence mode="popLayout" initial={false}>
-                {heroStories.map((story,index) => (
+                {heroStories.map((story,index) => {
+                  const offset = ((index - heroIndex + heroStories.length + Math.floor(heroStories.length / 2)) % heroStories.length) - Math.floor(heroStories.length / 2);
+                  return (
                   <m.button
                     layout
                     key={story.id}
@@ -639,10 +641,10 @@ function App() {
                     animate={{
                       opacity: 1,
                       y: heroMode === "RIBBON" ? (index % 2 ? 7 : -7) : heroMode === "MOSAIC" ? ((index % 3) - 1) * 18 : 0,
-                      x: heroMode === "STACK" ? (index - heroIndex) * heroStackStep : 0,
-                      rotate: heroMode === "RIBBON" ? 0 : heroMode === "MOSAIC" ? (index % 2 ? 3 : -3) : (index - heroIndex) * 1.8,
+                      x: heroMode === "STACK" ? offset * heroStackStep : 0,
+                      rotate: heroMode === "RIBBON" ? 0 : heroMode === "MOSAIC" ? (index % 2 ? 3 : -3) : offset * 1.8,
                       scale: heroMode === "RIBBON" ? 1 : heroMode === "MOSAIC" ? (index === 4 ? 1.04 : .94) : (index === heroIndex ? 1.08 : .91),
-                      zIndex: heroMode === "STACK" ? 10 - Math.abs(index - heroIndex) : 1,
+                      zIndex: heroMode === "STACK" ? 10 - Math.abs(offset) : 1,
                     }}
                     exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -16, scale: .94 }}
                     transition={{ duration: prefersReducedMotion ? 0 : .48, delay: prefersReducedMotion ? 0 : index * .025, layout: { duration: prefersReducedMotion ? 0 : .42 } }}
@@ -651,7 +653,8 @@ function App() {
                     <span>{String(index + 1).padStart(2,"0")}</span>
                     <b>{story.title}</b>
                   </m.button>
-                ))}
+                  );
+                })}
               </AnimatePresence>
             </div>
           </div>
