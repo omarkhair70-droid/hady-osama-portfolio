@@ -4,6 +4,7 @@ import { flushSync } from "react-dom";
 import "./journey.css";
 import LivingSpace from "./LivingSpace";
 import Signature from "./Signature";
+import SpatialCanvas from "./SpatialCanvas";
 import { Lens } from "./MotionEngine";
 import { useSpatialMotion } from "./useSpatialMotion";
 import "./motion.css";
@@ -107,6 +108,8 @@ function App(){
   const [route,setRoute]=useState(location.hash.slice(1)||"home");
   const [realm,setRealm]=useState(0);
   const [editIndex,setEditIndex]=useState(0);
+  const [canvasSelected,setCanvasSelected]=useState(projects[0].id);
+  const [canvasGpu,setCanvasGpu]=useState(true);
   const [editFull,setEditFull]=useState(true);
   const [spaceSelection,setSpaceSelection]=useState<Record<string,string>>({});
   const [filter,setFilter]=useState("ALL");
@@ -142,7 +145,7 @@ function App(){
   const worldIndex=realms.findIndex(r=>r.name.toLowerCase().replace(" ","-")===routeValue);
   const projectRealm=page==="project"?realms.find(r=>r.categories.includes(projects.find(p=>p.id===routeValue)?.category||"")):undefined;
   const selectedRealm=realms[worldIndex]||projectRealm||realms[realm];
-  const menuItems=[{id:"home",label:"Home",cover:coverOf(realms[realm].cover),note:"Three photographic worlds"},{id:"edit",label:"The interval",cover:coverOf("wear-your-feelings"),note:"A selected photographic edit"},{id:"archive",label:"All work",cover:coverOf("red-bull-marwan-pablo"),note:"The complete archive"},{id:"about",label:"About",cover:coverOf("breadfast-bts"),note:"Behind the photograph"},{id:"contact",label:"Contact",cover:coverOf("eslam-shendy"),note:"Bookings and collaborations"}];
+  const menuItems=[{id:"home",label:"Home",cover:coverOf(realms[realm].cover),note:"Three photographic worlds"},{id:"edit",label:"The interval",cover:coverOf("wear-your-feelings"),note:"A selected photographic edit"},{id:"canvas",label:"Field of vision",cover:coverOf("mr1-live"),note:"A spatial photographic archive"},{id:"archive",label:"All work",cover:coverOf("red-bull-marwan-pablo"),note:"The complete archive"},{id:"about",label:"About",cover:coverOf("breadfast-bts"),note:"Behind the photograph"},{id:"contact",label:"Contact",cover:coverOf("eslam-shendy"),note:"Bookings and collaborations"}];
   const worldProjects=projects.filter(p=>selectedRealm.categories.includes(p.category));
   const collection=page==="world"?worldProjects:projects;
   const filtered=collection.filter(p=>filter==="ALL"||p.category===filter);
@@ -176,7 +179,7 @@ function App(){
     void t.finished.catch(()=>{}).finally(()=>{transitionLock.current=false;if(shot?.isConnected)shot.style.viewTransitionName="";if(previous?.isConnected)previous.style.viewTransitionName="";});
   },[route,filter,archiveMode,resetScene,ribbonIndex]);
   const open=useCallback((p:Project,source?:HTMLElement)=>{
-    if(page!=="project")setReturning(page==="world"||page==="edit"?route:"archive");
+    if(page!=="project")setReturning(page==="world"||page==="edit"||page==="canvas"?route:"archive");
     go("project/"+p.id,source);
   },[page,route,go]);
   const enter=(i:number)=>go("world/"+realms[i].name.toLowerCase().replace(" ","-"));
@@ -282,7 +285,7 @@ function App(){
     </header>
     <nav id="site-menu" className="j-menu" data-open={menu} aria-hidden={!menu} inert={!menu} aria-label="Site navigation">
       <div className="m-menu-content"><div className="m-menu-list"><span>HADY OSAMA / NAVIGATION</span>{menuItems.map((item,i)=><button key={item.id} style={{"--order":i} as CSSProperties} className={menuPreview===i?"m-current":""} aria-current={page===item.id?"page":undefined} onPointerEnter={()=>setMenuPreview(i)} onFocus={()=>setMenuPreview(i)} onClick={()=>{setMenu(false);go(item.id)}}><small>{number(i+1)}</small><span>{item.label}</span><ArrowUpRight/></button>)}<button className="j-theme" onClick={()=>setLight(v=>!v)}>{light?"Light":"Dark"} mode</button></div>
-      <div className="m-menu-preview"><div className="m-menu-picture"><img key={menuItems[menuPreview].cover} src={menuItems[menuPreview].cover} alt="" /><Lens src={menuItems[menuPreview].cover} enabled={menu}/></div><span>{number(menuPreview+1)} / 05</span><p>{menuItems[menuPreview].note}</p></div></div>
+      <div className="m-menu-preview"><div className="m-menu-picture"><img key={menuItems[menuPreview].cover} src={menuItems[menuPreview].cover} alt="" /><Lens src={menuItems[menuPreview].cover} enabled={menu}/></div><span>{number(menuPreview+1)} / {number(menuItems.length)}</span><p>{menuItems[menuPreview].note}</p></div></div>
       <div className="m-menu-footer"><span>CAIRO / EGYPT</span><span>THROUGH MY EYES.</span><span>ESC TO CLOSE</span></div></nav>
     <main ref={main} key={route} className="j-main" inert={menu}>
     {page==="home"&&<>
@@ -295,12 +298,13 @@ function App(){
         <div className="j-orbit-caption"><span>DRAG / SWIPE TO ROTATE</span><span>{number(realm+1)} — 03</span></div><div className="j-entry-controls"><button onClick={()=>setRealm(i=>wrapIndex(i-1,3))} aria-label="Previous world"><ArrowLeft/></button><button className="j-enter" onClick={()=>enter(realm)}><small>{number(realm+1)} / 03</small> Enter {realms[realm].name}<ArrowUpRight size={18}/></button><button onClick={()=>setRealm(i=>wrapIndex(i+1,3))} aria-label="Next world"><ArrowRight/></button></div>
         <div className="j-entry-bottom"><span>SCROLL TO DISCOVER THE ARCHIVE</span><button className="sig-entry-link" onClick={()=>go("edit")}>The interval <ArrowUpRight size={15}/></button><button onClick={()=>go("archive")}>All {projects.length} projects <ArrowUpRight size={15}/></button></div>
       </section>
-      <section className="sig-invitation"><div><small>THE SIGNATURE EDIT / 12 PHOTOGRAPHS</small><strong>Between one moment and the next.</strong></div><button onClick={()=>go("edit")}>Enter the interval <ArrowUpRight size={20}/></button></section><section className="j-home-selection"><div className="j-section-heading"><span>01 / SELECTED WORK</span><h2>Look closer.</h2><button onClick={()=>go("archive")}>Complete archive <ArrowUpRight size={18}/></button></div>{archive(projects.slice(0,6))}</section>
+      <section className="sig-invitation"><div><small>THE SIGNATURE EDIT / 12 PHOTOGRAPHS</small><strong>Between one moment and the next.</strong></div><button onClick={()=>go("edit")}>Enter the interval <ArrowUpRight size={20}/></button></section><section className="sc-entry"><div><small>SPATIAL ARCHIVE / {projects.length} PROJECTS</small><strong>Follow your eye.</strong></div><button onClick={()=>go("canvas")}>Enter Field of vision <ArrowUpRight size={20}/></button></section><section className="j-home-selection"><div className="j-section-heading"><span>01 / SELECTED WORK</span><h2>Look closer.</h2><button onClick={()=>go("archive")}>Complete archive <ArrowUpRight size={18}/></button></div>{archive(projects.slice(0,6))}</section>
     </>}
     {page==="edit"&&<Signature projects={projects} selected={editIndex} full={editFull} onFull={setEditFull} onSelect={setEditIndex} onOpen={open} onWorld={enter} onArchive={()=>go("archive")}/>}
+    {page==="canvas"&&<SpatialCanvas projects={projects} selected={canvasSelected} onSelect={setCanvasSelected} onOpen={open} onArchive={()=>go("archive")} label={labelFor} paused={menu} gpu={canvasGpu} onGpu={setCanvasGpu}/>}
     {(page==="world"||page==="archive")&&<>
       {page==="world"&&worldIndex>=0?<LivingSpace key={route} world={routeValue} items={worldProjects} activeId={spaceSelection[routeValue]||selectedRealm.cover} onSelect={id=>setSpaceSelection(old=>({...old,[routeValue]:id}))} onOpen={open} onArchive={()=>document.getElementById("collection-index")?.scrollIntoView({behavior:reduced()?"instant":"smooth"})} label={labelFor}/>:<section className="j-collection-head"><span>THE PHOTOGRAPHIC ARCHIVE</span><h1>All work<i>.</i></h1><p>A collection of moments, people and places.</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>}
-      <div className="j-filter" id="collection-index"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setRibbonIndex(0);ribbon.current?.scrollTo({left:0,behavior:"instant"})}}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>{setArchiveMode("wall");setRibbonIndex(0)}}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>{setArchiveMode("index");setRibbonIndex(0)}}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>{setArchiveMode("ribbon");setRibbonIndex(0)}}>Filmstrip</button></div></div>
+      <div className="j-filter" id="collection-index"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setRibbonIndex(0);ribbon.current?.scrollTo({left:0,behavior:"instant"})}}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>{setArchiveMode("wall");setRibbonIndex(0)}}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>{setArchiveMode("index");setRibbonIndex(0)}}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>{setArchiveMode("ribbon");setRibbonIndex(0)}}>Filmstrip</button><button onClick={()=>go("canvas")}>Spatial ↗</button></div></div>
       <div className="j-count">{number(filtered.length)} PROJECTS / SELECT TO ENTER</div>{archiveMode==="ribbon"?<section className="j-filmstrip"><div className="j-filmstrip-track" ref={ribbon} onScroll={e=>{const el=e.currentTarget;const children=Array.from(el.children) as HTMLElement[];let nearest=0;let min=Infinity;children.forEach((n,i)=>{const d=Math.abs(n.offsetLeft+n.offsetWidth/2-el.scrollLeft-el.clientWidth/2);if(d<min){min=d;nearest=i}});setRibbonIndex(nearest)}}>{filtered.map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} aria-label={"Open "+p.title}>{image(p)}<span>{number(i+1)} / {p.title}</span></button>)}</div><div className="j-film-controls"><button onClick={()=>moveRibbon(-1)} aria-label="Previous projects"><ArrowLeft/></button><span>{number(Math.min(ribbonIndex+1,filtered.length))} / {number(filtered.length)}<strong>{filtered[ribbonIndex]?.title}</strong></span><button onClick={()=>moveRibbon(1)} aria-label="Next projects"><ArrowRight/></button></div></section>:archive(filtered)}
       <section className="j-world-links"><span>KEEP EXPLORING</span>{realms.map((r,i)=><button key={r.name} onClick={()=>enter(i)}>{r.name}<ArrowUpRight/></button>)}</section>
     </>}
@@ -315,11 +319,11 @@ function App(){
       <section ref={nextRef} className="j-handoff"><div className="j-handoff-top"><button onClick={()=>open(prev)}><ArrowLeft size={17}/> Previous story</button><button onClick={()=>setAuto(v=>!v)} aria-pressed={auto}>Auto continue: {auto?"On":"Off"}</button></div><button className="j-next-cover" onClick={e=>open(next,e.currentTarget)}>{image(next)}<div><small>NEXT STORY / {number(wrapIndex(projectIndex+1,projectOrder.length)+1)}</small><h2>{next.title}</h2><span>Enter next story <ArrowUpRight/></span></div></button><div className="j-handoff-progress"><i style={{width:handoff+"%"}}/></div><p>{auto?"Continue scrolling to enter the next story, or select it.":"Select the next story to continue."} {handoff}%</p></section>
     </>}
     {(page==="about"||page==="contact")&&<section className="j-info"><span>{page==="about"?"THE PERSON BEHIND THE FRAME":"BOOKINGS / COLLABORATIONS"}</span><h1>{page==="about"?"Hady Osama":"Let's make something."}</h1><p>{page==="about"?portfolio.about:"For production stills, live coverage, portraits, fashion and commercial assignments."}</p><small>{portfolio.location} / {portfolio.availability}</small><div className="j-socials">{page==="contact"&&<><a href={portfolio.phone}>Call / {portfolio.phoneDisplay} <ArrowUpRight/></a><a href={portfolio.taplink} target="_blank" rel="noreferrer">Bookings & enquiries <ArrowUpRight/></a></>}{portfolio.socials.map(s=><a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}<ArrowUpRight/></a>)}</div></section>}
-    {!["home","world","archive","project","about","contact","edit"].includes(page)||(page==="project"&&!project)?<section className="j-info"><h1>Not in the archive.</h1><button onClick={()=>go("archive")}>See all work</button></section>:null}
+    {!["home","world","archive","project","about","contact","edit","canvas"].includes(page)||(page==="project"&&!project)?<section className="j-info"><h1>Not in the archive.</h1><button onClick={()=>go("archive")}>See all work</button></section>:null}
     </main>
     <div className="j-dock" inert={menu} aria-label="Journey controls">
       <button onClick={()=>go(page==="project"?returning:"home",undefined,true)} aria-label="Back to discovery"><ArrowLeft size={18}/></button>
-      <button className="j-dock-main" onClick={()=>go("archive",undefined,true)}>{project?<><img src={project.cover} alt=""/><span>{project.title}<small>STORY / {progress}%</small></span></>:<span>{page==="world"?selectedRealm.name:page==="edit"?"The interval":"Hady Osama"}<small>PROJECT INDEX</small></span>}</button>
+      <button className="j-dock-main" onClick={()=>go("archive",undefined,true)}>{project?<><img src={project.cover} alt=""/><span>{project.title}<small>STORY / {progress}%</small></span></>:<span>{page==="world"?selectedRealm.name:page==="edit"?"The interval":page==="canvas"?"Field of vision":"Hady Osama"}<small>PROJECT INDEX</small></span>}</button>
       <button onClick={()=>setMenu(v=>!v)} aria-label="Open navigation"><Menu size={18}/></button>
       {project&&<i className="j-dock-progress" style={{width:progress+"%"}}/>}
     </div>
