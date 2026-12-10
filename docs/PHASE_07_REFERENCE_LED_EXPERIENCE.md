@@ -87,3 +87,27 @@ Translated into Hady:
 - [ ] Sequence, Editorial and Contact Sheet remain functional.
 - [ ] Desktop, tablet and mobile visual review is complete.
 - [ ] Production remains unchanged until the preview is approved.
+
+
+## Preview build and focused visual QA — 10 December 2026
+
+- Latest preview deployment: `dpl_DTAxct5XXrGjZhJ8wrMrc8EEd2jP`.
+- Commit: `b1738f5`.
+- Deployment state: `READY`.
+- Vercel ran `npm run build` (`tsc -b && vite build`); TypeScript passed, 2,655 modules transformed, and Vite completed successfully.
+- Desktop visual review at 1280 × 800 confirmed the signature homepage composition and image ribbon.
+- The Change Animation control was tested in both Ribbon and Mosaic modes.
+- Selecting the MR1 / Live hero image opened the correct project viewer and project hash.
+- Journey mode was opened; the floating project/category controls rendered and the layout control switched from Wide to Alternating.
+- Project Wall was reviewed at desktop size; selecting a side card changed the active project and caption (Marwan Pablo → Coverage Hanimex).
+- Responsive review at 400 px confirmed the compact mobile header, horizontal photo ribbon and mobile Project Wall composition, with no visible page-level horizontal overflow.
+- Chrome DevTools showed no visible console errors during the focused interaction checks.
+
+Remaining before production approval:
+- Review all 12 project cards and every project filter.
+- Complete keyboard-only and focus-restoration checks across Sequence, Journey, Editorial and Contact Sheet.
+- Review all 8 discipline sections and About / Contact on narrow and wide viewports.
+- Confirm image loading and direct-source behavior for the complete archive.
+- Final creative review with Hady.
+
+Production remains unchanged. The PR remains Draft pending the remaining QA and creative approval.
