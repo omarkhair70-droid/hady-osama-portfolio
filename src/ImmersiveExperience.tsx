@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { flushSync } from "react-dom";
 import "./journey.css";
 import rawPortfolio from "./data/portfolio.json";
 
@@ -95,11 +96,13 @@ const realms = [
 const coverOf = (id:string) => projects.find(p=>p.id===id)?.cover || projects[0].cover;
 const number = (n:number) => String(n).padStart(2,"0");
 type View = "sequence"|"contact"|"layout";
+type ArchiveMode = "wall"|"index"|"ribbon";
+const reduced=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function App(){
   const [route,setRoute]=useState(location.hash.slice(1)||"home");
   const [realm,setRealm]=useState(0);
   const [filter,setFilter]=useState("ALL");
-  const [archiveMode,setArchiveMode]=useState<"wall"|"index">("wall");
+  const [archiveMode,setArchiveMode]=useState<ArchiveMode>("wall");
   const [view,setView]=useState<View>("sequence");
   const [frame,setFrame]=useState<number|null>(null);
   const [progress,setProgress]=useState(0);
@@ -107,6 +110,16 @@ function App(){
   const [menu,setMenu]=useState(false);
   const [auto,setAuto]=useState(true);
   const [light,setLight]=useState(false);
+  const [activeFrame,setActiveFrame]=useState(0);
+  const [ribbonIndex,setRibbonIndex]=useState(0);
+  const [moving,setMoving]=useState(false);
+  const ribbon=useRef<HTMLDivElement>(null);
+  const transitionLock=useRef(false);
+  const positions=useRef(new Map<string,{y:number;filter:string;mode:ArchiveMode}>());
+  const restore=useRef<{y:number;filter:string;mode:ArchiveMode}|undefined>(undefined);
+  const drag=useRef<{id:number;x:number;dx:number;target:HTMLElement}|null>(null);
+  const suppressClick=useRef(false);
+  const nextTimer=useRef<number|undefined>(undefined);
   const main=useRef<HTMLElement>(null);
   const nextRef=useRef<HTMLElement>(null);
   const viewer=useRef<HTMLDialogElement>(null);
@@ -117,7 +130,8 @@ function App(){
   const page=route.split("/")[0];
   const routeValue=route.split("/")[1]||"";
   const worldIndex=realms.findIndex(r=>r.name.toLowerCase().replace(" ","-")===routeValue);
-  const selectedRealm=realms[worldIndex]||realms[realm];
+  const projectRealm=page==="project"?realms.find(r=>r.categories.includes(projects.find(p=>p.id===routeValue)?.category||"")):undefined;
+  const selectedRealm=realms[worldIndex]||projectRealm||realms[realm];
   const worldProjects=projects.filter(p=>selectedRealm.categories.includes(p.category));
   const collection=page==="world"?worldProjects:projects;
   const filtered=collection.filter(p=>filter==="ALL"||p.category===filter);
@@ -127,31 +141,82 @@ function App(){
   const projectIndex=project?projectOrder.indexOf(project):0;
   const next=projectOrder[wrapIndex(projectIndex+1,projectOrder.length)];
   const prev=projectOrder[wrapIndex(projectIndex-1,projectOrder.length)];
-  const go=(path:string)=>{
-    if(path===route)return;
-    location.hash=path;
-    setRoute(path);
+  const go=(path:string,source?:HTMLElement,back=false)=>{
+    if(path===route||transitionLock.current)return;
+    positions.current.set(route,{y:window.scrollY,filter,mode:archiveMode});
+    restore.current=back?positions.current.get(path):undefined;
+    const commit=()=>flushSync(()=>{
+      history.pushState(null,"","#"+path);
+      setFrame(null);setMenu(false);setRoute(path);
+    });
+    const start=(document as Document & {startViewTransition?:(cb:()=>void)=>{finished:Promise<void>}}).startViewTransition;
+    if(!start||reduced()){commit();return;}
+    transitionLock.current=true;
+    const shot=source?.querySelector<HTMLImageElement>("img");
+    const previous=document.querySelector<HTMLImageElement>(".j-project-cover>img");
+    if(previous&&shot&&previous!==shot)previous.style.viewTransitionName="none";
+    if(shot&&path.startsWith("project/"))shot.style.viewTransitionName="j-shot";
+    const t=start.call(document,commit);
+    void t.finished.catch(()=>{}).finally(()=>{transitionLock.current=false;if(shot?.isConnected)shot.style.viewTransitionName="";if(previous?.isConnected)previous.style.viewTransitionName="";});
   };
-  const open=(p:Project)=>{
+  const open=(p:Project,source?:HTMLElement)=>{
     if(page!=="project")returning.current=page==="world"?route:"archive";
-    go("project/"+p.id);
+    go("project/"+p.id,source);
   };
   const enter=(i:number)=>go("world/"+realms[i].name.toLowerCase().replace(" ","-"));
   useEffect(()=>{
-    const sync=()=>setRoute(location.hash.slice(1)||"home");
+    const sync=()=>{const path=location.hash.slice(1)||"home";restore.current=positions.current.get(path);setFrame(null);setMenu(false);setRoute(path)};
     window.addEventListener("hashchange",sync);
     return()=>window.removeEventListener("hashchange",sync);
   },[]);
-  useEffect(()=>{
-    window.scrollTo({top:0,behavior:"instant"});
-    setView("sequence");setFrame(null);setFilter("ALL");setProgress(0);setHandoff(0);setMenu(false);
-    armed.current=false;lastScroll.current=0;
+  useLayoutEffect(()=>{
+    const saved=restore.current;restore.current=undefined;
+    setView("sequence");setFrame(null);setFilter(saved?.filter||"ALL");if(saved)setArchiveMode(saved.mode);
+    setProgress(0);setHandoff(0);setMenu(false);setActiveFrame(0);setRibbonIndex(0);
+    armed.current=false;lastScroll.current=saved?.y||0;
+    window.scrollTo({top:saved?.y||0,behavior:"instant"});
   },[route]);
+  useEffect(()=>{
+    setRibbonIndex(0);ribbon.current?.scrollTo({left:0,behavior:"instant"});
+  },[filter,archiveMode,page]);
+  useEffect(()=>{
+    if(!main.current||reduced())return;
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("j-in");observer.unobserve(entry.target)}
+    }),{rootMargin:"0px 0px 10% 0px",threshold:.08});
+    const nodes=main.current.querySelectorAll(".j-work,.j-frames figure,.j-story-intro,.j-credits,.j-world-links");
+    nodes.forEach(node=>{node.classList.add("j-reveal");observer.observe(node)});
+    return()=>{observer.disconnect();nodes.forEach(node=>node.classList.remove("j-reveal","j-in"))};
+  },[route,filter,archiveMode,view]);
+  useEffect(()=>{
+    if(!project)return;
+    const observer=new IntersectionObserver(entries=>{
+      for(const e of entries)if(e.isIntersecting)setActiveFrame(Number((e.target as HTMLElement).dataset.frame)||0);
+    },{rootMargin:"-32% 0px -35% 0px"});
+    main.current?.querySelectorAll("[data-frame]").forEach(node=>observer.observe(node));
+    const preload=new Image();preload.src=next.cover;
+    return()=>observer.disconnect();
+  },[project,next,view]);
+  useEffect(()=>{
+    if(!menu)return;
+    const old=document.body.style.overflow;document.body.style.overflow="hidden";
+    document.querySelector<HTMLElement>(".j-menu button")?.focus();
+    const trap=(e:KeyboardEvent)=>{
+      if(e.key!=="Tab")return;
+      const buttons=Array.from(document.querySelectorAll<HTMLElement>(".j-menu-trigger,.j-menu button"));
+      const first=buttons[0],last=buttons[buttons.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}
+    };
+    window.addEventListener("keydown",trap);
+    return()=>{document.body.style.overflow=old;window.removeEventListener("keydown",trap);document.querySelector<HTMLElement>(".j-menu-trigger")?.focus({preventScroll:true})};
+  },[menu]);
   useEffect(()=>{
     if(!project)return;
     const update=()=>{
       const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
       const y=window.scrollY;
+      if(main.current&&!reduced())main.current.style.setProperty("--cover-shift",Math.min(95,y*.13)+"px");
       setProgress(Math.min(100,Math.round(y/max*100)));
       if(nextRef.current){
         const rect=nextRef.current.getBoundingClientRect();
@@ -159,13 +224,13 @@ function App(){
         setHandoff(Math.round(fraction*100));
         if(y>lastScroll.current+2&&fraction>.12)armed.current=true;
         if(auto&&armed.current&&y>lastScroll.current&&y>=max-2&&fraction>.85&&frame===null&&!menu&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-          armed.current=false;location.hash="project/"+next.id;
+          armed.current=false;window.clearTimeout(nextTimer.current);nextTimer.current=window.setTimeout(()=>{if(window.scrollY>=document.documentElement.scrollHeight-window.innerHeight-5)open(next,nextRef.current?.querySelector<HTMLElement>(".j-next-cover")||undefined)},420);
         }
       }
       lastScroll.current=y;
     };
     window.addEventListener("scroll",update,{passive:true});update();
-    return()=>window.removeEventListener("scroll",update);
+    return()=>{window.removeEventListener("scroll",update);window.clearTimeout(nextTimer.current)};
   },[project,next,auto,frame,menu,view]);
   useEffect(()=>{
     const d=viewer.current;
@@ -187,13 +252,17 @@ function App(){
     window.addEventListener("keydown",keys);return()=>window.removeEventListener("keydown",keys);
   },[frame,project,page,menu]);
   const image=(p:Project,cls="",eager=false)=><img className={cls} src={p.cover} alt={p.title} loading={eager?"eager":"lazy"} decoding="async"/>;
+  const moveRibbon=(direction:number)=>{const el=ribbon.current;if(el)el.scrollBy({left:direction*el.clientWidth*.66,behavior:reduced()?"instant":"smooth"})};
+  const startDrag=(e:ReactPointerEvent<HTMLDivElement>)=>{if(e.button!==0)return;drag.current={id:e.pointerId,x:e.clientX,dx:0,target:e.currentTarget};suppressClick.current=false};
+  const moveDrag=(e:ReactPointerEvent<HTMLDivElement>)=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;d.dx=e.clientX-d.x;if(Math.abs(d.dx)>12){suppressClick.current=true;setMoving(true);d.target.setPointerCapture(e.pointerId);d.target.style.setProperty("--drag",Math.max(-150,Math.min(150,d.dx))+"px")}};
+  const endDrag=(e:ReactPointerEvent<HTMLDivElement>)=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;if(Math.abs(d.dx)>45)setRealm(i=>wrapIndex(i+(d.dx<0?1:-1),3));d.target.style.removeProperty("--drag");drag.current=null;setMoving(false);window.setTimeout(()=>suppressClick.current=false,80)};
   const archive=(items:Project[])=><div className={"j-archive "+(archiveMode==="index"?"j-index":"j-wall")}>
-    {items.map((p,i)=><button key={p.id} onClick={()=>open(p)} className="j-work" style={{"--i":i%5} as CSSProperties}>
+    {items.map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} className="j-work" style={{"--i":i%5} as CSSProperties}>
       <span className="j-work-image">{image(p)}<span>{number(i+1)}</span></span>
       <span className="j-work-info"><small>{labelFor(p.category)} / {p.kind==="BEHANCE"?"Source project":p.frames.length+" frames"}</small><strong>{p.title}</strong><ArrowUpRight size={18}/></span>
     </button>)}
   </div>;
-  return <div className={"journey"+(light?" j-light":"")} style={{"--world-tone":selectedRealm.tone} as CSSProperties}>
+  return <div className={"journey"+(light?" j-light":"")} data-page={page} data-realm={selectedRealm.name.toLowerCase().replace(" ","-")} style={{"--world-tone":selectedRealm.tone} as CSSProperties}>
     <header className="j-header">
       <button className="j-brand" onClick={()=>go("home")}>Hady Osama<span> / PHOTOGRAPHER</span></button>
       <span className="j-location">CAIRO · AVAILABLE WORLDWIDE</span>
@@ -202,44 +271,44 @@ function App(){
     {menu&&<nav className="j-menu" aria-label="Site navigation"><span>Explore the archive / 01—04</span>{[["home","Home"],["archive","All work"],["about","About"],["contact","Contact"]].map(([id,label],i)=><button key={id} onClick={()=>{setMenu(false);go(id)}}><small>{number(i+1)}</small>{label}<ArrowUpRight/></button>)}<button className="j-theme" onClick={()=>setLight(v=>!v)}>{light?"Dark":"Light"} mode</button></nav>}
     <main ref={main} key={route} className="j-main">
     {page==="home"&&<>
-      <section className="j-entry" onTouchStart={e=>touch.current=e.touches[0].clientX} onTouchEnd={e=>{const d=e.changedTouches[0].clientX-touch.current;if(Math.abs(d)>45)setRealm(i=>wrapIndex(i+(d<0?1:-1),3))}}>
+      <section className="j-entry">
         <div className="j-entry-label"><span>SELECTED PHOTOGRAPHY / 2026</span><span>THREE WORLDS · ONE PERSPECTIVE</span></div>
-        <h1 className="j-monument">Through<br/><i>my eyes.</i></h1>
-        <div className="j-orbit" aria-label="Choose photographic world">
-          {realms.map((r,i)=>{const offset=(i-realm+3)%3;return <button key={r.name} className={"j-realm r"+offset} onClick={()=>i===realm?enter(i):setRealm(i)} aria-label={(i===realm?"Enter ":"Select ")+r.name}><img src={coverOf(r.cover)} alt="" fetchPriority={i===realm?"high":"auto"}/><span>{r.name}<small>{r.sub}</small></span></button>})}
+        <h1 className="j-monument">Through <i>my eyes.</i></h1><div className="j-entry-sub">A photographic archive in three movements.</div>
+        <div className={"j-orbit"+(moving?" is-dragging":"")} aria-label="Choose photographic world" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
+          {realms.map((r,i)=>{const offset=(i-realm+3)%3;return <button key={r.name} className={"j-realm r"+offset} onClick={()=>{if(!suppressClick.current){if(i===realm)enter(i);else setRealm(i)}}} aria-label={(i===realm?"Enter ":"Select ")+r.name}><img src={coverOf(r.cover)} alt="" fetchPriority={i===realm?"high":"auto"}/><span>{r.name}<small>{r.sub}</small></span></button>})}
         </div>
-        <div className="j-entry-controls"><button onClick={()=>setRealm(i=>wrapIndex(i-1,3))} aria-label="Previous world"><ArrowLeft/></button><button className="j-enter" onClick={()=>enter(realm)}><small>{number(realm+1)} / 03</small> Enter {realms[realm].name}<ArrowUpRight size={18}/></button><button onClick={()=>setRealm(i=>wrapIndex(i+1,3))} aria-label="Next world"><ArrowRight/></button></div>
+        <div className="j-orbit-caption"><span>DRAG / SWIPE TO ROTATE</span><span>{number(realm+1)} — 03</span></div><div className="j-entry-controls"><button onClick={()=>setRealm(i=>wrapIndex(i-1,3))} aria-label="Previous world"><ArrowLeft/></button><button className="j-enter" onClick={()=>enter(realm)}><small>{number(realm+1)} / 03</small> Enter {realms[realm].name}<ArrowUpRight size={18}/></button><button onClick={()=>setRealm(i=>wrapIndex(i+1,3))} aria-label="Next world"><ArrowRight/></button></div>
         <div className="j-entry-bottom"><span>SCROLL TO DISCOVER THE ARCHIVE</span><button onClick={()=>go("archive")}>All {projects.length} projects <ArrowUpRight size={15}/></button></div>
       </section>
       <section className="j-home-selection"><div className="j-section-heading"><span>01 / SELECTED WORK</span><h2>Look closer.</h2><button onClick={()=>go("archive")}>Complete archive <ArrowUpRight size={18}/></button></div>{archive(projects.slice(0,6))}</section>
     </>}
     {(page==="world"||page==="archive")&&<>
-      <section className="j-collection-head"><span>{page==="world"?"WORLD / "+number(worldIndex+1):"THE PHOTOGRAPHIC ARCHIVE"}</span><h1>{page==="world"?selectedRealm.name:"All work"}<i>.</i></h1><p>{page==="world"?selectedRealm.sub:"A collection of moments, people and places."}</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={()=>open(p)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>
-      <div className="j-filter"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>setArchiveMode("wall")}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>setArchiveMode("index")}>Index</button></div></div>
-      <div className="j-count">{number(filtered.length)} PROJECTS / SELECT TO ENTER</div>{archive(filtered)}
+      <section className="j-collection-head"><span>{page==="world"?"WORLD / "+number(worldIndex+1):"THE PHOTOGRAPHIC ARCHIVE"}</span><h1>{page==="world"?selectedRealm.name:"All work"}<i>.</i></h1><p>{page==="world"?selectedRealm.sub:"A collection of moments, people and places."}</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>
+      <div className="j-filter"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>setArchiveMode("wall")}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>setArchiveMode("index")}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>setArchiveMode("ribbon")}>Filmstrip</button></div></div>
+      <div className="j-count">{number(filtered.length)} PROJECTS / SELECT TO ENTER</div>{archiveMode==="ribbon"?<section className="j-filmstrip"><div className="j-filmstrip-track" ref={ribbon} onScroll={e=>{const el=e.currentTarget;const children=Array.from(el.children) as HTMLElement[];let nearest=0;let min=Infinity;children.forEach((n,i)=>{const d=Math.abs(n.offsetLeft+n.offsetWidth/2-el.scrollLeft-el.clientWidth/2);if(d<min){min=d;nearest=i}});setRibbonIndex(nearest)}}>{filtered.map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} aria-label={"Open "+p.title}>{image(p)}<span>{number(i+1)} / {p.title}</span></button>)}</div><div className="j-film-controls"><button onClick={()=>moveRibbon(-1)} aria-label="Previous projects"><ArrowLeft/></button><span>{number(Math.min(ribbonIndex+1,filtered.length))} / {number(filtered.length)}<strong>{filtered[ribbonIndex]?.title}</strong></span><button onClick={()=>moveRibbon(1)} aria-label="Next projects"><ArrowRight/></button></div></section>:archive(filtered)}
       <section className="j-world-links"><span>KEEP EXPLORING</span>{realms.map((r,i)=><button key={r.name} onClick={()=>enter(i)}>{r.name}<ArrowUpRight/></button>)}</section>
     </>}
     {project&&<>
-      <section className="j-project-cover"><img src={project.cover} alt={project.title} fetchPriority="high"/><div className="j-cover-shade"/><div className="j-cover-title"><small>{labelFor(project.category)} / {dateFor(project.date)}</small><h1>{project.title}</h1><span>{number(projectIndex+1)} / {number(projectOrder.length)} · {project.frames.length} {project.frames.length===1?"FRAME":"FRAMES"}</span></div><button className="j-cover-scroll" onClick={()=>document.getElementById("story")?.scrollIntoView({behavior:"smooth"})}>Discover the story ↓</button></section>
+      <section className="j-project-cover"><img src={project.cover} alt={project.title} fetchPriority="high"/><div className="j-cover-shade"/><div className="j-cover-title"><small>{labelFor(project.category)} / {dateFor(project.date)}</small><h1>{project.title}</h1><span>{number(projectIndex+1)} / {number(projectOrder.length)} · {project.frames.length} {project.frames.length===1?"FRAME":"FRAMES"}</span></div><button className="j-cover-scroll" onClick={()=>document.getElementById("story")?.scrollIntoView({behavior:reduced()?"instant":"smooth"})}>Discover the story ↓</button></section>
       <section id="story" className="j-story">
         <div className="j-story-intro"><div><span>THE STORY / {project.kind==="STORY"?"PHOTOGRAPHIC SEQUENCE":"ORIGINAL PROJECT"}</span><h2>{project.title}</h2></div><div><p>{project.description||"A photographic story by Hady Osama."}</p><small>{project.account} · {dateFor(project.date)}</small>{project.kind==="BEHANCE"&&<p className="j-note">Only the project cover is available here. View the original for the complete published work.</p>}</div></div>
-        <div className="j-view-switch"><span>{number(project.frames.length)} FRAMES</span>{(["sequence","contact","layout"] as View[]).map(v=><button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v==="contact"?"Contact sheet":v}</button>)}</div>
-        <div className={"j-frames j-"+view}>{project.frames.map((f,i)=><figure key={f.src} style={{"--i":i%6} as CSSProperties}><button onClick={()=>setFrame(i)} aria-label={"Open frame "+(i+1)}><img src={f.src} alt={f.alt||project.title} width={f.width} height={f.height} loading="lazy" decoding="async"/></button><figcaption>[{number(i+1)}] <span>VIEW FRAME ↗</span></figcaption></figure>)}</div>
+        <div className="j-view-switch"><span>{number(project.frames.length)} FRAMES {view==="sequence"&&<> / {number(activeFrame+1)} NOW</>}</span>{(["sequence","contact","layout"] as View[]).map(v=><button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v==="contact"?"Contact sheet":v}</button>)}</div>
+        <div className={"j-frames j-"+view}>{project.frames.map((f,i)=><figure key={f.src} data-frame={i} style={{"--i":i%6} as CSSProperties}><button onClick={()=>setFrame(i)} aria-label={"Open frame "+(i+1)}><img src={f.src} alt={f.alt||project.title} width={f.width} height={f.height} loading="lazy" decoding="async"/></button><figcaption>[{number(i+1)}] <span>VIEW FRAME ↗</span></figcaption></figure>)}</div>
         <section className="j-credits"><div><span>PROJECT RECORD</span><h2>Behind the image.</h2></div><div>{project.credits.map(c=><div className="j-credit" key={c.role+c.value}><span>{c.role}</span><span>{c.value}</span></div>)}<div className="j-sources">{project.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">{project.kind==="BEHANCE"?"Original Behance project":"Source post "+number(i+1)} <ArrowUpRight size={15}/></a>)}</div></div></section>
       </section>
-      <section ref={nextRef} className="j-handoff"><div className="j-handoff-top"><button onClick={()=>open(prev)}><ArrowLeft size={17}/> Previous story</button><button onClick={()=>setAuto(v=>!v)} aria-pressed={auto}>Auto continue: {auto?"On":"Off"}</button></div><button className="j-next-cover" onClick={()=>open(next)}>{image(next)}<div><small>NEXT STORY / {number(wrapIndex(projectIndex+1,projectOrder.length)+1)}</small><h2>{next.title}</h2><span>Enter next story <ArrowUpRight/></span></div></button><div className="j-handoff-progress"><i style={{width:handoff+"%"}}/></div><p>{auto?"Continue scrolling to enter the next story, or select it.":"Select the next story to continue."} {handoff}%</p></section>
+      <section ref={nextRef} className="j-handoff"><div className="j-handoff-top"><button onClick={()=>open(prev)}><ArrowLeft size={17}/> Previous story</button><button onClick={()=>setAuto(v=>!v)} aria-pressed={auto}>Auto continue: {auto?"On":"Off"}</button></div><button className="j-next-cover" onClick={e=>open(next,e.currentTarget)}>{image(next)}<div><small>NEXT STORY / {number(wrapIndex(projectIndex+1,projectOrder.length)+1)}</small><h2>{next.title}</h2><span>Enter next story <ArrowUpRight/></span></div></button><div className="j-handoff-progress"><i style={{width:handoff+"%"}}/></div><p>{auto?"Continue scrolling to enter the next story, or select it.":"Select the next story to continue."} {handoff}%</p></section>
     </>}
     {(page==="about"||page==="contact")&&<section className="j-info"><span>{page==="about"?"THE PERSON BEHIND THE FRAME":"BOOKINGS / COLLABORATIONS"}</span><h1>{page==="about"?"Hady Osama":"Let's make something."}</h1><p>{page==="about"?portfolio.about:"For production stills, live coverage, portraits, fashion and commercial assignments."}</p><small>{portfolio.location} / {portfolio.availability}</small><div className="j-socials">{page==="contact"&&<><a href={portfolio.phone}>Call / {portfolio.phoneDisplay} <ArrowUpRight/></a><a href={portfolio.taplink} target="_blank" rel="noreferrer">Bookings & enquiries <ArrowUpRight/></a></>}{portfolio.socials.map(s=><a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}<ArrowUpRight/></a>)}</div></section>}
     {!["home","world","archive","project","about","contact"].includes(page)||(page==="project"&&!project)?<section className="j-info"><h1>Not in the archive.</h1><button onClick={()=>go("archive")}>See all work</button></section>:null}
     </main>
     <div className="j-dock" aria-label="Journey controls">
-      <button onClick={()=>go(page==="project"?returning.current:"home")} aria-label="Back to discovery"><ArrowLeft size={18}/></button>
-      <button className="j-dock-main" onClick={()=>go("archive")}>{project?<><img src={project.cover} alt=""/><span>{project.title}<small>STORY / {progress}%</small></span></>:<span>{page==="world"?selectedRealm.name:"Hady Osama"}<small>PROJECT INDEX</small></span>}</button>
+      <button onClick={()=>go(page==="project"?returning.current:"home",undefined,true)} aria-label="Back to discovery"><ArrowLeft size={18}/></button>
+      <button className="j-dock-main" onClick={()=>go("archive",undefined,true)}>{project?<><img src={project.cover} alt=""/><span>{project.title}<small>STORY / {progress}%</small></span></>:<span>{page==="world"?selectedRealm.name:"Hady Osama"}<small>PROJECT INDEX</small></span>}</button>
       <button onClick={()=>setMenu(v=>!v)} aria-label="Open navigation"><Menu size={18}/></button>
       {project&&<i className="j-dock-progress" style={{width:progress+"%"}}/>}
     </div>
-    {project&&<dialog className="j-viewer" ref={viewer} onCancel={()=>setFrame(null)} onClose={()=>setFrame(null)} onClick={e=>{if(e.target===e.currentTarget)setFrame(null)}}>
-      {frame!==null&&<><button className="j-view-close" onClick={()=>setFrame(null)} aria-label="Close image"><X/></button><img src={project.frames[frame].src} alt={project.frames[frame].alt||project.title}/><div><button onClick={()=>setFrame(i=>wrapIndex((i??0)-1,project.frames.length))} aria-label="Previous image"><ArrowLeft/></button><span>{number(frame+1)} / {number(project.frames.length)}</span><button onClick={()=>setFrame(i=>wrapIndex((i??0)+1,project.frames.length))} aria-label="Next image"><ArrowRight/></button></div></>}
+    {project&&<dialog className="j-viewer" aria-label="Photograph viewer" ref={viewer} onTouchStart={e=>touch.current=e.touches[0].clientX} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(Math.abs(dx)>45)setFrame(i=>wrapIndex((i??0)+(dx<0?1:-1),project.frames.length))}} onCancel={()=>setFrame(null)} onClose={()=>setFrame(null)} onClick={e=>{if(e.target===e.currentTarget)setFrame(null)}}>
+      {frame!==null&&<><button className="j-view-close" onClick={()=>setFrame(null)} aria-label="Close image"><X/></button><img key={project.frames[frame].src} src={project.frames[frame].src} alt={project.frames[frame].alt||project.title}/><div><button onClick={()=>setFrame(i=>wrapIndex((i??0)-1,project.frames.length))} aria-label="Previous image"><ArrowLeft/></button><span>{number(frame+1)} / {number(project.frames.length)}</span><button onClick={()=>setFrame(i=>wrapIndex((i??0)+1,project.frames.length))} aria-label="Next image"><ArrowRight/></button></div></>}
     </dialog>}
     <footer className="j-footer">HADY OSAMA / SELECTED PHOTOGRAPHY <span>CAIRO, EGYPT</span></footer>
   </div>
