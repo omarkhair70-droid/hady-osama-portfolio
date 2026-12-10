@@ -123,9 +123,9 @@ This phase establishes the interaction pattern for one discipline only. It does 
 
 ## 8. Preview verification — 10 December 2026
 
-- Vercel preview deployment: `dpl_CH95cEthpgLq87gShR3RXZJXGRXy`.
+- Latest Vercel preview deployment: `dpl_CjuctfxUoKC1UEdMiHoZHfH5odJz`.
 - Branch: `feat/hady-fashion-study-experience`.
-- Commit: `63e22b7`.
+- Latest verified commit: `395f745` (CSS-only overflow refinement; the initial component build also passed at `63e22b7`).
 - Deployment state: `READY`.
 - Vercel ran `npm run build`, which executed `tsc -b && vite build`; TypeScript completed, 2,656 modules transformed, and Vite completed the production build.
 - Preview HTML, compiled JavaScript and compiled CSS returned HTTP 200.
