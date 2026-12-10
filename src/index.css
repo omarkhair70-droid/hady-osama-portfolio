@@ -1202,3 +1202,15 @@ html{scroll-padding-top:86px}
 @media(max-width:760px){.project-wall-controls{flex-wrap:wrap}.project-wall-controls button:nth-of-type(3),.project-wall-controls a{font-size:7px}}
 
 .project-wall-controls button:nth-of-type(3){width:auto;height:auto;min-width:max-content}
+
+
+/* V09 visual QA: keep the stacked hero clear of the wordmark on short desktop viewports. */
+@media (min-width:761px) and (max-height:760px){
+  .hero-animation-stack .signature-stage{flex:0 0 230px;min-height:230px;max-height:230px}
+  .hero-animation-stack .signature-ribbon{height:210px}
+  .hero-animation-stack .signature-frame{width:clamp(132px,13vw,178px);height:210px;margin-left:calc(clamp(132px,13vw,178px) * -.5)}
+  .hero-animation-stack .signature-frame:first-child{margin-left:0}
+  .signature-footer{padding-top:14px}
+  .signature-wordmark h1{font-size:clamp(62px,8vw,110px)}
+  .signature-wordmark>span{margin-top:8px}
+}
