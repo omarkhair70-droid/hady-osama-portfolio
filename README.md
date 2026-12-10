@@ -10,7 +10,7 @@ The site is conceived as **THE IMAGE INDEX**: a photographic archive organized a
 - Live events — `@hadygphy`
 - Lifestyle / fashion — `@dedography`
 
-See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the international visual research, source map and design rationale.
+See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the international visual research, source map and design rationale. See [docs/ASSET_HANDOFF.md](docs/ASSET_HANDOFF.md) for the official Instagram export handoff required to complete the historical archive.
 
 ## Imported work
 
@@ -49,3 +49,4 @@ The production build has passed. Desktop and mobile layout, category filtering, 
 ## Deployment checkpoint (10 December 2026)
 
 The `feat/hady-cinematic-archive` preview is deployed and READY on Vercel at commit `cc7eb13`. Production remains on `main` at `8b36dc2`; no production promotion has been performed. The preview uses Vercel Authentication, so review access is provided through a temporary share link outside this repository.
+
