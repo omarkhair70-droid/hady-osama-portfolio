@@ -804,19 +804,19 @@ function App() {
           </div>
           <div className={archiveView === "GRID" ? "frame-index-list frame-index-grid" : "frame-index-list"}>
             {filteredPosts.map((post, index) => archiveView === "GRID" ? (
-              <button className="frame-grid-card" key={post.id} onClick={() => openPost(post)}>
+              <motion.button layout className="frame-grid-card" key={post.id} onClick={() => openPost(post)} initial={prefersReducedMotion?false:{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.1}} whileHover={prefersReducedMotion?undefined:{y:-5}} transition={{duration:prefersReducedMotion?0:.4,delay:prefersReducedMotion?0:(index%4)*.025}}>
                 <span className="frame-grid-image">{post.media[0] && <img src={post.media[0].src} alt={post.title} loading="lazy" />}</span>
                 <span className="frame-grid-meta"><b>{post.title}</b><small>{categoryLabel(post.category)} / {dateLabel(post.date)}</small></span>
-              </button>
+              </motion.button>
             ) : (
-              <button className="frame-index-row" key={post.id} onClick={() => openPost(post)}>
+              <motion.button className="frame-index-row" key={post.id} onClick={() => openPost(post)} initial={prefersReducedMotion?false:{opacity:0,x:-12}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.1}} transition={{duration:prefersReducedMotion?0:.35,delay:prefersReducedMotion?0:(index%6)*.02}}>
                 <span className="frame-index-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="frame-index-thumb">{post.media[0] && <img src={post.media[0].src} alt={post.title} loading="lazy" />}</span>
                 <span className="frame-index-name"><b>{post.title}</b><small>@{post.handle}</small></span>
                 <span className="frame-index-category">{categoryLabel(post.category)}</span>
                 <span className="frame-index-date">{dateLabel(post.date)}</span>
                 <ArrowUpRight size={16} />
-              </button>
+              </motion.button>
             ))}
           </div>
         </section>
