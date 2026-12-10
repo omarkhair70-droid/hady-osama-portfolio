@@ -69,6 +69,7 @@ const portfolio = portfolioData as {
 
 
 const primaryNavItems = [
+  { id: "discover", label: "Explore" },
   { id: "disciplines", label: "Work" },
   { id: "archive", label: "Instagram archive" },
   { id: "behance", label: "Projects" },
@@ -159,7 +160,12 @@ function App() {
   const [viewerIndex, setViewerIndex] = useState(0);
   const [heroIndex, setHeroIndex] = useState(0);
   const [workMode, setWorkMode] = useState<"VISUAL" | "INDEX">("VISUAL");
-  const [viewerMode, setViewerMode] = useState<"SEQUENCE" | "SHEET">("SEQUENCE");
+  const [viewerMode, setViewerMode] = useState<"SEQUENCE" | "SHEET" | "EDITORIAL">("SEQUENCE");
+  const [discoveryFilter, setDiscoveryFilter] = useState("ALL");
+  const [discoveryIndex, setDiscoveryIndex] = useState(0);
+  const discoveryRailRef = useRef<HTMLDivElement>(null);
+  const previousHashRef = useRef("#discover");
+  const viewerOpen = Boolean(viewer);
   const prefersReducedMotion = useReducedMotion();
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
   const viewerPanelRef = useRef<HTMLDivElement>(null);
@@ -201,11 +207,27 @@ function App() {
     [behanceFilter],
   );
 
+  const discoveryStories = useMemo(() => discoveryFilter === "ALL" ? stories : stories.filter(story => story.category === discoveryFilter), [discoveryFilter]);
+  const currentDiscovery = discoveryStories[discoveryIndex] || discoveryStories[0];
+  const moveDiscovery = (index: number) => {
+    const rail = discoveryRailRef.current;
+    const target = Math.max(0, Math.min(discoveryStories.length - 1, index));
+    const card = rail?.children[target] as HTMLElement | undefined;
+    if (rail && card) rail.scrollTo({ left: card.offsetLeft - (rail.firstElementChild as HTMLElement).offsetLeft, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    setDiscoveryIndex(target);
+  };
+  const updateDiscovery = () => {
+    const rail = discoveryRailRef.current;
+    if (!rail?.children.length) return;
+    const origin = (rail.firstElementChild as HTMLElement).offsetLeft;
+    const index = Array.from(rail.children).reduce((best, child, i) => Math.abs((child as HTMLElement).offsetLeft - origin - rail.scrollLeft) < Math.abs((rail.children[best] as HTMLElement).offsetLeft - origin - rail.scrollLeft) ? i : best, 0);
+    setDiscoveryIndex(index);
+  };
   const viewerImages = viewer?.item.media ?? [];
   const viewerStoryIndex = viewer?.kind === "story" ? stories.findIndex((story) => story.id === viewer.item.id) : -1;
   const nextStory = viewerStoryIndex >= 0 ? stories[(viewerStoryIndex + 1) % stories.length] : undefined;
   const previousStory = viewerStoryIndex >= 0 ? stories[(viewerStoryIndex - 1 + stories.length) % stories.length] : undefined;
-  const switchStory = (story: Story) => { setViewer({ kind: "story", item: story }); setViewerIndex(0); setViewerMode("SEQUENCE"); };
+  const switchStory = (story: Story) => { window.history.replaceState(null, "", "#project/" + encodeURIComponent(story.id)); setViewer({ kind: "story", item: story }); setViewerIndex(0); };
   const viewerTitle = viewer?.item.title ?? "";
   const viewerCategory = viewer?.item.category ?? "";
   const viewerDate = viewer?.kind === "post"
@@ -222,6 +244,8 @@ function App() {
 
   const openStory = (story: Story) => {
     restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    previousHashRef.current = window.location.hash || "#discover";
+    window.history.pushState(null, "", "#project/" + encodeURIComponent(story.id));
     setViewer({ kind: "story", item: story });
     setViewerIndex(0);
     setViewerMode("SEQUENCE");
@@ -236,7 +260,22 @@ function App() {
     setMobileOpen(false);
   };
 
-  const closeViewer = () => { setViewer(null); setViewerMode("SEQUENCE"); };
+  const closeViewer = () => { if (window.location.hash.startsWith("#project/")) window.history.replaceState(null, "", previousHashRef.current); setViewer(null); setViewerMode("SEQUENCE"); };
+  useEffect(() => {
+    const syncProject = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#project/")) { setViewer(null); return; }
+      let id: string;
+      try { id = decodeURIComponent(hash.slice(9)); } catch { return; }
+      const story = stories.find(item => item.id === id);
+      if (story) { setViewer({ kind: "story", item: story }); setViewerIndex(0); setViewerMode("SEQUENCE"); }
+    };
+    syncProject();
+    window.addEventListener("popstate", syncProject);
+    window.addEventListener("hashchange", syncProject);
+    return () => { window.removeEventListener("popstate", syncProject); window.removeEventListener("hashchange", syncProject); };
+  }, []);
+  useEffect(() => { discoveryRailRef.current?.scrollTo({ left: 0, behavior: "instant" }); setDiscoveryIndex(0); }, [discoveryFilter]);
 
 
   useEffect(() => {
@@ -307,7 +346,7 @@ function App() {
   }, [mobileOpen]);
 
   useEffect(() => {
-    if (!viewer) return;
+    if (!viewerOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     viewerCloseRef.current?.focus();
@@ -345,7 +384,7 @@ function App() {
       window.removeEventListener("keydown", onKeyDown);
 
     };
-  }, [Boolean(viewer), viewerImages.length, viewerMode]);
+  }, [viewerOpen, viewerImages.length, viewerMode]);
 
   useEffect(() => {
     if (!viewer && restoreFocusRef.current) {
@@ -480,6 +519,16 @@ function App() {
             </div>
           </div>
           <div className="hero-selector"><div className="hero-selected" aria-live="polite"><span>{String(heroIndex+1).padStart(2,"0")} / {String(heroStories.length).padStart(2,"0")}</span><b>{heroStory?.title}</b></div><div className="hero-thumbs" aria-label="Selected projects">{heroStories.map((story,i)=><button key={story.id} onClick={()=>setHeroIndex(i)} aria-pressed={heroIndex===i} aria-label={"Preview "+story.title}><img src={story.cover || story.media[0].src} alt="" /><span>{String(i+1).padStart(2,"0")}</span></button>)}</div><div className="hero-arrows"><button onClick={()=>setHeroIndex((i)=>(i-1+heroStories.length)%heroStories.length)} aria-label="Previous selected project"><ArrowLeft size={18}/></button><button onClick={()=>setHeroIndex((i)=>(i+1)%heroStories.length)} aria-label="Next selected project"><ArrowRight size={18}/></button></div></div>
+        </section>
+
+        <section className="discovery-section" id="discover">
+          <div className="discovery-top"><span>THE PHOTOGRAPHIC INDEX / 01</span><a href="#disciplines">ALL DISCIPLINES <ArrowDown size={15}/></a></div>
+          <div className="discovery-heading"><h2>Follow<br/>the <em>frame.</em></h2><p>Move through the work. A collection of separate photographic stories, each with its own sequence and original context.</p></div>
+          <div className="discovery-filters" role="group" aria-label="Explore by discipline">{categories.map(category => <button key={category} aria-pressed={discoveryFilter===category} onClick={()=>setDiscoveryFilter(category)}>{category==="ALL"?"ALL STORIES":categoryLabel(category)}</button>)}</div>
+          <div ref={discoveryRailRef} className="discovery-rail" onScroll={updateDiscovery} aria-label="Photographic stories">
+            {discoveryStories.map((story,index)=><button key={story.id} className="discovery-card" onClick={()=>openStory(story)} aria-label={"Open "+story.title}><div className="discovery-photo"><img src={story.cover || story.media[0].src} alt={story.title} loading="lazy" decoding="async"/><span className="discovery-number">{String(index+1).padStart(2,"0")}</span><span className="discovery-open"><ArrowUpRight size={22}/></span></div><div className="discovery-caption"><small>{categoryLabel(story.category)} / {story.media.length} FRAMES</small><h3>{story.title}</h3></div></button>)}
+          </div>
+          <div className="discovery-bottom"><div className="discovery-current" aria-live="polite"><span>{String(discoveryIndex+1).padStart(2,"0")} / {String(discoveryStories.length).padStart(2,"0")}</span><b>{currentDiscovery?.title}</b></div><div className="discovery-progress" aria-hidden="true"><i style={{width: ((discoveryIndex+1)/Math.max(1,discoveryStories.length)*100)+"%"}}/></div><div className="discovery-arrows"><button onClick={()=>moveDiscovery(discoveryIndex-1)} disabled={discoveryIndex===0} aria-label="Previous story"><ArrowLeft size={20}/></button><button onClick={()=>moveDiscovery(discoveryIndex+1)} disabled={discoveryIndex>=discoveryStories.length-1} aria-label="Next story"><ArrowRight size={20}/></button></div></div>
         </section>
 
         <section className="intro-section" id="work">
@@ -734,10 +783,10 @@ function App() {
                 <span>HADY OSAMA / {categoryLabel(viewerCategory)} / {String(viewerIndex + 1).padStart(2, "0")} — {String(viewerImages.length).padStart(2, "0")}</span>
                 <button ref={viewerCloseRef} className="viewer-close" onClick={closeViewer} aria-label="Close sequence"><X size={20} /></button>
               </div>
-              <div className="viewer-mode-bar"><div role="group" aria-label="Project viewing mode">{(["SEQUENCE","SHEET"] as const).map(mode=><button key={mode} aria-pressed={viewerMode===mode} onClick={()=>setViewerMode(mode)}>{mode==="SHEET"?"CONTACT SHEET":mode}</button>)}</div><span>{viewerTitle}</span></div>
+              <div className="viewer-mode-bar"><div role="group" aria-label="Project viewing mode">{(["SEQUENCE","EDITORIAL","SHEET"] as const).map(mode=><button key={mode} aria-pressed={viewerMode===mode} onClick={()=>setViewerMode(mode)}>{mode==="SHEET"?"CONTACT SHEET":mode}</button>)}</div><span>{viewerTitle}</span></div>
               <div className="viewer-main">
-                {viewerMode === "SHEET" ? <div className="viewer-contact-sheet" aria-label="All project frames">{viewerImages.map((media,index)=><button key={media.src} onClick={()=>{setViewerIndex(index);setViewerMode("SEQUENCE");}} aria-label={"Open frame "+(index+1)}><img src={media.src} alt={media.alt || viewerTitle} loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div> : <div className="viewer-image">
-                  {viewerImages[viewerIndex] && <img src={viewerImages[viewerIndex].src} alt={viewerImages[viewerIndex].alt || viewerTitle} />}
+                {viewerMode === "EDITORIAL" ? <div className="viewer-editorial" key={viewer?.item.id}><div className="editorial-opening"><span>{categoryLabel(viewerCategory)} / {dateLabel(viewerDate)}</span><h3>{viewerTitle}</h3></div>{viewerImages.map((media,index)=><figure className={"editorial-frame editorial-frame-"+(index%3)} key={media.src}><img src={media.src} alt={media.alt || viewerTitle} loading="lazy"/><figcaption>FRAME {String(index+1).padStart(2,"0")} / {String(viewerImages.length).padStart(2,"0")}</figcaption></figure>)}{nextStory && <button className="editorial-next" onClick={()=>switchStory(nextStory)}><span>CONTINUE TO NEXT PROJECT <ArrowUpRight size={20}/></span><img src={nextStory.cover || nextStory.media[0].src} alt=""/><b>{nextStory.title}</b></button>}</div> : viewerMode === "SHEET" ? <div className="viewer-contact-sheet" aria-label="All project frames">{viewerImages.map((media,index)=><button key={media.src} onClick={()=>{setViewerIndex(index);setViewerMode("SEQUENCE");}} aria-label={"Open frame "+(index+1)}><img src={media.src} alt={media.alt || viewerTitle} loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div> : <div className="viewer-image">
+                  <AnimatePresence mode="wait" initial={false}>{viewerImages[viewerIndex] && <motion.img key={viewerImages[viewerIndex].src} src={viewerImages[viewerIndex].src} alt={viewerImages[viewerIndex].alt || viewerTitle} initial={prefersReducedMotion ? false : {opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:prefersReducedMotion?0:.18}}/>}</AnimatePresence>
                   {viewerImages.length > 1 && (
                     <>
                       <button className="viewer-arrow viewer-prev" onClick={() => setViewerIndex((current) => (current - 1 + viewerImages.length) % viewerImages.length)} aria-label="Previous frame"><ArrowLeft size={19} /></button>
@@ -759,7 +808,7 @@ function App() {
                   )}
                   <div className="viewer-info-rule" />
                   <span className="viewer-source">{viewer?.kind === "post" ? `@${viewer.item.handle}` : viewer?.item.account}</span>
-                  {viewerSource && <a href={viewerSource} target="_blank" rel="noreferrer">OPEN SOURCE <ArrowUpRight size={14} /></a>}
+                  {viewer?.kind === "story" ? viewer.item.sourceUrls.map((url,index)=><a key={url} href={url} target="_blank" rel="noreferrer">SOURCE {String(index+1).padStart(2,"0")} <ArrowUpRight size={14}/></a>) : viewerSource && <a href={viewerSource} target="_blank" rel="noreferrer">OPEN SOURCE <ArrowUpRight size={14}/></a>}
                   {nextStory && previousStory && <div className="viewer-project-nav"><button onClick={()=>switchStory(previousStory)}><ArrowLeft size={14}/> PREVIOUS PROJECT</button><button onClick={()=>switchStory(nextStory)}>NEXT PROJECT <ArrowRight size={14}/><b>{nextStory.title}</b></button></div>}
                   <span className="viewer-frame-count">{String(viewerIndex + 1).padStart(2, "0")} / {String(viewerImages.length).padStart(2, "0")}</span>
                 </aside>
@@ -768,7 +817,7 @@ function App() {
                 <div className="viewer-filmstrip">
                   {viewerImages.map((media, index) => (
                     <button className={viewerIndex === index ? "filmstrip-thumb active" : "filmstrip-thumb"} key={media.src} onClick={() => setViewerIndex(index)} aria-label={`View frame ${index + 1}`}>
-                      <img src={media.src} alt="" />
+                      <img src={media.src} alt="" loading="lazy" />
                     </button>
                   ))}
                 </div>
