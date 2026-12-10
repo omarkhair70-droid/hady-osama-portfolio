@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { flushSync } from "react-dom";
 import "./journey.css";
@@ -126,7 +126,7 @@ function App(){
   const touch=useRef(0);
   const lastScroll=useRef(0);
   const armed=useRef(false);
-  const returning=useRef("archive");
+  const [returning,setReturning]=useState("archive");
   const page=route.split("/")[0];
   const routeValue=route.split("/")[1]||"";
   const worldIndex=realms.findIndex(r=>r.name.toLowerCase().replace(" ","-")===routeValue);
@@ -136,12 +136,12 @@ function App(){
   const collection=page==="world"?worldProjects:projects;
   const filtered=collection.filter(p=>filter==="ALL"||p.category===filter);
   const project=page==="project"?projects.find(p=>p.id===routeValue):undefined;
-  const storyList=returning.current.startsWith("world/")?projects.filter(p=>realms.find(r=>"world/"+r.name.toLowerCase().replace(" ","-")===returning.current)?.categories.includes(p.category)):projects;
+  const storyList=returning.startsWith("world/")?projects.filter(p=>realms.find(r=>"world/"+r.name.toLowerCase().replace(" ","-")===returning)?.categories.includes(p.category)):projects;
   const projectOrder=storyList.includes(project!)?storyList:projects;
   const projectIndex=project?projectOrder.indexOf(project):0;
   const next=projectOrder[wrapIndex(projectIndex+1,projectOrder.length)];
   const prev=projectOrder[wrapIndex(projectIndex-1,projectOrder.length)];
-  const go=(path:string,source?:HTMLElement,back=false)=>{
+  const go=useCallback((path:string,source?:HTMLElement,back=false)=>{
     if(path===route||transitionLock.current)return;
     positions.current.set(route,{y:window.scrollY,filter,mode:archiveMode});
     restore.current=back?positions.current.get(path):undefined;
@@ -158,11 +158,11 @@ function App(){
     if(shot&&path.startsWith("project/"))shot.style.viewTransitionName="j-shot";
     const t=start.call(document,commit);
     void t.finished.catch(()=>{}).finally(()=>{transitionLock.current=false;if(shot?.isConnected)shot.style.viewTransitionName="";if(previous?.isConnected)previous.style.viewTransitionName="";});
-  };
-  const open=(p:Project,source?:HTMLElement)=>{
-    if(page!=="project")returning.current=page==="world"?route:"archive";
+  },[route,filter,archiveMode]);
+  const open=useCallback((p:Project,source?:HTMLElement)=>{
+    if(page!=="project")setReturning(page==="world"?route:"archive");
     go("project/"+p.id,source);
-  };
+  },[page,route,go]);
   const enter=(i:number)=>go("world/"+realms[i].name.toLowerCase().replace(" ","-"));
   useEffect(()=>{
     const sync=()=>{const path=location.hash.slice(1)||"home";restore.current=positions.current.get(path);setFrame(null);setMenu(false);setRoute(path)};
@@ -177,7 +177,7 @@ function App(){
     window.scrollTo({top:saved?.y||0,behavior:"instant"});
   },[route]);
   useEffect(()=>{
-    setRibbonIndex(0);ribbon.current?.scrollTo({left:0,behavior:"instant"});
+    ribbon.current?.scrollTo({left:0,behavior:"instant"});
   },[filter,archiveMode,page]);
   useEffect(()=>{
     if(!main.current||reduced())return;
@@ -231,7 +231,7 @@ function App(){
     };
     window.addEventListener("scroll",update,{passive:true});update();
     return()=>{window.removeEventListener("scroll",update);window.clearTimeout(nextTimer.current)};
-  },[project,next,auto,frame,menu,view]);
+  },[project,next,auto,frame,menu,view,open]);
   useEffect(()=>{
     const d=viewer.current;
     if(frame!==null&&d&&!d.open)d.showModal();
@@ -284,7 +284,7 @@ function App(){
     </>}
     {(page==="world"||page==="archive")&&<>
       <section className="j-collection-head"><span>{page==="world"?"WORLD / "+number(worldIndex+1):"THE PHOTOGRAPHIC ARCHIVE"}</span><h1>{page==="world"?selectedRealm.name:"All work"}<i>.</i></h1><p>{page==="world"?selectedRealm.sub:"A collection of moments, people and places."}</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>
-      <div className="j-filter"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>setArchiveMode("wall")}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>setArchiveMode("index")}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>setArchiveMode("ribbon")}>Filmstrip</button></div></div>
+      <div className="j-filter"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setRibbonIndex(0)}}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>{setArchiveMode("wall");setRibbonIndex(0)}}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>{setArchiveMode("index");setRibbonIndex(0)}}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>{setArchiveMode("ribbon");setRibbonIndex(0)}}>Filmstrip</button></div></div>
       <div className="j-count">{number(filtered.length)} PROJECTS / SELECT TO ENTER</div>{archiveMode==="ribbon"?<section className="j-filmstrip"><div className="j-filmstrip-track" ref={ribbon} onScroll={e=>{const el=e.currentTarget;const children=Array.from(el.children) as HTMLElement[];let nearest=0;let min=Infinity;children.forEach((n,i)=>{const d=Math.abs(n.offsetLeft+n.offsetWidth/2-el.scrollLeft-el.clientWidth/2);if(d<min){min=d;nearest=i}});setRibbonIndex(nearest)}}>{filtered.map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} aria-label={"Open "+p.title}>{image(p)}<span>{number(i+1)} / {p.title}</span></button>)}</div><div className="j-film-controls"><button onClick={()=>moveRibbon(-1)} aria-label="Previous projects"><ArrowLeft/></button><span>{number(Math.min(ribbonIndex+1,filtered.length))} / {number(filtered.length)}<strong>{filtered[ribbonIndex]?.title}</strong></span><button onClick={()=>moveRibbon(1)} aria-label="Next projects"><ArrowRight/></button></div></section>:archive(filtered)}
       <section className="j-world-links"><span>KEEP EXPLORING</span>{realms.map((r,i)=><button key={r.name} onClick={()=>enter(i)}>{r.name}<ArrowUpRight/></button>)}</section>
     </>}
@@ -302,7 +302,7 @@ function App(){
     {!["home","world","archive","project","about","contact"].includes(page)||(page==="project"&&!project)?<section className="j-info"><h1>Not in the archive.</h1><button onClick={()=>go("archive")}>See all work</button></section>:null}
     </main>
     <div className="j-dock" aria-label="Journey controls">
-      <button onClick={()=>go(page==="project"?returning.current:"home",undefined,true)} aria-label="Back to discovery"><ArrowLeft size={18}/></button>
+      <button onClick={()=>go(page==="project"?returning:"home",undefined,true)} aria-label="Back to discovery"><ArrowLeft size={18}/></button>
       <button className="j-dock-main" onClick={()=>go("archive",undefined,true)}>{project?<><img src={project.cover} alt=""/><span>{project.title}<small>STORY / {progress}%</small></span></>:<span>{page==="world"?selectedRealm.name:"Hady Osama"}<small>PROJECT INDEX</small></span>}</button>
       <button onClick={()=>setMenu(v=>!v)} aria-label="Open navigation"><Menu size={18}/></button>
       {project&&<i className="j-dock-progress" style={{width:progress+"%"}}/>}
