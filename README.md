@@ -4,19 +4,20 @@ A bespoke editorial photography archive for Hady Osama, built with React, TypeSc
 
 ## Art direction
 
-The site is conceived as **THE IMAGE INDEX**: an editorial photographic archive with eight discipline entry points, six image-led chapters, a dark charcoal / warm paper visual system, restrained signal-red accents, serif display typography, and a keyboard-accessible image viewer with source-backed production credits.
+The site is conceived as **THE IMAGE INDEX**: an editorial photographic portfolio with eight discipline entry points, six image-led chapters, a dark charcoal / warm paper visual system, restrained signal-red accents, serif display typography, a clear five-part navigation, direct enquiry routes, and an accessible image viewer.
 
 - On-set stills — `@hadygraphy`
 - Live events — `@hadygphy`
 - Lifestyle / fashion — `@dedography`
 
-See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the original visual direction. [docs/PHOTOGRAPHY_BENCHMARK.md](docs/PHOTOGRAPHY_BENCHMARK.md) contains the photographer and photography-award research. [docs/PHASE_03_WEB_AWARDS_RESEARCH.md](docs/PHASE_03_WEB_AWARDS_RESEARCH.md) documents awarded photography websites, exact award tiers and digital-experience analysis. [docs/PHASE_03_ART_DIRECTION.md](docs/PHASE_03_ART_DIRECTION.md) contains the curation map, per-discipline art direction and Phase 03 acceptance checklist. [docs/CREATIVE_BRIEFS.md](docs/CREATIVE_BRIEFS.md) contains the project brief and discipline briefs. See [docs/ASSET_HANDOFF.md](docs/ASSET_HANDOFF.md) for the official Instagram export handoff required to complete the historical archive.
+See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the original visual direction. [docs/PHOTOGRAPHY_BENCHMARK.md](docs/PHOTOGRAPHY_BENCHMARK.md) contains the photographer and photography-award research. [docs/PHASE_03_WEB_AWARDS_RESEARCH.md](docs/PHASE_03_WEB_AWARDS_RESEARCH.md) documents awarded photographer websites. [docs/PHASE_03_ART_DIRECTION.md](docs/PHASE_03_ART_DIRECTION.md) contains image curation and discipline art direction. [docs/PHASE_04_WHOLE_SITE_EXPERIENCE.md](docs/PHASE_04_WHOLE_SITE_EXPERIENCE.md) documents the whole-site award research, UX audit, navigation, About, Contact, SEO, accessibility, performance and implementation results. [docs/CREATIVE_BRIEFS.md](docs/CREATIVE_BRIEFS.md) contains the project and discipline briefs. See [docs/ASSET_HANDOFF.md](docs/ASSET_HANDOFF.md) for the official Instagram export handoff required to complete the historical archive.
 
 ## Imported work
 
 - 35 posts currently visible on the three public Instagram profile grids.
 - 73 unique Instagram image frames captured as local assets (30.90 MB); 72 dimension-validated stills are eligible for display and one zero-dimension media placeholder is excluded.
 - 84 canonical JPEG image assets (Instagram frames + Behance covers), approximately 31.65 MB, plus 37 unique optimized WebP cover derivatives (approximately 4.94 MB). The selected cover derivatives are 65% smaller than their JPEG originals; all source JPEGs are preserved for full-resolution sequences.
+- Dedicated 1200 × 630 social preview card, canonical URL, Open Graph/Twitter metadata, Person structured data, robots.txt and sitemap.xml.
 - 26 grouped stories across on-set stills, live music, events, portraits, fashion and lifestyle.
 - 8 discipline entry points: On Set & BTS, Live Music, Events & Performance, Portraits & People, Fashion & Beauty, Lifestyle, Commercial & Brand, and Sport & Movement.
 - 6 distinct narrative chapters (On Set, Live Music, Events, Portraits, Fashion and Lifestyle), a 35-post archive with List/Grid views and discipline filters, and a separately filterable responsive Behance project grid.
@@ -38,15 +39,19 @@ npm run dev
 npm run build
 ```
 
-The production build has passed. Desktop and mobile QA covers 8 discipline cards, 6 chapters, 35 archive rows in List and Grid modes, Events filtering, Behance Commercial/Sport filters, source-backed project credits, viewer keyboard dismissal, mobile navigation and responsive layouts. The remaining work is full archive acquisition, project/credit review with Hady and final approval before production promotion.
+The production build has passed. Desktop and mobile QA covers 8 discipline cards, 6 chapters, 35 archive rows in List and Grid modes, 12 Behance projects, active navigation, direct phone/booking routes, viewer focus trapping and Escape dismissal, mobile menu focus/scroll locking, SEO metadata, robots/sitemap, and responsive widths from 320px to 1920px. All 68 images loaded with zero broken assets; browser QA reported zero JavaScript errors and zero failed requests. The remaining work is full archive acquisition, project/credit review with Hady and final approval before production promotion.
 
 ## Public sources
 
+- Taplink profile, public bio and booking/contact details: https://taplink.cc/hadyosamaph
+- Public phone action: +20 112 812 5025
 - Behance: https://www.behance.net/hadyosama2
 - On-set stills: https://www.instagram.com/hadygraphy/
 - Live / events: https://www.instagram.com/hadygphy/
 - Lifestyle: https://www.instagram.com/dedography/
-- Enquiries: https://taplink.cc/hadyosamaph
+- TikTok: https://www.tiktok.com/@hadyosama98
+- LinkedIn: https://www.linkedin.com/in/hady-osama-179738345/
+- Facebook: https://www.facebook.com/share/1AVQafjHXR/
 
 ## Deployment checkpoint (10 December 2026)
 

@@ -2836,5 +2836,47 @@
   ],
   "behanceProfile": "https://www.behance.net/hadyosama2",
   "taplink": "https://taplink.cc/hadyosamaph",
-  "archiveScope": "35 visible public posts from the current logged-out Instagram profile grids; this is not a complete account export."
+  "archiveScope": "35 visible public posts from the current logged-out Instagram profile grids; this is not a complete account export.",
+  "location": "CAIRO / EGYPT",
+  "availability": "AVAILABLE WORLDWIDE",
+  "about": "Creative photographer specializing in BTS, fashion, portrait, food, commercial, coverage, and advertising photography. Based in Cairo, available worldwide.",
+  "phone": "tel:+201128125025",
+  "phoneDisplay": "+20 112 812 5025",
+  "socials": [
+    {
+      "label": "Instagram / On Set",
+      "short": "On Set",
+      "url": "https://www.instagram.com/hadygraphy/"
+    },
+    {
+      "label": "Instagram / Live",
+      "short": "Live",
+      "url": "https://www.instagram.com/hadygphy/"
+    },
+    {
+      "label": "Instagram / Lifestyle",
+      "short": "Lifestyle",
+      "url": "https://www.instagram.com/dedography/"
+    },
+    {
+      "label": "Behance",
+      "short": "Behance",
+      "url": "https://www.behance.net/hadyosama2"
+    },
+    {
+      "label": "TikTok",
+      "short": "TikTok",
+      "url": "https://www.tiktok.com/@hadyosama98"
+    },
+    {
+      "label": "LinkedIn",
+      "short": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hady-osama-179738345/"
+    },
+    {
+      "label": "Facebook",
+      "short": "Facebook",
+      "url": "https://www.facebook.com/share/1AVQafjHXR/"
+    }
+  ]
 }

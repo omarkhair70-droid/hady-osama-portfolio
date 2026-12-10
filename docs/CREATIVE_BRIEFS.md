@@ -5,7 +5,7 @@ Status: working creative brief for the next design/build phase. It is based on H
 ## 1. Project brief
 
 ### Project
-Build a distinctive, editorial, image-led portfolio and professional archive for Hady Osama, photographer based in Giza, Egypt.
+Build a distinctive, editorial, image-led portfolio and professional archive for Hady Osama, a photographer based in Cairo, Egypt and publicly available for work worldwide.
 
 ### Primary objective
 Make the quality and range of Hady's photographic work immediately legible to a commissioning audience, while giving each photographic discipline the correct context and image sequence. The site should work as both:
@@ -28,24 +28,18 @@ Make the quality and range of Hady's photographic work immediately legible to a 
 5. Private clients and event organisers, only where the relevant service is supported by Hady's actual work.
 
 ### Positioning
-Use the verified positioning already present in Hady's main profile: **On-Set Stills Photographer**, with connected streams for live/events and lifestyle/fashion. Behance also describes a wider practice spanning fashion, food, BTS, events and weddings. The current public Instagram sample visibly supports on-set/BTS, live music/events, portraits, fashion and lifestyle. Food and wedding work need further source material before becoming prominent public disciplines.
+Use the public Taplink self-description: **Creative photographer specializing in BTS, fashion, portrait, food, commercial, coverage, and advertising photography. Based in Cairo, available worldwide.** The current Instagram sample visibly supports on-set/BTS, live music/events, portraits, fashion and lifestyle. Food and Weddings can be listed as services, but need original source material before becoming dedicated public galleries.
 
 Do not write a generic claim such as "capturing every moment". The site uses three connected source channels to present eight discipline entry points, but the public wording must describe only work that is actually visible and verified.
 
 ## 2. Proposed site map
 
 ### Primary navigation
-- Selected Work
-- Disciplines
-- On Set & BTS
-- Live Music
-- Events & Performance
-- Portraits & People
-- Fashion & Beauty
-- Lifestyle
-- Project Archive (Behance)
-- About / Info
-- Contact / Enquiries
+- Work (discipline index)
+- Instagram Archive
+- Projects (Behance)
+- About
+- Contact
 
 ### Conditional disciplines
 - Food & Drink — create a dedicated landing page only after a meaningful set of Hady's original food images is collected.
@@ -212,9 +206,9 @@ Do not create a fake brief, invented deliverables, invented results or fictional
 
 ## 6. About and credits brief
 
-- Use the verified location: Giza, Egypt.
-- Use the self-described On-Set Stills Photographer positioning and verified work streams.
-- Include a short biography only after Hady confirms preferred wording, years of experience, availability and exact service scope.
+- Use the public profile location: Cairo, Egypt; availability: worldwide.
+- Use the Taplink self-description for service scope: BTS, fashion, portrait, food, commercial, coverage and advertising photography.
+- Keep years of experience, client roster, representation and awards out of the About copy unless Hady supplies and verifies them.
 - Do not claim awards, memberships, representation, client roster, press publications, or production credits unless verified.
 - The three Instagram profiles and Behance are source channels, not proof that every tagged person or brand commissioned Hady.
 
@@ -222,12 +216,12 @@ Do not create a fake brief, invented deliverables, invented results or fictional
 
 Footer should be simple and professional:
 - Hady Osama wordmark.
-- Location (Giza, Egypt).
-- Direct links to the three Instagram accounts and Behance.
-- Enquiry / booking link through the verified Taplink.
-- Copyright line.
+- Location (Cairo, Egypt) and public availability (worldwide), sourced from Taplink.
+- Direct links to the three Instagram accounts, Behance, TikTok, LinkedIn and Facebook.
+- Public phone action `tel:+201128125025` and booking/contact link through Taplink.
+- Copyright line and Back to Top link.
 
-Do not publish a direct email, phone number, "available full-time" claim, agent or representation details unless Hady confirms them.
+Do not invent or publish an email address, rates, agent or representation details. The phone and social destinations are public links already listed on Taplink and should be confirmed by Hady before production promotion.
 
 ## 8. Asset and QA requirements
 
@@ -286,3 +280,14 @@ The award-winning photographer website research and exact award tiers are docume
 
 ### Content gates
 Food & Drink and Weddings remain pending until Hady supplies enough original work for coherent galleries. Do not use stock imagery or infer that a profile bio proves a substantial portfolio in those disciplines.
+## 12. Phase 04 — whole-site experience
+
+The whole-site award research, before/after UX audit and implementation results are documented in docs/PHASE_04_WHOLE_SITE_EXPERIENCE.md.
+
+The current primary navigation is intentionally simplified to Work, Instagram Archive, Projects, About and Contact. The wordmark returns Home. The Work index opens eight disciplines; selecting a discipline opens its own chapter, while Commercial and Sport route to their filtered Behance index.
+
+About uses Hady's public Taplink self-description and location (Cairo, Egypt / available worldwide). The contact section offers the public phone action and the Taplink booking route. The footer links the three Instagram channels, Behance, TikTok, LinkedIn and Facebook. No email address is invented.
+
+Mobile navigation and the image viewer now lock background scrolling, support Escape, trap keyboard focus and restore focus when closed. The viewer has dialog semantics. The site also has a skip link, active-section navigation, reading progress, reduced-motion-aware transitions, canonical/Open Graph/Twitter metadata, Person structured data, robots.txt and sitemap.xml.
+
+The site remains a single-page editorial index with explicit sections rather than creating thin empty routes. Dedicated project pages can be introduced when original project galleries and verified credits are available.

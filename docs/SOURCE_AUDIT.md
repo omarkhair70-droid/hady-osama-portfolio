@@ -55,3 +55,14 @@ The AOP, IPA, Sony World Photography Awards, Abbey Road Music Photography Awards
 Food & Drink and Weddings remain conditional disciplines. Hady's Behance profile mentions them, but the current 35-post public Instagram sample does not provide a substantial dedicated set. Do not publish empty or stock-filled galleries.
 
 Browser QA for Phase 03: 8 discipline cards, 6 chapters, 35 archive rows in both List and Grid modes, 3 Events rows after filtering, 3 Commercial Behance projects, 1 Sport Behance project, viewer open/close with Escape, 4 source-backed credits on the Breadfast sequence, mobile menu, no horizontal overflow at 390px, zero page errors and zero failed network requests.
+## Whole-site experience audit — Phase 04
+
+The whole-site reference research, baseline audit, implementation decisions and QA results are documented in docs/PHASE_04_WHOLE_SITE_EXPERIENCE.md.
+
+Public profile facts used: Taplink describes Hady as a creative photographer specializing in BTS, fashion, portrait, food, commercial, coverage and advertising; based in Cairo and available worldwide. The same public page lists tel:+201128125025 and links to Instagram, Behance, TikTok, LinkedIn and Facebook. No email address was listed.
+
+Implemented: five primary navigation routes, active-section state, direct chapter routing from discipline cards, skip link, reading progress, About and Contact copy from the public profile, direct phone and booking CTAs, full public social footer, keyboard-managed mobile menu and viewer, SEO/social metadata, Person JSON-LD, dedicated 1200x630 Open Graph card, robots.txt and sitemap.xml.
+
+QA: production build passed; Oxlint reported zero warnings/errors; browser test passed at 320, 360, 390, 768, 1024, 1440 and 1920 pixels with no horizontal overflow; 68/68 images loaded; zero broken images, JavaScript errors or failed requests; robots.txt and sitemap.xml both returned HTTP 200.
+
+The production deployment remains unchanged until Hady approves the public bio, phone/contact details, final images and credits.

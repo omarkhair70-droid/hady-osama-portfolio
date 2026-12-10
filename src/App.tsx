@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   ArrowLeft,
@@ -59,7 +59,22 @@ const portfolio = portfolioData as {
   behanceProjects: BehanceProject[];
   behanceProfile: string;
   taplink: string;
+  phone: string;
+  phoneDisplay: string;
+  location: string;
+  availability: string;
+  about: string;
+  socials: { label: string; short: string; url: string }[];
 };
+
+
+const primaryNavItems = [
+  { id: "disciplines", label: "Work" },
+  { id: "archive", label: "Instagram archive" },
+  { id: "behance", label: "Projects" },
+  { id: "info", label: "About" },
+  { id: "contact", label: "Contact" },
+];
 
 const categories = ["ALL", "ON SET", "LIVE", "EVENTS", "PEOPLE", "FASHION", "LIFE"];
 const validMedia = (media: MediaItem[]) => media.filter((item) => (item.width ?? 1) > 0 && (item.height ?? 1) > 0);
@@ -135,11 +150,18 @@ function ImageFrame({
 
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("disciplines");
+  const readingProgressRef = useRef<HTMLDivElement>(null);
   const [archiveFilter, setArchiveFilter] = useState("ALL");
   const [archiveView, setArchiveView] = useState<"LIST" | "GRID">("GRID");
   const [behanceFilter, setBehanceFilter] = useState("ALL");
   const [viewer, setViewer] = useState<({ kind: "story"; item: Story } | { kind: "post"; item: Post }) | null>(null);
   const [viewerIndex, setViewerIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+  const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
+  const viewerPanelRef = useRef<HTMLDivElement>(null);
+  const viewerCloseRef = useRef<HTMLButtonElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
 
   const storyById = (id: string) => stories.find((story) => story.id === id);
   const orderedStories = (ids: string[]) => ids.map(storyById).filter((story): story is Story => Boolean(story));
@@ -192,12 +214,14 @@ function App() {
   const viewerDescription = viewerCaption.split(/\r?\n/).map((line) => line.trim()).find((line) => line && extractCredits(line).length === 0) ?? "";
 
   const openStory = (story: Story) => {
+    restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setViewer({ kind: "story", item: story });
     setViewerIndex(0);
     setMobileOpen(false);
   };
 
   const openPost = (post: Post) => {
+    restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setViewer({ kind: "post", item: post });
     setViewerIndex(0);
     setMobileOpen(false);
@@ -205,22 +229,113 @@ function App() {
 
   const closeViewer = () => setViewer(null);
 
+
+  useEffect(() => {
+    const targets = primaryNavItems
+      .map((item) => document.getElementById(item.id))
+      .filter((element): element is HTMLElement => Boolean(element));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection((visible.target as HTMLElement).id);
+      },
+      { rootMargin: "-18% 0px -62% 0px", threshold: [0, 0.12, 0.3, 0.55] },
+    );
+    targets.forEach((target) => observer.observe(target));
+
+    const updateProgress = () => {
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+      if (readingProgressRef.current) readingProgressRef.current.style.transform = "scaleX(" + progress + ")";
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.body.style.overflow = "hidden";
+    const menu = document.getElementById("mobile-navigation");
+    const getFocusable = () => Array.from(menu?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? []);
+    getFocusable()[0]?.focus();
+
+    const onMenuKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMobileOpen(false);
+        mobileMenuToggleRef.current?.focus();
+      }
+      if (event.key === "Tab") {
+        const focusable = getFocusable();
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onMenuKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onMenuKeyDown);
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, [mobileOpen]);
+
   useEffect(() => {
     if (!viewer) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    viewerCloseRef.current?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeViewer();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeViewer();
+      }
       if (event.key === "ArrowRight" && viewerImages.length > 1) {
         setViewerIndex((current) => (current + 1) % viewerImages.length);
       }
       if (event.key === "ArrowLeft" && viewerImages.length > 1) {
         setViewerIndex((current) => (current - 1 + viewerImages.length) % viewerImages.length);
       }
+      if (event.key === "Tab") {
+        const focusable = Array.from(
+          viewerPanelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])') ?? [],
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      if (restoreFocusRef.current?.isConnected) restoreFocusRef.current.focus();
+      restoreFocusRef.current = null;
     };
   }, [viewer, viewerImages.length]);
 
@@ -277,26 +392,24 @@ function App() {
 
   return (
     <div className="site-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <div ref={readingProgressRef} className="reading-progress" aria-hidden="true" />
       <aside className="desktop-sidebar">
         <a className="sidebar-wordmark" href="#top" aria-label="Hady Osama home">
           HADY<span>OSAMA</span>
         </a>
         <div className="sidebar-role">
           <span>PHOTOGRAPHER</span>
-          <span>GIZA / EGYPT</span>
+          <span>{portfolio.location}</span>
+          <span>{portfolio.availability}</span>
         </div>
         <div className="sidebar-divider" />
         <nav className="sidebar-nav" aria-label="Main navigation">
-          <a href="#work"><span>01</span> Selected work</a>
-          <a href="#disciplines"><span>02</span> Disciplines</a>
-          <a href="#on-set"><span>03</span> On set</a>
-          <a href="#live"><span>04</span> Live music</a>
-          <a href="#events"><span>05</span> Events</a>
-          <a href="#people"><span>06</span> Portraits</a>
-          <a href="#fashion"><span>07</span> Fashion</a>
-          <a href="#lifestyle"><span>08</span> Lifestyle</a>
-          <a href="#behance"><span>09</span> Project archive</a>
-          <a href="#info"><span>10</span> Info</a>
+          {primaryNavItems.map((item, index) => (
+            <a href={"#" + item.id} key={item.id} className={activeSection === item.id ? "active" : ""} aria-current={activeSection === item.id ? "location" : undefined}>
+              <span>{String(index + 1).padStart(2, "0")}</span> {item.label}
+            </a>
+          ))}
         </nav>
         <div className="sidebar-bottom">
           <span className="sidebar-small-label">THREE CHANNELS</span>
@@ -316,44 +429,36 @@ function App() {
 
       <header className="mobile-header">
         <a className="mobile-wordmark" href="#top">HADY<span>OSAMA</span></a>
-        <button className="mobile-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen}>
+        <button ref={mobileMenuToggleRef} className="mobile-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation">
           {mobileOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </header>
       <AnimatePresence>
         {mobileOpen && (
-          <motion.nav className="mobile-menu" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} aria-label="Mobile navigation">
-            {[
-              ["Selected work", "#work"],
-              ["Disciplines", "#disciplines"],
-              ["On set", "#on-set"],
-              ["Live music", "#live"],
-              ["Events", "#events"],
-              ["Portraits", "#people"],
-              ["Fashion", "#fashion"],
-              ["Lifestyle", "#lifestyle"],
-              ["Project archive", "#behance"],
-              ["Info", "#info"],
-            ].map(([label, href], index) => (
-              <a href={href} onClick={closeMobile} key={href}><span>{String(index + 1).padStart(2, "0")}</span>{label}</a>
+          <motion.nav id="mobile-navigation" className="mobile-menu" tabIndex={-1} initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }} transition={{ duration: prefersReducedMotion ? 0 : 0.18 }} aria-label="Mobile navigation">
+            {primaryNavItems.map((item, index) => (
+              <a href={"#" + item.id} onClick={closeMobile} key={item.id} className={activeSection === item.id ? "active" : ""} aria-current={activeSection === item.id ? "location" : undefined}>
+                <span>{String(index + 1).padStart(2, "0")}</span>{item.label}
+              </a>
             ))}
-            <a href={portfolio.taplink} target="_blank" rel="noreferrer" onClick={closeMobile}>Enquiries <ArrowUpRight size={16} /></a>
+            <a href={portfolio.phone} onClick={closeMobile}>Call Hady / {portfolio.phoneDisplay} <ArrowUpRight size={16} /></a>
+            <a href={portfolio.taplink} target="_blank" rel="noreferrer" onClick={closeMobile}>Bookings & enquiries <ArrowUpRight size={16} /></a>
           </motion.nav>
         )}
       </AnimatePresence>
 
-      <main className="site-main">
+      <main id="main-content" className="site-main">
         <section className="hero-section" id="top">
           <div className="hero-topline">
-            <span>PHOTOGRAPHY / ON SET / LIVE / PORTRAITS / FASHION</span>
-            <span className="hero-location">GIZA, EGYPT <i /> 2026</span>
+            <span>PHOTOGRAPHY / BTS / FASHION / PORTRAIT / COMMERCIAL</span>
+            <span className="hero-location">{portfolio.location} <i /> {portfolio.availability}</span>
           </div>
           <div className="hero-composition">
             <div className="hero-copy">
-              <span className="hero-overline"><span className="red-dot" /> PHOTOGRAPHER / GIZA, EGYPT</span>
+              <span className="hero-overline"><span className="red-dot" /> PHOTOGRAPHER / {portfolio.location}</span>
               <h1>Hady<br /><em>Osama.</em></h1>
               <p>Between the set, the stage<br />and everything in between</p>
-              <a className="hero-cta" href="#work">ENTER THE ARCHIVE <ArrowDown size={15} /></a>
+              <a className="hero-cta" href="#disciplines">EXPLORE THE WORK <ArrowDown size={15} /></a>
             </div>
             <div className="hero-image-stage">
               {heroStory && <ImageFrame src={heroStory.cover || heroStory.media[0].src} alt={heroStory.title} className="hero-main-image" priority />}
@@ -362,7 +467,7 @@ function App() {
                 <span>FRAME / 001</span>
                 <span>ON FILE — HADY OSAMA</span>
               </div>
-              <div className="hero-side-note">ON SET / LIVE / EVENTS / PORTRAITS / FASHION</div>
+              <div className="hero-side-note">BTS / LIVE / EVENTS / PORTRAITS / FASHION / COMMERCIAL</div>
             </div>
           </div>
           <div className="hero-bottomline">
@@ -375,10 +480,10 @@ function App() {
           <div className="intro-index"><span>INDEX / 00</span><span>THE WORK</span></div>
           <div className="intro-body">
             <h2>A still record<br />of <em>moving worlds.</em></h2>
-            <p>On-set stills, live music, events, portraits, fashion and lifestyle — with selected commercial projects and movement-led coverage from the wider archive.</p>
+            <p>Selected work across production stills, live music, events, portraiture, fashion and lifestyle. Commercial, food and advertising assignments are also part of Hady’s practice.</p>
           </div>
           <div className="intro-bottom">
-            <span>THREE CHANNELS / SELECTED WORK</span>
+            <span>CAIRO / AVAILABLE WORLDWIDE</span>
             <span>ON SET <b /> LIVE <b /> EVENTS <b /> PORTRAITS <b /> FASHION <b /> LIFESTYLE</span>
           </div>
         </section>
@@ -394,12 +499,19 @@ function App() {
           <div className="discipline-grid">
             {disciplineItems.map((item, index) => (
               <button className="discipline-card" key={item.category} onClick={() => {
+                const chapterTargets: Record<string, string> = {
+                  "ON SET": "on-set",
+                  LIVE: "live",
+                  EVENTS: "events",
+                  PEOPLE: "people",
+                  FASHION: "fashion",
+                  LIFE: "lifestyle",
+                };
                 if (item.category === "COMMERCIAL" || item.category === "SPORT") {
                   setBehanceFilter(item.category);
-                  document.getElementById("behance")?.scrollIntoView({ behavior: "smooth" });
+                  document.getElementById("behance")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
                 } else {
-                  setArchiveFilter(item.category);
-                  document.getElementById("archive")?.scrollIntoView({ behavior: "smooth" });
+                  document.getElementById(chapterTargets[item.category])?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
                 }
               }}>
                 <div className="discipline-card-image">
@@ -557,16 +669,20 @@ function App() {
           <div className="about-layout">
             <h2>Hady<br /><em>Osama.</em></h2>
             <div className="about-copy">
-              <p className="about-lead">A photographer based in Giza, Egypt. Hady's public work spans on-set stills, live music, events, portraits, fashion and lifestyle, alongside selected commercial and sport projects.</p>
-              <p>From production sets to live stages and portrait sessions, the work follows the details that give a moment its atmosphere — light, gesture, place and the people within it</p>
+              <p className="about-lead">{portfolio.about}</p>
+              <p>The portfolio brings together three connected visual streams: on-set stills, live music and events, and lifestyle, fashion and portrait work. Each project is presented in its original context, with source links and production credits where available.</p>
               <div className="about-experience">
-                <span>PHOTOGRAPHIC DISCIPLINES</span>
-                <p>ON SET <i /> LIVE MUSIC <i /> EVENTS <i /> PORTRAITS <i /> FASHION <i /> LIFESTYLE <i /> COMMERCIAL <i /> SPORT</p>
+                <span>BASE / AVAILABILITY</span>
+                <p>{portfolio.location} <i /> {portfolio.availability}</p>
+              </div>
+              <div className="about-experience about-specialties">
+                <span>PHOTOGRAPHIC SPECIALTIES</span>
+                <p>BTS <i /> FASHION <i /> PORTRAIT <i /> FOOD <i /> COMMERCIAL <i /> COVERAGE <i /> ADVERTISING</p>
               </div>
               <div className="about-channels">
-                {portfolio.profiles.map((profile) => (
-                  <a key={profile.handle} href={profile.url} target="_blank" rel="noreferrer">
-                    <span>{profile.label}</span><b>@{profile.handle}</b><ArrowUpRight size={15} />
+                {portfolio.socials.map((social) => (
+                  <a key={social.label} href={social.url} target="_blank" rel="noreferrer">
+                    <span>{social.label}</span><b>{social.short}</b><ArrowUpRight size={15} />
                   </a>
                 ))}
               </div>
@@ -575,25 +691,30 @@ function App() {
         </section>
 
         <section className="contact-section" id="contact">
-          <div className="contact-topline"><span>CONTACT / 02</span><span>GIZA / CAIRO / EGYPT</span></div>
+          <div className="contact-topline"><span>CONTACT / 02</span><span>{portfolio.location} / {portfolio.availability}</span></div>
           <div className="contact-content">
             <span className="section-eyebrow"><span className="red-dot" /> BOOKINGS & CREATIVE COLLABORATIONS</span>
             <h2>Have a story<br />worth <em>keeping?</em></h2>
-            <a className="contact-cta" href={portfolio.taplink} target="_blank" rel="noreferrer">START AN ENQUIRY <ArrowUpRight size={19} /></a>
+            <p className="contact-intro">For production stills, live coverage, portraits, fashion, commercial assignments and collaborations.</p>
+            <div className="contact-actions">
+              <a className="contact-cta" href={portfolio.phone}>CALL / {portfolio.phoneDisplay} <ArrowUpRight size={19} /></a>
+              <a className="contact-cta contact-cta-secondary" href={portfolio.taplink} target="_blank" rel="noreferrer">BOOKINGS & ENQUIRIES <ArrowUpRight size={19} /></a>
+            </div>
           </div>
           <div className="contact-bottom">
-            <span>ON SET / LIVE MUSIC / EVENTS / PORTRAITS / FASHION / LIFESTYLE / COMMERCIAL / SPORT</span>
+            <span>CAIRO / EGYPT <i /> AVAILABLE WORLDWIDE</span>
             <span>© HADY OSAMA — 2026</span>
           </div>
         </section>
 
         <footer className="site-footer">
-          <a className="footer-wordmark" href="#top">HADY<span>OSAMA</span></a>
+          <a className="footer-wordmark" href="#top" aria-label="Back to Hady Osama home">HADY<span>OSAMA</span></a>
           <div className="footer-links">
-            <a href={portfolio.behanceProfile} target="_blank" rel="noreferrer">Behance <ArrowUpRight size={13} /></a>
-            <a href="https://www.instagram.com/hadygraphy/" target="_blank" rel="noreferrer">On Set <ArrowUpRight size={13} /></a>
-            <a href="https://www.instagram.com/hadygphy/" target="_blank" rel="noreferrer">Live <ArrowUpRight size={13} /></a>
-            <a href="https://www.instagram.com/dedography/" target="_blank" rel="noreferrer">Life <ArrowUpRight size={13} /></a>
+            {portfolio.socials.map((social) => (
+              <a href={social.url} target="_blank" rel="noreferrer" key={social.label}>{social.short} <ArrowUpRight size={13} /></a>
+            ))}
+            <a href={portfolio.phone}>Call <ArrowUpRight size={13} /></a>
+            <a href="#top" className="footer-top-link">Back to top <ArrowUpRight size={13} /></a>
           </div>
         </footer>
       </main>
@@ -601,10 +722,10 @@ function App() {
       <AnimatePresence>
         {viewer && (
           <motion.div className="viewer-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeViewer}>
-            <motion.div className="viewer-panel" initial={{ opacity: 0, y: 20, scale: .99 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: .99 }} onClick={(event) => event.stopPropagation()}>
+            <motion.div ref={viewerPanelRef} className="viewer-panel" role="dialog" aria-modal="true" aria-labelledby="viewer-title" tabIndex={-1} initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: .99 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 12, scale: .99 }} transition={{ duration: prefersReducedMotion ? 0 : 0.22 }} onClick={(event) => event.stopPropagation()}>
               <div className="viewer-topbar">
                 <span>HADY OSAMA / {categoryLabel(viewerCategory)} / {String(viewerIndex + 1).padStart(2, "0")} — {String(viewerImages.length).padStart(2, "0")}</span>
-                <button className="viewer-close" onClick={closeViewer} aria-label="Close sequence"><X size={20} /></button>
+                <button ref={viewerCloseRef} className="viewer-close" onClick={closeViewer} aria-label="Close sequence"><X size={20} /></button>
               </div>
               <div className="viewer-main">
                 <div className="viewer-image">
@@ -618,7 +739,7 @@ function App() {
                 </div>
                 <aside className="viewer-info">
                   <span className="section-eyebrow">{viewerCategory} / {dateLabel(viewerDate)}</span>
-                  <h2>{viewerTitle}</h2>
+                  <h2 id="viewer-title">{viewerTitle}</h2>
                   {viewerDescription && <p className="viewer-description">{viewerDescription.slice(0, 220)}</p>}
                   {viewerCredits.length > 0 && (
                     <div className="viewer-credits">
