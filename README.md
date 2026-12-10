@@ -56,6 +56,18 @@ V10 replaces the section-based portfolio shell with one image-led environment:
 
 The active entry point no longer renders the previous section-based shell. The former page structure and stylesheet have been replaced by the immersive experience architecture. See [docs/PHASE_10_IMMERSIVE_EXPERIENCE.md](docs/PHASE_10_IMMERSIVE_EXPERIENCE.md).
 
+## V11 — Live reference walkthrough and corrected creative target
+
+The three reference websites were entered and navigated in a live browser, including their project sequences, alternate views, archives and transitions. The walkthrough corrected the V10 interpretation: the target is a connected photographic journey, not a static premium landing page.
+
+- Sofia Shcherbak: dual-frame project entry, technical context, numbered contact sheet, individual-frame view, scroll progress and automatic next-photoset handoff.
+- Kenichi Aikawa: three-world cylindrical category discovery (Work / Fashion / Journey), persistent glass controls, vertical image sequences, individual gallery view and alternate List / Grid / Layout presentations.
+- Madeleine Dalla: full-bleed editorial project entry, asymmetrical image storytelling, full-screen menu, overlapping project wall, typography-led archive and next-project handoff.
+
+The intended Hady flow is a three-world entry (On-set / Production, Live / Events, Lifestyle / Fashion), spatial project discovery, editorial project stories, alternate image views and continuous progression between projects. The eight existing disciplines remain discoverable inside those primary worlds.
+
+V10 is a working technical foundation, not the final creative target. See [docs/PHASE_11_LIVE_REFERENCE_WALKTHROUGH.md](docs/PHASE_11_LIVE_REFERENCE_WALKTHROUGH.md) for the live observations, detailed synthesis, content integrity boundaries and V11 implementation scope.
+
 ## Imported work
 
 - 35 posts currently visible on the three public Instagram profile grids.
