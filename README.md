@@ -26,7 +26,7 @@ The implementation uses only Hady's existing photography and project covers. It 
 V08 extends the three reference systems across the whole portfolio:
 - Sofia Shcherbak: three signature image arrangements (Ribbon, Mosaic, Stack), selected-frame state, and numbered Journey navigation.
 - Kenichi Aikawa: Stage / Visual / Index discipline explorer, category navigation, Journey layout switching, frame jumps and Change View.
-- Madeleine Dalla: animated Project Wall, full-screen Projects Index / Close overlay, and site-wide Light / Dark mode.
+- Madeleine Dalla: animated Project Wall, full-screen Projects Index / Close overlay, editorial Project Detail views with previous / next navigation and direct original-source links, and site-wide Light / Dark mode. The detail views use only the cover data currently available; full galleries and metadata are not fabricated.
 - Story discovery, chapters, archive entries and project cards now use scroll and hover choreography with reduced-motion support.
 
 The implementation uses Hady's existing photographs and project covers, not third-party images, code or branding. Behance pages returned HTTP 403 during the attempted direct inspection, so only the existing twelve covers and source links are available; full Behance galleries are not fabricated. See [docs/PHASE_08_FULL_SITE_RECONSTRUCTION.md](docs/PHASE_08_FULL_SITE_RECONSTRUCTION.md).
@@ -58,7 +58,7 @@ npm run dev
 npm run build
 ```
 
-The V05/V06 baseline build and archive checks passed, including the full-size contain-fit regression check for portrait and landscape images. V08 TypeScript and Vite build passes (2,655 modules transformed). Focused desktop QA verified Ribbon/Mosaic/Stack, category Stage navigation, Journey controls, Project Wall selection, Projects Index open/select/close and Light/Dark switching. Responsive QA at 400px reviewed the signature hero, Stage, category dock, mobile Stack and two-column Projects Index; DevTools showed no visible runtime errors. Full keyboard/focus review, all filters and destinations, all viewer modes and complete archive/project-detail acquisition remain before production approval.
+The V05/V06 baseline build and archive checks passed, including the full-size contain-fit regression check for portrait and landscape images. V08 TypeScript and Vite build passes (2,655 modules transformed). Focused desktop QA verified Ribbon/Mosaic/Stack, category Stage navigation, Journey controls, Project Wall selection, Projects Index open/select/close, Project Detail open/next/close and Light/Dark switching. Responsive QA at 400px reviewed the signature hero, Stage, category dock, mobile Stack, two-column Projects Index and stacked Project Detail; DevTools showed no visible runtime errors. Full keyboard/focus review, all filters and destinations, all viewer modes and complete archive/project-detail acquisition remain before production approval.
 
 ## Public sources
 
