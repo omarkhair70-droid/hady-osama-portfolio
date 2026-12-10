@@ -31,6 +31,17 @@ V08 extends the three reference systems across the whole portfolio:
 
 The implementation uses Hady's existing photographs and project covers, not third-party images, code or branding. Behance pages returned HTTP 403 during the attempted direct inspection, so only the existing twelve covers and source links are available; full Behance galleries are not fabricated. See [docs/PHASE_08_FULL_SITE_RECONSTRUCTION.md](docs/PHASE_08_FULL_SITE_RECONSTRUCTION.md).
 
+## V09 — Asset, performance and QA workflow
+
+V09 adds a repeatable quality gate around the whole-site creative work:
+- Asset audit: all 110 unique local image paths referenced by stories, covers and Behance entries return HTTP 200 on the Vercel Preview. All 73 story media records have alt text; 72 dimension-valid stills are displayed and one zero-dimension Reel placeholder remains excluded.
+- Source metadata: story captions are consolidated across all grouped posts, production credits are extracted and de-duplicated, and missing source dates remain explicitly undated.
+- Performance: Framer Motion uses `LazyMotion` with a dynamically imported feature bundle. The main JavaScript entry decreased from 506.73 kB / 143.55 kB gzip to 402.45 kB / 108.67 kB gzip; motion features are emitted as a separate 54.43 kB / 21.51 kB gzip chunk.
+- Build gate: `npm run build` now runs `oxlint && tsc -b && vite build`. Latest tested run passed with 0 lint warnings, 0 lint errors and a successful TypeScript / Vite build.
+- Focused visual QA reviewed the signature hero and story viewer at desktop and 400px mobile widths, including the three hero arrangements and multi-post source credits.
+
+See [docs/PHASE_09_ASSET_PERFORMANCE_QA.md](docs/PHASE_09_ASSET_PERFORMANCE_QA.md) for the complete inventory, measurements and remaining QA gates.
+
 ## Imported work
 
 - 35 posts currently visible on the three public Instagram profile grids.
@@ -58,7 +69,7 @@ npm run dev
 npm run build
 ```
 
-The V05/V06 baseline build and archive checks passed, including the full-size contain-fit regression check for portrait and landscape images. V08 TypeScript and Vite build passes (2,655 modules transformed). Focused desktop QA verified Ribbon/Mosaic/Stack, category Stage navigation, Journey controls, Project Wall selection, Projects Index open/select/close, Project Detail open/next/close and Light/Dark switching. Responsive QA at 400px reviewed the signature hero, Stage, category dock, mobile Stack, two-column Projects Index and stacked Project Detail; DevTools showed no visible runtime errors. Full keyboard/focus review, all filters and destinations, all viewer modes and complete archive/project-detail acquisition remain before production approval.
+The V05/V06 baseline contain-fit checks remain in place. V09 runs `oxlint && tsc -b && vite build`; the latest tested build passed with 0 lint warnings and 0 errors. Vite transformed 2,657 modules. LazyMotion reduced the main entry from 506.73 kB / 143.55 kB gzip to 402.45 kB / 108.67 kB gzip, with motion features in a separate 54.43 kB / 21.51 kB gzip chunk. Asset audit verified all 110 unique referenced image paths return HTTP 200 and all 73 story media records include alt text. Focused desktop and 400px mobile QA covered the signature hero, three motion arrangements, story sequence, Journey and multi-post source credits. Full keyboard/focus review, all category destinations and filters, all viewer modes and complete archive/project-detail acquisition remain before production approval.
 
 ## Public sources
 
