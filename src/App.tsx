@@ -894,16 +894,7 @@ function App() {
                 <h3>{project.title}</h3>
               </motion.a>
             ))}
-              <a className="behance-project" href={project.url} target="_blank" rel="noreferrer" key={project.slug}>
-                <div className="behance-project-image">
-                  {project.image && <img src={project.image} alt={project.title} loading="lazy" decoding="async" />}
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <ArrowUpRight size={17} />
-                </div>
-                <div className="behance-project-meta"><span>{project.category}</span><span>{project.source === "Behance project cover" ? "BEHANCE" : "RELATED FRAME"}</span></div>
-                <h3>{project.title}</h3>
-              </a>
-            ))}
+
           </div>
 
         </section>
