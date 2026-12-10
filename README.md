@@ -12,6 +12,15 @@ The site is conceived as **THE IMAGE INDEX**: an editorial photographic portfoli
 
 See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for the original visual direction. [docs/PHOTOGRAPHY_BENCHMARK.md](docs/PHOTOGRAPHY_BENCHMARK.md) contains the photographer and photography-award research. [docs/PHASE_03_WEB_AWARDS_RESEARCH.md](docs/PHASE_03_WEB_AWARDS_RESEARCH.md) documents awarded photographer websites. [docs/PHASE_03_ART_DIRECTION.md](docs/PHASE_03_ART_DIRECTION.md) contains image curation and discipline art direction. [docs/PHASE_04_WHOLE_SITE_EXPERIENCE.md](docs/PHASE_04_WHOLE_SITE_EXPERIENCE.md) documents the whole-site award research, UX audit, navigation, About, Contact, SEO, accessibility, performance and implementation results. [docs/CREATIVE_BRIEFS.md](docs/CREATIVE_BRIEFS.md) contains the project and discipline briefs. See [docs/ASSET_HANDOFF.md](docs/ASSET_HANDOFF.md) for the official Instagram export handoff required to complete the historical archive.
 
+## V07 — Reference-led experience
+
+The whole-site direction now translates three inspected photographer experiences into original Hady-specific interactions:
+- Sofia Shcherbak: signature image ribbon, corner registration marks, split monogram and Change Animation (Ribbon / Mosaic).
+- Kenichi Aikawa: a Journey project mode with large naturally proportioned frames, previous / next project controls and Wide / Alternating layouts.
+- Madeleine Dalla: an overlapping Project Wall built from Hady's existing Behance covers, with project selection, navigation and a complete index.
+
+The implementation uses only Hady's existing photography and project covers. It does not copy third-party photographs, source code or branding, and it adds no sound without project-specific assets and permission. See [docs/PHASE_07_REFERENCE_LED_EXPERIENCE.md](docs/PHASE_07_REFERENCE_LED_EXPERIENCE.md).
+
 ## Imported work
 
 - 35 posts currently visible on the three public Instagram profile grids.
@@ -39,7 +48,7 @@ npm run dev
 npm run build
 ```
 
-The production build has passed. Desktop and mobile QA covers 8 discipline cards, 6 chapters, 35 archive rows in List and Grid modes, 12 Behance projects, active navigation, direct phone/booking routes, viewer focus trapping and Escape dismissal, mobile menu focus/scroll locking, SEO metadata, robots/sitemap, and responsive widths from 320px to 1920px. All 68 images loaded with zero broken assets; browser QA reported zero JavaScript errors and zero failed requests. The full-size viewer has an explicit contain-fit regression check for portrait and landscape images on desktop and mobile, so the main frame is never cropped by its container. The remaining work is full archive acquisition, project/credit review with Hady and final approval before production promotion.
+The V05/V06 baseline build and archive checks passed, including the full-size contain-fit regression check for portrait and landscape images. The V07 TypeScript and Vite build also passes (2,655 modules transformed). The new signature ribbon, Project Wall and Journey mode still require direct interaction and responsive visual QA; do not treat the current preview as Production-approved. Remaining work includes complete archive acquisition, project/credit review with Hady and final approval before production promotion.
 
 ## Public sources
 
