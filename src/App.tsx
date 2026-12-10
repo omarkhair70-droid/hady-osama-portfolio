@@ -165,6 +165,7 @@ function App() {
   const [journeyLayout, setJourneyLayout] = useState<"WIDE" | "ALTERNATING">("WIDE");
   const [projectWallIndex, setProjectWallIndex] = useState(0);
   const [projectIndexOpen, setProjectIndexOpen] = useState(false);
+  const [projectDetailOpen, setProjectDetailOpen] = useState(false);
   const [categoryIndex, setCategoryIndex] = useState(0);
   const [workMode, setWorkMode] = useState<"STAGE" | "VISUAL" | "INDEX">("STAGE");
   const [viewerMode, setViewerMode] = useState<"SEQUENCE" | "JOURNEY" | "SHEET" | "EDITORIAL">("SEQUENCE");
@@ -181,6 +182,9 @@ function App() {
   const projectIndexCloseRef = useRef<HTMLButtonElement>(null);
   const projectIndexTriggerRef = useRef<HTMLButtonElement>(null);
   const projectIndexPanelRef = useRef<HTMLDivElement>(null);
+  const projectDetailCloseRef = useRef<HTMLButtonElement>(null);
+  const projectDetailTriggerRef = useRef<HTMLButtonElement>(null);
+  const projectDetailPanelRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
   const storyById = (id: string) => stories.find((story) => story.id === id);
@@ -321,6 +325,31 @@ function App() {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
+
+  useEffect(() => {
+    if (!projectDetailOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    projectDetailCloseRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); setProjectDetailOpen(false); }
+      if (event.key === "ArrowRight") { event.preventDefault(); moveProjectWall(1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); moveProjectWall(-1); }
+      if (event.key === "Tab") {
+        const focusable = Array.from(projectDetailPanelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])') ?? []);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      if (projectDetailTriggerRef.current?.isConnected) projectDetailTriggerRef.current.focus();
+    };
+  }, [projectDetailOpen]);
 
   useEffect(() => {
     if (!projectIndexOpen) return;
@@ -872,13 +901,33 @@ function App() {
               </motion.div>
             )}
           </AnimatePresence>
+          <AnimatePresence>
+            {projectDetailOpen && activeWallProject && (
+              <motion.div className="project-detail-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={() => setProjectDetailOpen(false)}>
+                <motion.div ref={projectDetailPanelRef} className="project-detail-panel" role="dialog" aria-modal="true" aria-labelledby="project-detail-title" tabIndex={-1} initial={prefersReducedMotion?false:{opacity:0,y:24,scale:.985}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12,scale:.99}} transition={{duration:prefersReducedMotion?0:.32}} onClick={(event)=>event.stopPropagation()}>
+                  <div className="project-detail-topline"><span>HADY OSAMA / PROJECT {String(projectWallIndex+1).padStart(2,"0")} — {String(filteredBehanceProjects.length).padStart(2,"0")}</span><button ref={projectDetailCloseRef} onClick={()=>setProjectDetailOpen(false)}>CLOSE <X size={17}/></button></div>
+                  <div className="project-detail-layout">
+                    <div className="project-detail-image">{activeWallProject.image && <img src={activeWallProject.image} alt={activeWallProject.title}/>}<span>{activeWallProject.category} / {activeWallProject.source==="Behance project cover"?"BEHANCE COVER":"RELATED FRAME"}</span></div>
+                    <div className="project-detail-copy">
+                      <span>SELECTED PROJECT / {activeWallProject.category}</span>
+                      <h2 id="project-detail-title">{activeWallProject.title}</h2>
+                      <p>This entry is presented from the source material currently available in Hady's portfolio archive. The original project page contains the full source context.</p>
+                      <a href={activeWallProject.url} target="_blank" rel="noreferrer">OPEN ORIGINAL PROJECT <ArrowUpRight size={17}/></a>
+                      <div className="project-detail-navigation"><button onClick={()=>moveProjectWall(-1)} aria-label="Previous project"><ArrowLeft size={17}/><span>PREVIOUS</span></button><button onClick={()=>moveProjectWall(1)} aria-label="Next project"><span>NEXT PROJECT</span><ArrowRight size={17}/></button></div>
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
           {activeWallProject && (
             <div className="project-wall-caption">
               <div><span>{activeWallProject.category} / {activeWallProject.source === "Behance project cover" ? "BEHANCE PROJECT" : "RELATED FRAME"}</span><h3>{activeWallProject.title}</h3></div>
               <div className="project-wall-controls">
                 <button onClick={() => moveProjectWall(-1)} aria-label="Previous project"><ArrowLeft size={18}/></button>
                 <button onClick={() => moveProjectWall(1)} aria-label="Next project"><ArrowRight size={18}/></button>
-                <a href={activeWallProject.url} target="_blank" rel="noreferrer">OPEN PROJECT <ArrowUpRight size={16}/></a>
+                <button ref={projectDetailTriggerRef} onClick={() => setProjectDetailOpen(true)}>VIEW PROJECT <ArrowUpRight size={16}/></button>
+                <a href={activeWallProject.url} target="_blank" rel="noreferrer">OPEN SOURCE <ArrowUpRight size={16}/></a>
               </div>
             </div>
           )}
