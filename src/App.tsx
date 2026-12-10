@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LazyMotion, m, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   ArrowLeft,
@@ -51,6 +51,8 @@ type BehanceProject = {
   image: string | null;
   source: string;
 };
+
+const loadMotionFeatures = () => import("./motion-features").then((module) => module.default);
 
 const portfolio = portfolioData as {
   profiles: { handle: string; label: string; category: string; description: string; url: string }[];
@@ -504,7 +506,7 @@ function App() {
   ) => {
     if (!feature) return null;
     return (
-      <motion.section className={["chapter-section", "chapter-" + id, reverse ? "chapter-reverse" : ""].filter(Boolean).join(" ")} id={id} initial={prefersReducedMotion ? false : {opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:prefersReducedMotion?0:.75,ease:[.22,1,.36,1]}}>
+      <m.section className={["chapter-section", "chapter-" + id, reverse ? "chapter-reverse" : ""].filter(Boolean).join(" ")} id={id} initial={prefersReducedMotion ? false : {opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:prefersReducedMotion?0:.75,ease:[.22,1,.36,1]}}>
         <div className="chapter-visual">
           <button className="chapter-image-button" onClick={() => openStory(feature)} aria-label={`Open ${feature.title}`}>
             <ImageFrame src={feature.cover || feature.media[0].src} alt={feature.title} />
@@ -540,11 +542,12 @@ function App() {
             FOLLOW THIS STREAM <ArrowUpRight size={14} />
           </a>
         </div>
-      </motion.section>
+      </m.section>
     );
   };
 
   return (
+    <LazyMotion features={loadMotionFeatures}>
     <div className="site-shell" data-theme={siteTheme.toLowerCase()}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div ref={readingProgressRef} className="reading-progress" aria-hidden="true" />
@@ -590,7 +593,7 @@ function App() {
       </header>
       <AnimatePresence>
         {mobileOpen && (
-          <motion.nav id="mobile-navigation" className="mobile-menu" tabIndex={-1} initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }} transition={{ duration: prefersReducedMotion ? 0 : 0.18 }} aria-label="Mobile navigation">
+          <m.nav id="mobile-navigation" className="mobile-menu" tabIndex={-1} initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }} transition={{ duration: prefersReducedMotion ? 0 : 0.18 }} aria-label="Mobile navigation">
             {primaryNavItems.map((item, index) => (
               <a href={"#" + item.id} onClick={closeMobile} key={item.id} className={activeSection === item.id ? "active" : ""} aria-current={activeSection === item.id ? "location" : undefined}>
                 <span>{String(index + 1).padStart(2, "0")}</span>{item.label}
@@ -598,7 +601,7 @@ function App() {
             ))}
             <a href={portfolio.phone} onClick={closeMobile}>Call Hady / {portfolio.phoneDisplay} <ArrowUpRight size={16} /></a>
             <a href={portfolio.taplink} target="_blank" rel="noreferrer" onClick={closeMobile}>Bookings & enquiries <ArrowUpRight size={16} /></a>
-          </motion.nav>
+          </m.nav>
         )}
       </AnimatePresence>
 
@@ -625,7 +628,7 @@ function App() {
             <div className="signature-ribbon">
               <AnimatePresence mode="popLayout" initial={false}>
                 {heroStories.map((story,index) => (
-                  <motion.button
+                  <m.button
                     layout
                     key={story.id}
                     className={"signature-frame" + (heroIndex === index ? " is-selected" : "")}
@@ -646,7 +649,7 @@ function App() {
                     <img src={story.cover || story.media[0].src} alt={story.title} loading={index < 5 ? "eager" : "lazy"} decoding="async" />
                     <span>{String(index + 1).padStart(2,"0")}</span>
                     <b>{story.title}</b>
-                  </motion.button>
+                  </m.button>
                 ))}
               </AnimatePresence>
             </div>
@@ -663,7 +666,7 @@ function App() {
           <div className="discovery-heading"><h2>Follow<br/>the <em>frame.</em></h2><p>Move through the work. A collection of separate photographic stories, each with its own sequence and original context.</p></div>
           <div className="discovery-filters" role="group" aria-label="Explore by discipline">{categories.map(category => <button key={category} aria-pressed={discoveryFilter===category} onClick={()=>setDiscoveryFilter(category)}>{category==="ALL"?"ALL STORIES":categoryLabel(category)}</button>)}</div>
           <div ref={discoveryRailRef} className="discovery-rail" onScroll={updateDiscovery} aria-label="Photographic stories">
-            {discoveryStories.map((story,index)=><motion.button layout key={story.id} className="discovery-card" onClick={()=>openStory(story)} aria-label={"Open "+story.title} initial={prefersReducedMotion?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} whileHover={prefersReducedMotion?undefined:{y:-7}} transition={{duration:prefersReducedMotion?0:.5,delay:prefersReducedMotion?0:(index%4)*.04}}><div className="discovery-photo"><img src={story.cover || story.media[0].src} alt={story.title} loading="lazy" decoding="async"/><span className="discovery-number">{String(index+1).padStart(2,"0")}</span><span className="discovery-open"><ArrowUpRight size={22}/></span></div><div className="discovery-caption"><small>{categoryLabel(story.category)} / {story.media.length} FRAMES</small><h3>{story.title}</h3></div></motion.button>)}
+            {discoveryStories.map((story,index)=><m.button layout key={story.id} className="discovery-card" onClick={()=>openStory(story)} aria-label={"Open "+story.title} initial={prefersReducedMotion?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} whileHover={prefersReducedMotion?undefined:{y:-7}} transition={{duration:prefersReducedMotion?0:.5,delay:prefersReducedMotion?0:(index%4)*.04}}><div className="discovery-photo"><img src={story.cover || story.media[0].src} alt={story.title} loading="lazy" decoding="async"/><span className="discovery-number">{String(index+1).padStart(2,"0")}</span><span className="discovery-open"><ArrowUpRight size={22}/></span></div><div className="discovery-caption"><small>{categoryLabel(story.category)} / {story.media.length} FRAMES</small><h3>{story.title}</h3></div></m.button>)}
           </div>
           <div className="discovery-bottom"><div className="discovery-current" aria-live="polite"><span>{String(discoveryIndex+1).padStart(2,"0")} / {String(discoveryStories.length).padStart(2,"0")}</span><b>{currentDiscovery?.title}</b></div><div className="discovery-progress" aria-hidden="true"><i style={{width: ((discoveryIndex+1)/Math.max(1,discoveryStories.length)*100)+"%"}}/></div><div className="discovery-arrows"><button onClick={()=>moveDiscovery(discoveryIndex-1)} disabled={discoveryIndex===0} aria-label="Previous story"><ArrowLeft size={20}/></button><button onClick={()=>moveDiscovery(discoveryIndex+1)} disabled={discoveryIndex>=discoveryStories.length-1} aria-label="Next story"><ArrowRight size={20}/></button></div></div>
         </section>
@@ -698,7 +701,7 @@ function App() {
             <div className="discipline-stage">
               <div className="discipline-stage-main">
                 <AnimatePresence mode="wait" initial={false}>
-                  {activeDiscipline && <motion.button
+                  {activeDiscipline && <m.button
                     key={activeDiscipline.category}
                     className="discipline-stage-image"
                     onClick={() => openDiscipline(activeDiscipline.category)}
@@ -711,7 +714,7 @@ function App() {
                     <img src={activeDiscipline.cover || ""} alt={activeDiscipline.label} loading="lazy" decoding="async"/>
                     <span className="discipline-stage-image-index">{String(categoryIndex+1).padStart(2,"0")} / {String(disciplineItems.length).padStart(2,"0")}</span>
                     <span className="discipline-stage-image-action">ENTER DISCIPLINE <ArrowUpRight size={17}/></span>
-                  </motion.button>}
+                  </m.button>}
                 </AnimatePresence>
                 <div className="discipline-stage-copy">
                   <span>{activeDiscipline?.category} / PHOTOGRAPHIC DISCIPLINE</span>
@@ -733,7 +736,7 @@ function App() {
           ) : (
             <div className={"discipline-grid " + (workMode === "INDEX" ? "discipline-list-mode" : "discipline-visual-mode")}>
               {disciplineItems.map((item, index) => (
-                <motion.button
+                <m.button
                   className="discipline-card"
                   key={item.category}
                   onClick={() => openDiscipline(item.category)}
@@ -750,7 +753,7 @@ function App() {
                   <div className="discipline-card-meta"><span>{item.category}</span><span>{String(item.count).padStart(2, "0")} ITEMS</span></div>
                   <h3>{item.label}</h3>
                   <p>{item.description}</p>
-                </motion.button>
+                </m.button>
               ))}
             </div>
           )}
@@ -800,7 +803,7 @@ function App() {
             "fashion",
             "05",
             "FASHION / BEAUTY",
-            "Clothes\nin motion.",
+            "Clothes\nin m.",
             "Editorial fashion stories built around silhouette, styling, texture and the character of the frame.",
             fashionStories[0],
             fashionStories,
@@ -843,19 +846,19 @@ function App() {
           </div>
           <div className={archiveView === "GRID" ? "frame-index-list frame-index-grid" : "frame-index-list"}>
             {filteredPosts.map((post, index) => archiveView === "GRID" ? (
-              <motion.button layout className="frame-grid-card" key={post.id} onClick={() => openPost(post)} initial={prefersReducedMotion?false:{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.1}} whileHover={prefersReducedMotion?undefined:{y:-5}} transition={{duration:prefersReducedMotion?0:.4,delay:prefersReducedMotion?0:(index%4)*.025}}>
+              <m.button layout className="frame-grid-card" key={post.id} onClick={() => openPost(post)} initial={prefersReducedMotion?false:{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.1}} whileHover={prefersReducedMotion?undefined:{y:-5}} transition={{duration:prefersReducedMotion?0:.4,delay:prefersReducedMotion?0:(index%4)*.025}}>
                 <span className="frame-grid-image">{post.media[0] && <img src={post.media[0].src} alt={post.title} loading="lazy" />}</span>
                 <span className="frame-grid-meta"><b>{post.title}</b><small>{categoryLabel(post.category)} / {dateLabel(post.date)}</small></span>
-              </motion.button>
+              </m.button>
             ) : (
-              <motion.button className="frame-index-row" key={post.id} onClick={() => openPost(post)} initial={prefersReducedMotion?false:{opacity:0,x:-12}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.1}} transition={{duration:prefersReducedMotion?0:.35,delay:prefersReducedMotion?0:(index%6)*.02}}>
+              <m.button className="frame-index-row" key={post.id} onClick={() => openPost(post)} initial={prefersReducedMotion?false:{opacity:0,x:-12}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.1}} transition={{duration:prefersReducedMotion?0:.35,delay:prefersReducedMotion?0:(index%6)*.02}}>
                 <span className="frame-index-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="frame-index-thumb">{post.media[0] && <img src={post.media[0].src} alt={post.title} loading="lazy" />}</span>
                 <span className="frame-index-name"><b>{post.title}</b><small>@{post.handle}</small></span>
                 <span className="frame-index-category">{categoryLabel(post.category)}</span>
                 <span className="frame-index-date">{dateLabel(post.date)}</span>
                 <ArrowUpRight size={16} />
-              </motion.button>
+              </m.button>
             ))}
           </div>
         </section>
@@ -886,8 +889,8 @@ function App() {
           </div>
           <AnimatePresence>
             {projectIndexOpen && (
-              <motion.div className="project-index-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={() => setProjectIndexOpen(false)}>
-                <motion.div ref={projectIndexPanelRef} className="project-index-panel" role="dialog" aria-modal="true" aria-labelledby="project-index-title" tabIndex={-1} initial={prefersReducedMotion ? false : {opacity:0,y:24,scale:.985}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12,scale:.99}} transition={{duration:prefersReducedMotion?0:.3}} onClick={(event)=>event.stopPropagation()}>
+              <m.div className="project-index-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={() => setProjectIndexOpen(false)}>
+                <m.div ref={projectIndexPanelRef} className="project-index-panel" role="dialog" aria-modal="true" aria-labelledby="project-index-title" tabIndex={-1} initial={prefersReducedMotion ? false : {opacity:0,y:24,scale:.985}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12,scale:.99}} transition={{duration:prefersReducedMotion?0:.3}} onClick={(event)=>event.stopPropagation()}>
                   <div className="project-index-overlay-top"><span>HADY OSAMA / PROJECT ARCHIVE</span><button ref={projectIndexCloseRef} onClick={()=>setProjectIndexOpen(false)} aria-label="Close project index">CLOSE <X size={17}/></button></div>
                   <div className="project-index-overlay-heading"><span>THE FULL PROJECT INDEX / {String(filteredBehanceProjects.length).padStart(2,"0")} PROJECTS</span><h2 id="project-index-title">Projects<br/><em>Index.</em></h2></div>
                   <div className="project-index-overlay-grid">
@@ -897,14 +900,14 @@ function App() {
                       <b>{project.title}</b>
                     </button>)}
                   </div>
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
             )}
           </AnimatePresence>
           <AnimatePresence>
             {projectDetailOpen && activeWallProject && (
-              <motion.div className="project-detail-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={() => setProjectDetailOpen(false)}>
-                <motion.div ref={projectDetailPanelRef} className="project-detail-panel" role="dialog" aria-modal="true" aria-labelledby="project-detail-title" tabIndex={-1} initial={prefersReducedMotion?false:{opacity:0,y:24,scale:.985}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12,scale:.99}} transition={{duration:prefersReducedMotion?0:.32}} onClick={(event)=>event.stopPropagation()}>
+              <m.div className="project-detail-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={() => setProjectDetailOpen(false)}>
+                <m.div ref={projectDetailPanelRef} className="project-detail-panel" role="dialog" aria-modal="true" aria-labelledby="project-detail-title" tabIndex={-1} initial={prefersReducedMotion?false:{opacity:0,y:24,scale:.985}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12,scale:.99}} transition={{duration:prefersReducedMotion?0:.32}} onClick={(event)=>event.stopPropagation()}>
                   <div className="project-detail-topline"><span>HADY OSAMA / PROJECT {String(projectWallIndex+1).padStart(2,"0")} — {String(filteredBehanceProjects.length).padStart(2,"0")}</span><button ref={projectDetailCloseRef} onClick={()=>setProjectDetailOpen(false)}>CLOSE <X size={17}/></button></div>
                   <div className="project-detail-layout">
                     <div className="project-detail-image">{activeWallProject.image && <img src={activeWallProject.image} alt={activeWallProject.title}/>}<span>{activeWallProject.category} / {activeWallProject.source==="Behance project cover"?"BEHANCE COVER":"RELATED FRAME"}</span></div>
@@ -916,8 +919,8 @@ function App() {
                       <div className="project-detail-navigation"><button onClick={()=>moveProjectWall(-1)} aria-label="Previous project"><ArrowLeft size={17}/><span>PREVIOUS</span></button><button onClick={()=>moveProjectWall(1)} aria-label="Next project"><span>NEXT PROJECT</span><ArrowRight size={17}/></button></div>
                     </div>
                   </div>
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
             )}
           </AnimatePresence>
           {activeWallProject && (
@@ -943,7 +946,7 @@ function App() {
           </div>
           <div className="behance-grid">
             {filteredBehanceProjects.map((project, index) => (
-              <motion.a className="behance-project" href={project.url} target="_blank" rel="noreferrer" key={project.slug} initial={prefersReducedMotion?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} whileHover={prefersReducedMotion?undefined:{y:-7}} transition={{duration:prefersReducedMotion?0:.5,delay:prefersReducedMotion?0:(index%3)*.05}}>
+              <m.a className="behance-project" href={project.url} target="_blank" rel="noreferrer" key={project.slug} initial={prefersReducedMotion?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} whileHover={prefersReducedMotion?undefined:{y:-7}} transition={{duration:prefersReducedMotion?0:.5,delay:prefersReducedMotion?0:(index%3)*.05}}>
                 <div className="behance-project-image">
                   {project.image && <img src={project.image} alt={project.title} loading="lazy" decoding="async" />}
                   <span>{String(index + 1).padStart(2, "0")}</span>
@@ -951,14 +954,14 @@ function App() {
                 </div>
                 <div className="behance-project-meta"><span>{project.category}</span><span>{project.source === "Behance project cover" ? "BEHANCE" : "RELATED FRAME"}</span></div>
                 <h3>{project.title}</h3>
-              </motion.a>
+              </m.a>
             ))}
 
           </div>
 
         </section>
 
-        <motion.section className="about-section" id="info" initial={prefersReducedMotion?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:prefersReducedMotion?0:.7}}>
+        <m.section className="about-section" id="info" initial={prefersReducedMotion?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:prefersReducedMotion?0:.7}}>
           <div className="about-topline"><span>INFO / 01</span><span>THE PHOTOGRAPHER</span></div>
           <div className="about-layout">
             <h2>Hady<br /><em>Osama.</em></h2>
@@ -982,9 +985,9 @@ function App() {
               </div>
             </div>
           </div>
-        </motion.section>
+        </m.section>
 
-        <motion.section className="contact-section" id="contact" initial={prefersReducedMotion?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:prefersReducedMotion?0:.7}}>
+        <m.section className="contact-section" id="contact" initial={prefersReducedMotion?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:prefersReducedMotion?0:.7}}>
           <div className="contact-topline"><span>CONTACT / 02</span><span>{portfolio.location} / {portfolio.availability}</span></div>
           <div className="contact-content">
             <span className="section-eyebrow"><span className="red-dot" /> BOOKINGS & CREATIVE COLLABORATIONS</span>
@@ -999,7 +1002,7 @@ function App() {
             <span>CAIRO / EGYPT <i /> AVAILABLE WORLDWIDE</span>
             <span>© HADY OSAMA — 2026</span>
           </div>
-        </motion.section>
+        </m.section>
 
         <footer className="site-footer">
           <a className="footer-wordmark" href="#top" aria-label="Back to Hady Osama home">HADY<span>OSAMA</span></a>
@@ -1015,8 +1018,8 @@ function App() {
 
       <AnimatePresence>
         {viewer && (
-          <motion.div className="viewer-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeViewer}>
-            <motion.div ref={viewerPanelRef} className="viewer-panel" role="dialog" aria-modal="true" aria-labelledby="viewer-title" tabIndex={-1} initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: .99 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 12, scale: .99 }} transition={{ duration: prefersReducedMotion ? 0 : 0.22 }} onClick={(event) => event.stopPropagation()}>
+          <m.div className="viewer-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeViewer}>
+            <m.div ref={viewerPanelRef} className="viewer-panel" role="dialog" aria-modal="true" aria-labelledby="viewer-title" tabIndex={-1} initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: .99 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 12, scale: .99 }} transition={{ duration: prefersReducedMotion ? 0 : 0.22 }} onClick={(event) => event.stopPropagation()}>
               <div className="viewer-topbar">
                 <span>HADY OSAMA / {categoryLabel(viewerCategory)} / {String(viewerIndex + 1).padStart(2, "0")} — {String(viewerImages.length).padStart(2, "0")}</span>
                 <button ref={viewerCloseRef} className="viewer-close" onClick={closeViewer} aria-label="Close sequence"><X size={20} /></button>
@@ -1024,7 +1027,7 @@ function App() {
               <div className="viewer-mode-bar"><div role="group" aria-label="Project viewing mode">{(["SEQUENCE","JOURNEY","EDITORIAL","SHEET"] as const).map(mode=><button key={mode} aria-pressed={viewerMode===mode} onClick={()=>setViewerMode(mode)}>{mode==="SHEET"?"CONTACT SHEET":mode}</button>)}</div><span>{viewerTitle}</span></div>
               <div className="viewer-main">
                 {viewerMode === "JOURNEY" ? <div className={"viewer-journey journey-" + journeyLayout.toLowerCase()} key={viewer?.item.id}><div className="journey-opening"><span>PROJECT JOURNEY / {categoryLabel(viewerCategory)}</span><h3>{viewerTitle}</h3></div><div className="journey-frame-index" aria-label="Jump to photograph">{viewerImages.map((_,index)=><button key={index} onClick={()=>document.getElementById("journey-frame-"+index)?.scrollIntoView({behavior:prefersReducedMotion?"auto":"smooth",block:"center"})}>{String(index+1).padStart(3,"0")}</button>)}</div>{viewerImages.map((media,index)=><figure className="journey-frame" id={"journey-frame-"+index} key={media.src}><img src={media.src} alt={media.alt || viewerTitle} loading={index===0?"eager":"lazy"}/><figcaption>{String(index+1).padStart(2,"0")} / {String(viewerImages.length).padStart(2,"0")}</figcaption></figure>)}<div className="journey-dock"><button onClick={()=>previousStory && switchStory(previousStory)} disabled={!previousStory}><ArrowLeft size={16}/><span>PREVIOUS</span></button><div className="journey-category"><small>CATEGORY</small><b>{categoryLabel(viewerCategory)}</b></div><button onClick={()=>setViewerMode("SHEET")}><span>CHANGE VIEW</span></button><button onClick={()=>setJourneyLayout(layout=>layout==="WIDE"?"ALTERNATING":"WIDE")}><span>LAYOUT / {journeyLayout}</span></button><button onClick={()=>nextStory && switchStory(nextStory)} disabled={!nextStory}><span>NEXT</span><ArrowRight size={16}/></button></div></div> : viewerMode === "EDITORIAL" ? <div className="viewer-editorial" key={viewer?.item.id}><div className="editorial-opening"><span>{categoryLabel(viewerCategory)} / {dateLabel(viewerDate)}</span><h3>{viewerTitle}</h3></div>{viewerImages.map((media,index)=><figure className={"editorial-frame editorial-frame-"+(index%3)} key={media.src}><img src={media.src} alt={media.alt || viewerTitle} loading="lazy"/><figcaption>FRAME {String(index+1).padStart(2,"0")} / {String(viewerImages.length).padStart(2,"0")}</figcaption></figure>)}{nextStory && <button className="editorial-next" onClick={()=>switchStory(nextStory)}><span>CONTINUE TO NEXT PROJECT <ArrowUpRight size={20}/></span><img src={nextStory.cover || nextStory.media[0].src} alt=""/><b>{nextStory.title}</b></button>}</div> : viewerMode === "SHEET" ? <div className="viewer-contact-sheet" aria-label="All project frames">{viewerImages.map((media,index)=><button key={media.src} onClick={()=>{setViewerIndex(index);setViewerMode("SEQUENCE");}} aria-label={"Open frame "+(index+1)}><img src={media.src} alt={media.alt || viewerTitle} loading="lazy"/><span>{String(index+1).padStart(2,"0")}</span></button>)}</div> : <div className="viewer-image">
-                  <AnimatePresence mode="wait" initial={false}>{viewerImages[viewerIndex] && <motion.img key={viewerImages[viewerIndex].src} src={viewerImages[viewerIndex].src} alt={viewerImages[viewerIndex].alt || viewerTitle} initial={prefersReducedMotion ? false : {opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:prefersReducedMotion?0:.18}}/>}</AnimatePresence>
+                  <AnimatePresence mode="wait" initial={false}>{viewerImages[viewerIndex] && <m.img key={viewerImages[viewerIndex].src} src={viewerImages[viewerIndex].src} alt={viewerImages[viewerIndex].alt || viewerTitle} initial={prefersReducedMotion ? false : {opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:prefersReducedMotion?0:.18}}/>}</AnimatePresence>
                   {viewerImages.length > 1 && (
                     <>
                       <button className="viewer-arrow viewer-prev" onClick={() => setViewerIndex((current) => (current - 1 + viewerImages.length) % viewerImages.length)} aria-label="Previous frame"><ArrowLeft size={19} /></button>
@@ -1060,11 +1063,12 @@ function App() {
                   ))}
                 </div>
               )}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
+    </LazyMotion>
   );
 }
 
