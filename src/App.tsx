@@ -465,7 +465,7 @@ function App() {
   ) => {
     if (!feature) return null;
     return (
-      <section className={["chapter-section", "chapter-" + id, reverse ? "chapter-reverse" : ""].filter(Boolean).join(" ")} id={id}>
+      <motion.section className={["chapter-section", "chapter-" + id, reverse ? "chapter-reverse" : ""].filter(Boolean).join(" ")} id={id} initial={prefersReducedMotion ? false : {opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:prefersReducedMotion?0:.75,ease:[.22,1,.36,1]}}>
         <div className="chapter-visual">
           <button className="chapter-image-button" onClick={() => openStory(feature)} aria-label={`Open ${feature.title}`}>
             <ImageFrame src={feature.cover || feature.media[0].src} alt={feature.title} />
@@ -501,7 +501,7 @@ function App() {
             FOLLOW THIS STREAM <ArrowUpRight size={14} />
           </a>
         </div>
-      </section>
+      </motion.section>
     );
   };
 
@@ -624,7 +624,7 @@ function App() {
           <div className="discovery-heading"><h2>Follow<br/>the <em>frame.</em></h2><p>Move through the work. A collection of separate photographic stories, each with its own sequence and original context.</p></div>
           <div className="discovery-filters" role="group" aria-label="Explore by discipline">{categories.map(category => <button key={category} aria-pressed={discoveryFilter===category} onClick={()=>setDiscoveryFilter(category)}>{category==="ALL"?"ALL STORIES":categoryLabel(category)}</button>)}</div>
           <div ref={discoveryRailRef} className="discovery-rail" onScroll={updateDiscovery} aria-label="Photographic stories">
-            {discoveryStories.map((story,index)=><button key={story.id} className="discovery-card" onClick={()=>openStory(story)} aria-label={"Open "+story.title}><div className="discovery-photo"><img src={story.cover || story.media[0].src} alt={story.title} loading="lazy" decoding="async"/><span className="discovery-number">{String(index+1).padStart(2,"0")}</span><span className="discovery-open"><ArrowUpRight size={22}/></span></div><div className="discovery-caption"><small>{categoryLabel(story.category)} / {story.media.length} FRAMES</small><h3>{story.title}</h3></div></button>)}
+            {discoveryStories.map((story,index)=><motion.button layout key={story.id} className="discovery-card" onClick={()=>openStory(story)} aria-label={"Open "+story.title} initial={prefersReducedMotion?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} whileHover={prefersReducedMotion?undefined:{y:-7}} transition={{duration:prefersReducedMotion?0:.5,delay:prefersReducedMotion?0:(index%4)*.04}}><div className="discovery-photo"><img src={story.cover || story.media[0].src} alt={story.title} loading="lazy" decoding="async"/><span className="discovery-number">{String(index+1).padStart(2,"0")}</span><span className="discovery-open"><ArrowUpRight size={22}/></span></div><div className="discovery-caption"><small>{categoryLabel(story.category)} / {story.media.length} FRAMES</small><h3>{story.title}</h3></div></motion.button>)}
           </div>
           <div className="discovery-bottom"><div className="discovery-current" aria-live="polite"><span>{String(discoveryIndex+1).padStart(2,"0")} / {String(discoveryStories.length).padStart(2,"0")}</span><b>{currentDiscovery?.title}</b></div><div className="discovery-progress" aria-hidden="true"><i style={{width: ((discoveryIndex+1)/Math.max(1,discoveryStories.length)*100)+"%"}}/></div><div className="discovery-arrows"><button onClick={()=>moveDiscovery(discoveryIndex-1)} disabled={discoveryIndex===0} aria-label="Previous story"><ArrowLeft size={20}/></button><button onClick={()=>moveDiscovery(discoveryIndex+1)} disabled={discoveryIndex>=discoveryStories.length-1} aria-label="Next story"><ArrowRight size={20}/></button></div></div>
         </section>
@@ -884,6 +884,16 @@ function App() {
           </div>
           <div className="behance-grid">
             {filteredBehanceProjects.map((project, index) => (
+              <motion.a className="behance-project" href={project.url} target="_blank" rel="noreferrer" key={project.slug} initial={prefersReducedMotion?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} whileHover={prefersReducedMotion?undefined:{y:-7}} transition={{duration:prefersReducedMotion?0:.5,delay:prefersReducedMotion?0:(index%3)*.05}}>
+                <div className="behance-project-image">
+                  {project.image && <img src={project.image} alt={project.title} loading="lazy" decoding="async" />}
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <ArrowUpRight size={17} />
+                </div>
+                <div className="behance-project-meta"><span>{project.category}</span><span>{project.source === "Behance project cover" ? "BEHANCE" : "RELATED FRAME"}</span></div>
+                <h3>{project.title}</h3>
+              </motion.a>
+            ))}
               <a className="behance-project" href={project.url} target="_blank" rel="noreferrer" key={project.slug}>
                 <div className="behance-project-image">
                   {project.image && <img src={project.image} alt={project.title} loading="lazy" decoding="async" />}
@@ -895,9 +905,10 @@ function App() {
               </a>
             ))}
           </div>
+
         </section>
 
-        <section className="about-section" id="info">
+        <motion.section className="about-section" id="info" initial={prefersReducedMotion?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:prefersReducedMotion?0:.7}}>
           <div className="about-topline"><span>INFO / 01</span><span>THE PHOTOGRAPHER</span></div>
           <div className="about-layout">
             <h2>Hady<br /><em>Osama.</em></h2>
@@ -921,9 +932,9 @@ function App() {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <section className="contact-section" id="contact">
+        <motion.section className="contact-section" id="contact" initial={prefersReducedMotion?false:{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:prefersReducedMotion?0:.7}}>
           <div className="contact-topline"><span>CONTACT / 02</span><span>{portfolio.location} / {portfolio.availability}</span></div>
           <div className="contact-content">
             <span className="section-eyebrow"><span className="red-dot" /> BOOKINGS & CREATIVE COLLABORATIONS</span>
@@ -938,7 +949,7 @@ function App() {
             <span>CAIRO / EGYPT <i /> AVAILABLE WORLDWIDE</span>
             <span>© HADY OSAMA — 2026</span>
           </div>
-        </section>
+        </motion.section>
 
         <footer className="site-footer">
           <a className="footer-wordmark" href="#top" aria-label="Back to Hady Osama home">HADY<span>OSAMA</span></a>
