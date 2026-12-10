@@ -958,6 +958,7 @@ html{scroll-padding-top:86px}
 .hero-animation-mosaic .signature-frame{height:clamp(100px,11vw,175px)}
 @media(max-width:760px){
   .signature-header nav{display:none}
+  .signature-year{grid-column:3;justify-self:end}
   .signature-footer>p{grid-column:1;grid-row:2}
   .signature-index{grid-column:2;grid-row:2}
   .signature-wordmark{grid-column:1/-1;grid-row:1}
