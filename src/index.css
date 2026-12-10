@@ -947,3 +947,20 @@ html{scroll-padding-top:86px}
 @media(prefers-reduced-motion:reduce){
   .signature-frame img,.project-wall-card img{transition:none}
 }
+
+/* V07 layout polish: the signature header replaces the duplicate desktop bar. */
+@media(min-width:761px){
+  .desktop-sidebar{display:none}
+  .site-main{margin-left:0;padding-top:0}
+  .reading-progress{left:0;top:0}
+}
+.hero-animation-mosaic .signature-stage{min-height:420px;max-height:590px}
+.hero-animation-mosaic .signature-frame{height:clamp(100px,11vw,175px)}
+@media(max-width:760px){
+  .signature-header nav{display:none}
+  .signature-footer>p{grid-column:1;grid-row:2}
+  .signature-index{grid-column:2;grid-row:2}
+  .signature-wordmark{grid-column:1/-1;grid-row:1}
+  .hero-animation-mosaic .signature-stage{min-height:280px;max-height:48svh}
+  .hero-animation-mosaic .signature-frame{height:clamp(95px,26vw,145px)}
+}
