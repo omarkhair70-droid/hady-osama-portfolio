@@ -8,6 +8,8 @@ import SpatialCanvas from "./SpatialCanvas";
 import { Lens } from "./MotionEngine";
 import { useSpatialMotion } from "./useSpatialMotion";
 import "./motion.css";
+import {sceneCut,useScenePointer} from "./sceneChoreography";
+import "./choreography.css";
 import rawPortfolio from "./data/portfolio.json";
 
 type Media = { src: string; alt?: string; width?: number; height?: number };
@@ -121,6 +123,7 @@ function App(){
   const [handoff,setHandoff]=useState(0);
   const [menu,setMenu]=useState(false);
   const [menuPreview,setMenuPreview]=useState(0);
+  const scenePointer=useScenePointer(route,menu||frame!==null);
   useSpatialMotion(route,menu);
   const [auto,setAuto]=useState(true);
   const [light,setLight]=useState(false);
@@ -156,6 +159,8 @@ function App(){
   const projectIndex=project?projectOrder.indexOf(project):0;
   const next=projectOrder[wrapIndex(projectIndex+1,projectOrder.length)];
   const prev=projectOrder[wrapIndex(projectIndex-1,projectOrder.length)];
+  const sceneName=project?.title||(page==="world"?selectedRealm.name:menuItems.find(m=>m.id===page)?.label)||"Selected work";
+  useEffect(()=>{document.title=sceneName+" — Hady Osama";},[sceneName]);
   const resetScene=useCallback((saved?:{y:number;filter:string;mode:ArchiveMode;ribbonX:number;ribbonIndex:number})=>{
     setView("sequence");setFrame(null);setFilter(saved?.filter||"ALL");if(saved)setArchiveMode(saved.mode);
     setProgress(0);setHandoff(0);setMenu(false);setActiveFrame(0);setRibbonIndex(saved?.ribbonIndex||0);
@@ -169,21 +174,21 @@ function App(){
       history.pushState(null,"","#"+path);
       resetScene(restore.current);setRoute(path);
     });
-    const start=(document as Document & {startViewTransition?:(cb:()=>void)=>{finished:Promise<void>}}).startViewTransition;
-    if(!start||reduced()){commit();return;}
+    if(reduced()){commit();return;}
     transitionLock.current=true;
     const shot=source?.querySelector<HTMLImageElement>("img");
     const previous=document.querySelector<HTMLImageElement>(".j-project-cover>img");
     if(previous&&shot&&previous!==shot)previous.style.viewTransitionName="none";
     if(shot&&path.startsWith("project/"))shot.style.viewTransitionName="j-shot";
-    const t=start.call(document,commit);
-    void t.finished.catch(()=>{}).finally(()=>{transitionLock.current=false;if(shot?.isConnected)shot.style.viewTransitionName="";if(previous?.isConnected)previous.style.viewTransitionName="";});
+    const kind=path.startsWith("project/")&&shot?"image":back?"return":path.startsWith("world/")?"world":"chapter";
+    sceneCut(commit,kind,()=>{transitionLock.current=false;if(shot?.isConnected)shot.style.viewTransitionName="";if(previous?.isConnected)previous.style.viewTransitionName="";});
   },[route,filter,archiveMode,resetScene,ribbonIndex]);
   const open=useCallback((p:Project,source?:HTMLElement)=>{
-    if(page!=="project")setReturning(page==="world"||page==="edit"||page==="canvas"?route:"archive");
+    if(page!=="project")setReturning(["world","edit","canvas","home"].includes(page)?route:"archive");
     go("project/"+p.id,source);
   },[page,route,go]);
   const enter=(i:number)=>go("world/"+realms[i].name.toLowerCase().replace(" ","-"));
+  const closeOrNavigate=(id:string)=>{if(id===route)setMenu(false);else go(id)};
   useEffect(()=>{
     const sync=()=>{const path=location.hash.slice(1)||"home";restore.current=positions.current.get(path);resetScene(restore.current);setRoute(path)};
     window.addEventListener("hashchange",sync);
@@ -281,25 +286,26 @@ function App(){
   return <div className={"journey"+(light?" j-light":"")} data-page={page} data-realm={selectedRealm.name.toLowerCase().replace(" ","-")} style={{"--world-tone":selectedRealm.tone} as CSSProperties}>
     <header className="j-header">
       <button className="j-brand" tabIndex={menu?-1:0} onClick={()=>go("home")}>Hady Osama<span> / PHOTOGRAPHER</span></button>
-      <span className="j-location">CAIRO · AVAILABLE WORLDWIDE</span>
+      <span className="j-location"><span className="v17-header-dot"/> {page==="home"?"CAIRO · AVAILABLE WORLDWIDE":sceneName}</span>
       <button className="j-menu-trigger" aria-controls="site-menu" aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?"Close":"Menu"} {menu?<X size={20}/>:<Menu size={20}/>}</button>
     </header>
     <nav id="site-menu" className="j-menu" data-open={menu} aria-hidden={!menu} inert={!menu} aria-label="Site navigation">
-      <div className="m-menu-content"><div className="m-menu-list"><span>HADY OSAMA / NAVIGATION</span>{menuItems.map((item,i)=><button key={item.id} style={{"--order":i} as CSSProperties} className={menuPreview===i?"m-current":""} aria-current={page===item.id?"page":undefined} onPointerEnter={()=>setMenuPreview(i)} onFocus={()=>setMenuPreview(i)} onClick={()=>{setMenu(false);go(item.id)}}><small>{number(i+1)}</small><span>{item.label}</span><ArrowUpRight/></button>)}<button className="j-theme" onClick={()=>setLight(v=>!v)}>{light?"Light":"Dark"} mode</button></div>
+      <div className="m-menu-content"><div className="m-menu-list"><span>HADY OSAMA / NAVIGATION</span>{menuItems.map((item,i)=><button key={item.id} style={{"--order":i} as CSSProperties} className={menuPreview===i?"m-current":""} aria-current={page===item.id?"page":undefined} onPointerEnter={()=>setMenuPreview(i)} onFocus={()=>setMenuPreview(i)} onClick={()=>closeOrNavigate(item.id)}><small>{number(i+1)}</small><span>{item.label}</span><ArrowUpRight/></button>)}<button className="j-theme" onClick={()=>setLight(v=>!v)}>{light?"Light":"Dark"} mode</button></div>
       <div className="m-menu-preview"><div className="m-menu-picture"><img key={menuItems[menuPreview].cover} src={menuItems[menuPreview].cover} alt="" /><Lens src={menuItems[menuPreview].cover} enabled={menu}/></div><span>{number(menuPreview+1)} / {number(menuItems.length)}</span><p>{menuItems[menuPreview].note}</p></div></div>
       <div className="m-menu-footer"><span>CAIRO / EGYPT</span><span>THROUGH MY EYES.</span><span>ESC TO CLOSE</span></div></nav>
+    <div className="v17-cut" aria-hidden="true"><span>H / O</span><small>THROUGH MY EYES.</small></div><div className="v17-pointer" ref={scenePointer} aria-hidden="true"/>
     <main ref={main} key={route} className="j-main" inert={menu}>
     {page==="home"&&<>
       <section className="j-entry">
         <div className="j-entry-label"><span>SELECTED PHOTOGRAPHY / 2026</span><span>THREE WORLDS · ONE PERSPECTIVE</span></div>
         <h1 className="j-monument">Through <i>my eyes.</i></h1><div className="j-entry-sub">A photographic archive in three movements.</div>
         <div className={"j-orbit"+(moving?" is-dragging":"")} aria-label="Choose photographic world" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
-          {realms.map((r,i)=>{const offset=(i-realm+3)%3;return <button key={r.name} className={"j-realm r"+offset} onClick={()=>{if(!suppressClick.current){if(i===realm)enter(i);else setRealm(i)}}} aria-label={(i===realm?"Enter ":"Select ")+r.name}><img src={coverOf(r.cover)} alt="" draggable={false} fetchPriority={i===realm?"high":"auto"}/><span>{r.name}<small>{r.sub}</small></span></button>})}
+          {realms.map((r,i)=>{const offset=(i-realm+3)%3;return <button key={r.name} className={"j-realm r"+offset} onClick={()=>{if(!suppressClick.current){if(i===realm)enter(i);else setRealm(i)}}} data-scene-action={i===realm?"Enter world":"Rotate"} aria-label={(i===realm?"Enter ":"Select ")+r.name}><img src={coverOf(r.cover)} alt="" draggable={false} fetchPriority={i===realm?"high":"auto"}/><span>{r.name}<small>{r.sub}</small></span></button>})}
         </div>
         <div className="j-orbit-caption"><span>DRAG / SWIPE TO ROTATE</span><span>{number(realm+1)} — 03</span></div><div className="j-entry-controls"><button onClick={()=>setRealm(i=>wrapIndex(i-1,3))} aria-label="Previous world"><ArrowLeft/></button><button className="j-enter" onClick={()=>enter(realm)}><small>{number(realm+1)} / 03</small> Enter {realms[realm].name}<ArrowUpRight size={18}/></button><button onClick={()=>setRealm(i=>wrapIndex(i+1,3))} aria-label="Next world"><ArrowRight/></button></div>
         <div className="j-entry-bottom"><span>SCROLL TO DISCOVER THE ARCHIVE</span><button className="sig-entry-link" onClick={()=>go("edit")}>The interval <ArrowUpRight size={15}/></button><button onClick={()=>go("archive")}>All {projects.length} projects <ArrowUpRight size={15}/></button></div>
       </section>
-      <section className="sig-invitation"><div><small>THE SIGNATURE EDIT / 12 PHOTOGRAPHS</small><strong>Between one moment and the next.</strong></div><button onClick={()=>go("edit")}>Enter the interval <ArrowUpRight size={20}/></button></section><section className="sc-entry"><div><small>SPATIAL ARCHIVE / {projects.length} PROJECTS</small><strong>Follow your eye.</strong></div><button onClick={()=>go("canvas")}>Enter Field of vision <ArrowUpRight size={20}/></button></section><section className="j-home-selection"><div className="j-section-heading"><span>01 / SELECTED WORK</span><h2>Look closer.</h2><button onClick={()=>go("archive")}>Complete archive <ArrowUpRight size={18}/></button></div>{archive(projects.slice(0,6))}</section>
+      <section className="v17-passage"><div className="v17-passage-intro"><span>01 / THE WAYS OF SEEING</span><h2>Not just what<br/>we see. <em>How.</em></h2><p>Two ways to wander through the same photographic archive.</p></div><button className="v17-feature v17-interval" data-scene-action="Enter edit" onClick={()=>go("edit")}><div className="v17-feature-image"><img src={coverOf("breadfast-bts")} alt="" loading="lazy"/><img src={coverOf("mr1-live")} alt="" loading="lazy"/><img src={coverOf("wear-your-feelings")} alt="" loading="lazy"/></div><div className="v17-feature-text"><small>01 / A SELECTED EDIT</small><h3>The <em>interval.</em></h3><span>Before. During. After. <ArrowUpRight/></span></div></button><button className="v17-feature v17-field" data-scene-action="Enter field" onClick={()=>go("canvas")}><div className="v17-feature-image">{projects.slice(0,5).map(p=><img key={p.id} src={p.cover} alt="" loading="lazy"/>)}</div><div className="v17-feature-text"><small>02 / {projects.length} PROJECTS</small><h3>Field of <em>vision.</em></h3><span>Follow your eye. <ArrowUpRight/></span></div></button></section><section className="j-home-selection"><div className="j-section-heading"><span>01 / SELECTED WORK</span><h2>Look closer.</h2><button onClick={()=>go("archive")}>Complete archive <ArrowUpRight size={18}/></button></div>{archive(projects.slice(0,6))}</section>
     </>}
     {page==="edit"&&<Signature projects={projects} selected={editIndex} full={editFull} onFull={setEditFull} onSelect={setEditIndex} onOpen={open} onWorld={enter} onArchive={()=>go("archive")}/>}
     {page==="canvas"&&<SpatialCanvas projects={projects} selected={canvasSelected} onSelect={setCanvasSelected} onOpen={open} onArchive={()=>go("archive")} label={labelFor} paused={menu} gpu={canvasGpu} onGpu={setCanvasGpu} initialCamera={canvasCamera} onRemember={setCanvasCamera}/>}
@@ -319,7 +325,7 @@ function App(){
       </section>
       <section ref={nextRef} className="j-handoff"><div className="j-handoff-top"><button onClick={()=>open(prev)}><ArrowLeft size={17}/> Previous story</button><button onClick={()=>setAuto(v=>!v)} aria-pressed={auto}>Auto continue: {auto?"On":"Off"}</button></div><button className="j-next-cover" onClick={e=>open(next,e.currentTarget)}>{image(next)}<div><small>NEXT STORY / {number(wrapIndex(projectIndex+1,projectOrder.length)+1)}</small><h2>{next.title}</h2><span>Enter next story <ArrowUpRight/></span></div></button><div className="j-handoff-progress"><i style={{width:handoff+"%"}}/></div><p>{auto?"Continue scrolling to enter the next story, or select it.":"Select the next story to continue."} {handoff}%</p></section>
     </>}
-    {(page==="about"||page==="contact")&&<section className="j-info"><span>{page==="about"?"THE PERSON BEHIND THE FRAME":"BOOKINGS / COLLABORATIONS"}</span><h1>{page==="about"?"Hady Osama":"Let's make something."}</h1><p>{page==="about"?portfolio.about:"For production stills, live coverage, portraits, fashion and commercial assignments."}</p><small>{portfolio.location} / {portfolio.availability}</small><div className="j-socials">{page==="contact"&&<><a href={portfolio.phone}>Call / {portfolio.phoneDisplay} <ArrowUpRight/></a><a href={portfolio.taplink} target="_blank" rel="noreferrer">Bookings & enquiries <ArrowUpRight/></a></>}{portfolio.socials.map(s=><a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}<ArrowUpRight/></a>)}</div></section>}
+    {(page==="about"||page==="contact")&&<section className="j-info v17-info"><div className="v17-info-image" aria-hidden="true"><img src={coverOf(page==="about"?"breadfast-bts":"eslam-shendy")} alt=""/><span>SELECTED WORK / HADY OSAMA</span></div><div className="v17-info-copy"><span>{page==="about"?"THE PERSON BEHIND THE FRAME":"BOOKINGS / COLLABORATIONS"}</span><h1>{page==="about"?"Hady Osama":"Let's make something."}</h1><p>{page==="about"?portfolio.about:"For production stills, live coverage, portraits, fashion and commercial assignments."}</p><small>{portfolio.location} / {portfolio.availability}</small><div className="j-socials">{page==="contact"&&<><a href={portfolio.phone}>Call / {portfolio.phoneDisplay} <ArrowUpRight/></a><a href={portfolio.taplink} target="_blank" rel="noreferrer">Bookings & enquiries <ArrowUpRight/></a></>}{portfolio.socials.map(s=><a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}<ArrowUpRight/></a>)}</div><button className="v17-info-next" onClick={()=>go(page==="about"?"contact":"archive")}>{page==="about"?"Start a conversation":"Explore selected work"} <ArrowUpRight size={17}/></button></div></section>}
     {!["home","world","archive","project","about","contact","edit","canvas"].includes(page)||(page==="project"&&!project)?<section className="j-info"><h1>Not in the archive.</h1><button onClick={()=>go("archive")}>See all work</button></section>:null}
     </main>
     <div className="j-dock" inert={menu} aria-label="Journey controls">
@@ -331,7 +337,7 @@ function App(){
     {project&&<dialog className="j-viewer" aria-label="Photograph viewer" ref={viewer} onTouchStart={e=>touch.current=e.touches[0].clientX} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(Math.abs(dx)>45)setFrame(i=>wrapIndex((i??0)+(dx<0?1:-1),project.frames.length))}} onCancel={()=>setFrame(null)} onClose={()=>setFrame(null)} onClick={e=>{if(e.target===e.currentTarget)setFrame(null)}}>
       {frame!==null&&<><button className="j-view-close" onClick={()=>setFrame(null)} aria-label="Close image"><X/></button><img key={project.frames[frame].src} src={project.frames[frame].src} alt={project.frames[frame].alt||project.title}/><div><button onClick={()=>setFrame(i=>wrapIndex((i??0)-1,project.frames.length))} aria-label="Previous image"><ArrowLeft/></button><span>{number(frame+1)} / {number(project.frames.length)}</span><button onClick={()=>setFrame(i=>wrapIndex((i??0)+1,project.frames.length))} aria-label="Next image"><ArrowRight/></button></div></>}
     </dialog>}
-    <footer className="j-footer">HADY OSAMA / SELECTED PHOTOGRAPHY <span>CAIRO, EGYPT</span></footer>
+    <footer className={"j-footer v17-footer"+(project?" v17-story-footer":"")} inert={menu}><span>HADY OSAMA / SELECTED PHOTOGRAPHY</span>{!project&&<div><button onClick={()=>go("home")}>Home</button><button onClick={()=>go("archive")}>Index</button><button onClick={()=>go("contact")}>Contact <ArrowUpRight size={12}/></button></div>}<span>CAIRO, EGYPT</span></footer>
   </div>
 }
 export default App;
