@@ -4,7 +4,8 @@ import { flushSync } from "react-dom";
 import "./journey.css";
 import LivingSpace from "./LivingSpace";
 import Signature from "./Signature";
-import { Lens, useSpatialMotion } from "./MotionEngine";
+import { Lens } from "./MotionEngine";
+import { useSpatialMotion } from "./useSpatialMotion";
 import "./motion.css";
 import rawPortfolio from "./data/portfolio.json";
 
