@@ -1,7 +1,7 @@
 # Phase 04 — Whole-Site Experience Review & Implementation
 
-Date: 10 December 2026  
-Project: HADY OSAMA — THE IMAGE INDEX  
+Date: 10 December 2026
+Project: HADY OSAMA — THE IMAGE INDEX
 Status: Implemented on `feat/hady-cinematic-archive`; production not promoted.
 
 ## 1. Why this phase exists
@@ -14,7 +14,7 @@ The review covers first impression, information architecture, navigation, intera
 
 ### Madeleine Dalla — Awwwards Site of the Month, March 2020
 
-Live site: https://www.madeleinedalla.art/  
+Live site: https://www.madeleinedalla.art/
 Awwwards case study: https://www.awwwards.com/madeleine-dalla-wins-site-of-the-month-march-2020.html
 
 The Awwwards case study describes an editorial identity designed to frame the photography without overwhelming it with art direction or motion. Its strongest whole-site decisions are:
@@ -30,8 +30,8 @@ The Awwwards case study describes an editorial identity designed to frame the ph
 
 ### Sofia Shcherbak — CSSDA Website of the Day, April 2024
 
-Live site: https://www.phsofia.com/  
-CSSDA: https://www.cssdesignawards.com/sites/sofia-shcherbak/45343/  
+Live site: https://www.phsofia.com/
+CSSDA: https://www.cssdesignawards.com/sites/sofia-shcherbak/45343/
 Agency case study: https://www.emotion-agency.com/projects/sofia-shcherbak
 
 The agency describes an image-led experience built around photosets, a project index, deliberate transitions, and a very restrained navigation structure. It separates Home/Index, About and Contact rather than forcing every purpose into the same page area. Sound is optional, not imposed.
@@ -40,9 +40,9 @@ The agency describes an image-led experience built around photosets, a project i
 
 ### Kenichi Aikawa — CSSDA Website of the Day, 25 June 2026; FWA of the Day, 19 June 2026
 
-Live site: https://aikawakenichi.com/  
-CSSDA: https://www.cssdesignawards.com/sites/kenichi-aikawa/49549/  
-Garden Eight CSSDA announcement: https://patio.garden-eight.com/en/updates/award-css-design-awards-website-of-the-day-kenichi-aikawa-2026/  
+Live site: https://aikawakenichi.com/
+CSSDA: https://www.cssdesignawards.com/sites/kenichi-aikawa/49549/
+Garden Eight CSSDA announcement: https://patio.garden-eight.com/en/updates/award-css-design-awards-website-of-the-day-kenichi-aikawa-2026/
 Garden Eight FWA announcement: https://patio.garden-eight.com/en/updates/award-the-fwa-fwa-of-the-day-kenichi-aikawa-2026/
 
 The portfolio uses a single sculptural browsing idea to make categories feel like different entrances into the photographer's practice. The work spans fashion, portrait, lifestyle, food and commercial advertising.
@@ -51,7 +51,7 @@ The portfolio uses a single sculptural browsing idea to make categories feel lik
 
 ### Brice Darmon — award-recognised photography experience
 
-Studio case study: https://bonhommeparis.com/en/projects/brice-darmon  
+Studio case study: https://bonhommeparis.com/en/projects/brice-darmon
 Photographer site: https://www.bricedarmonstudio.com/
 
 Bonhomme records Awwwards Site of the Day / Honorable Mention, CSSDA Website of the Day / Website of the Year, and FWA of the Day. The experience explores photography through colour-led groupings and horizontal/vertical discovery rather than relying only on conventional project cards.
@@ -68,7 +68,7 @@ Studio375 records FWA Site of the Day, CSSDA Website of the Day and UI/UX/Innova
 
 ### Bruno Simon — CSSDA Website of the Year 2025 nominee / Best Portfolio Site
 
-CSSDA WOTY results: https://www.cssdesignawards.com/blog/2025-website-of-the-year-winners/430/  
+CSSDA WOTY results: https://www.cssdesignawards.com/blog/2025-website-of-the-year-winners/430/
 CSSDA project: https://www.cssdesignawards.com/woty2025/sites/brunos-portfolio/
 
 Bruno's Portfolio was named Best Portfolio Site in CSSDA's 2025 Best-in-Class results and appeared among the WOTY top ten. It demonstrates an immersive 3D experience, but its interaction is intentionally specific to a developer's personal brand.
