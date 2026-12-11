@@ -1,0 +1,1137 @@
+{
+  "version": "V27",
+  "recovered_projects": 86,
+  "exact_source_links": 178,
+  "missing_source_ids": [],
+  "media_files_verified": 5912,
+  "media_bytes": 436347148,
+  "catalog_bytes": 1268930,
+  "catalog_gzip_bytes": 152293,
+  "permission_pending": 86,
+  "projects": [
+    {
+      "id": "254028137",
+      "title": "Ceramica Platino",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/254028137/Ceramica-Platino",
+        "https://www.instagram.com/hadygraphy/p/Db1KcCnDODO/",
+        "https://www.instagram.com/hadygraphy/p/DbvzZpzDBTc/",
+        "https://www.instagram.com/hadygraphy/p/DbyOiXXDLij/"
+      ],
+      "selected": 54,
+      "gallery": 91,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "227711055",
+      "title": "Zero Gravity",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/227711055/Zero-Gravity",
+        "https://www.instagram.com/hadygraphy/p/DK0BPyrM557/",
+        "https://www.instagram.com/hadygraphy/p/DK5V9A1sPb8/",
+        "https://www.instagram.com/hadygraphy/p/DKutG1cM_5_/",
+        "https://www.instagram.com/hadygraphy/p/DLDbehIMLjQ/",
+        "https://www.instagram.com/hadygraphy/p/DLKvhe5I3N0/",
+        "https://www.instagram.com/hadygraphy/p/DLQDzwEokXO/"
+      ],
+      "selected": 83,
+      "gallery": 175,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "237017487",
+      "title": "Miramar",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/237017487/Poster-Miramar-Theatrical",
+        "https://www.instagram.com/hadygraphy/p/DP4Q4-BDNQu/",
+        "https://www.instagram.com/hadygraphy/p/DPoDNYRjA2f/",
+        "https://www.instagram.com/hadygraphy/p/DPkCU6zjCHs/",
+        "https://www.instagram.com/hadygraphy/p/DPjMkKTDHfO/",
+        "https://www.instagram.com/hadygraphy/p/DPwFn9gjD6b/",
+        "https://www.instagram.com/hadygraphy/p/DPtz5jVDHzD/",
+        "https://www.instagram.com/hadygraphy/p/DPtdZZmjMLL/",
+        "https://www.instagram.com/hadygraphy/p/DP1vzS4jCp2/",
+        "https://www.instagram.com/hadygraphy/p/DPqgImjjIVb/"
+      ],
+      "selected": 57,
+      "gallery": 99,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dd9bTggjN9z",
+      "title": "3ady Kan Kadab",
+      "tier": "featured",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/Dd9bTggjN9z/",
+        "https://www.instagram.com/hadygraphy/p/Dd9uisLjHjM/",
+        "https://www.instagram.com/hadygraphy/p/Dd_jtfojACK/",
+        "https://www.instagram.com/khalidotsha/p/Ddh0ZkKCvfm/"
+      ],
+      "selected": 36,
+      "gallery": 44,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "237506971",
+      "title": "Nagham Saleh \u2014 fashion",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/237506971/Fashion-Photography-With-Nagham-Saleh",
+        "https://www.instagram.com/naghamsaleh.official/p/DQMe-CnjVJW/",
+        "https://www.instagram.com/hadygraphy/p/DQRq13_jAh0/",
+        "https://www.instagram.com/naghamsaleh.official/p/DQZdySyDX5x/"
+      ],
+      "selected": 27,
+      "gallery": 51,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dfm5ppZiHQi",
+      "title": "Wear Your Feelings \u2014 Arwa Elbasha",
+      "tier": "featured",
+      "sources": [
+        "https://www.instagram.com/arwa.elbasha/p/Dfm5ppZiHQi/",
+        "https://www.instagram.com/arwa.elbasha/p/Dfz0eUOiFgo/"
+      ],
+      "selected": 12,
+      "gallery": 13,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DdrgYezjOCT",
+      "title": "Arsenik \u00d7 Amira Adeeb",
+      "tier": "featured",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DdrgYezjOCT/",
+        "https://www.instagram.com/hadygraphy/p/DdrllFpjAk4/",
+        "https://www.instagram.com/hadygraphy/p/DdtaMRaDAo9/"
+      ],
+      "selected": 24,
+      "gallery": 49,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215614703",
+      "title": "Creative Portrait Photography",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/215614703/Creative-Portrait-Photography"
+      ],
+      "selected": 10,
+      "gallery": 13,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215825331",
+      "title": "BLESS",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/215825331/BACKSTAGE-AD-BLESS",
+        "https://www.behance.net/gallery/215724299/Bts-BLESS",
+        "https://www.instagram.com/hadygraphy/p/DZX315aDHWj/",
+        "https://www.instagram.com/hadygraphy/p/DEK1WJVs39V/",
+        "https://www.instagram.com/hadygraphy/p/DESgEVSsXLm/",
+        "https://www.instagram.com/hadygraphy/p/DEUuNdoMQgO/"
+      ],
+      "selected": 43,
+      "gallery": 63,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "220521607",
+      "title": "BTS Pasta Star",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/220521607/BTS-Pasta-Star"
+      ],
+      "selected": 27,
+      "gallery": 75,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215903985",
+      "title": "Red Bull Symphonic",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/215903985/Backstage-Ad-Redbull-Symphonic-Marwan-Pablo",
+        "https://www.behance.net/gallery/215902487/Backstage-Ad-Redbull-Symphonic",
+        "https://www.instagram.com/hadygraphy/p/DZc8XJkDKJa/",
+        "https://www.instagram.com/hadygraphy/p/DEadtIbsB2r/",
+        "https://www.instagram.com/hadygraphy/p/DEc0OmSsvXi/",
+        "https://www.instagram.com/hadygraphy/p/DZdYyFiDElW/"
+      ],
+      "selected": 42,
+      "gallery": 70,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "241318113",
+      "title": "LG",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/241318113/Behind-The-Scenes-(LG)",
+        "https://www.instagram.com/hadygraphy/p/DZiO5vZjI6m/",
+        "https://www.instagram.com/hadygraphy/p/DS0RAk9DFgL/",
+        "https://www.instagram.com/hadygraphy/p/DSvCNcGDJfN/",
+        "https://www.instagram.com/hadygraphy/p/DSx_wmWjKiX/",
+        "https://www.instagram.com/hadygraphy/p/DZf6iutDAVu/"
+      ],
+      "selected": 72,
+      "gallery": 136,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "254411453",
+      "title": "NFSA",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/254411453/NFSA-Bts",
+        "https://www.instagram.com/hadygraphy/p/Db_AzWmjDkW/",
+        "https://www.instagram.com/hadygraphy/p/DcBn_AWjLWX/",
+        "https://www.instagram.com/hadygraphy/p/DcEJlT2jDQL/"
+      ],
+      "selected": 41,
+      "gallery": 63,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "242421247",
+      "title": "BTS Clip (Kol Sana)",
+      "tier": "featured",
+      "sources": [
+        "https://www.behance.net/gallery/242421247/Bts-Clip-(Kol-Sana)"
+      ],
+      "selected": 23,
+      "gallery": 81,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DdjkKAmjQhS",
+      "title": "Sawsan Badr \u2014 fashion portrait",
+      "tier": "featured",
+      "sources": [
+        "https://www.instagram.com/ahmedabdullah_official/p/DdjkKAmjQhS/"
+      ],
+      "selected": 9,
+      "gallery": 14,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215663967",
+      "title": "AK Local Brand",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/215663967/AK-LOCAL-BRAND"
+      ],
+      "selected": 10,
+      "gallery": 11,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DFvhbMlioaG",
+      "title": "Abdelhamid GBR \u2014 reading portrait",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/abdelhameid_gbr/p/DFvhbMlioaG/"
+      ],
+      "selected": 2,
+      "gallery": 2,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DZaarE8jMkC",
+      "title": "Al Bezzawy \u2014 portrait",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DZaarE8jMkC/"
+      ],
+      "selected": 3,
+      "gallery": 3,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "231565935",
+      "title": "Al Hassan Adel & Shendy",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/231565935/_",
+        "https://www.instagram.com/dedography/p/DgtCSHeCBNy/",
+        "https://www.instagram.com/dedography/p/DgxwWfZCLnt/",
+        "https://www.instagram.com/dedography/p/DgnrpAFCGV3/",
+        "https://www.instagram.com/hadygraphy/p/DL0BoHjo5xs/",
+        "https://www.instagram.com/hadygraphy/p/DMGU3UpMkuj/",
+        "https://www.instagram.com/hadygraphy/p/DMLGDNAIUt8/"
+      ],
+      "selected": 34,
+      "gallery": 42,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "227950045",
+      "title": "Billiards editorial",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/227950045/Creative-Photoshoot",
+        "https://www.instagram.com/dedography/p/DffJG1UipS2/"
+      ],
+      "selected": 21,
+      "gallery": 40,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215719507",
+      "title": "Breadfast",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/215719507/Bts-AD-BREADFAST",
+        "https://www.behance.net/gallery/215715731/BEHIND-THE-SCENES-AD-BREADFAST",
+        "https://www.instagram.com/hadygraphy/p/DZDUEWHDIcT/",
+        "https://www.instagram.com/hadygraphy/p/DDmmHvRMPTn/",
+        "https://www.instagram.com/hadygraphy/p/DDpiNjKsX2n/",
+        "https://www.instagram.com/hadygraphy/p/DDuZbfEMd9u/",
+        "https://www.instagram.com/hadygraphy/p/DDzjD0GswwK/"
+      ],
+      "selected": 58,
+      "gallery": 89,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215892921",
+      "title": "Cadbury",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/215892921/Backstage-Ad-Cadburry",
+        "https://www.behance.net/gallery/215891893/Backstage-Ad-Cadburry",
+        "https://www.instagram.com/hadygraphy/p/DD2R7AOsGvj/",
+        "https://www.instagram.com/hadygraphy/p/DD91Lcts7e8/",
+        "https://www.instagram.com/hadygraphy/p/DEFoGtQsWwj/",
+        "https://www.instagram.com/hadygraphy/p/DZFmiv1DO2E/"
+      ],
+      "selected": 52,
+      "gallery": 73,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "242312225",
+      "title": "Concert Mr1",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/242312225/Concert-Mr1",
+        "https://www.instagram.com/hadygphy/p/Dffgt1qjE2F/"
+      ],
+      "selected": 31,
+      "gallery": 65,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DTs68-uDACX",
+      "title": "Drama \u2014 workshop and street",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DTs68-uDACX/"
+      ],
+      "selected": 5,
+      "gallery": 5,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DZAthILDI3u",
+      "title": "Drama \u2014 workshop and street",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DZAthILDI3u/"
+      ],
+      "selected": 14,
+      "gallery": 19,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DaDwYvkjHnV",
+      "title": "Ehna El Abtal",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DaDwYvkjHnV/",
+        "https://www.instagram.com/hadygraphy/p/DaLrFLMjIQG/"
+      ],
+      "selected": 16,
+      "gallery": 22,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "240517587",
+      "title": "Eyad Elmoogy",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/240517587/Bts-Eyad-Elmoogy",
+        "https://www.instagram.com/hadygraphy/p/DSFpvy4DFIA/"
+      ],
+      "selected": 19,
+      "gallery": 29,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DblR55ODD81",
+      "title": "Food campaign \u2014 family and crew",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DblR55ODD81/"
+      ],
+      "selected": 14,
+      "gallery": 16,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215910335",
+      "title": "Haier",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/215910335/Haier-Home-Appliances-Ahmed-khaled-Saleh-Hanady-Mehanna",
+        "https://www.behance.net/gallery/215908093/Haier-Home-Appliances",
+        "https://www.instagram.com/hadygraphy/p/DZSZ7iMjLb3/",
+        "https://www.instagram.com/hadygraphy/p/DZS3_-ZDDqy/",
+        "https://www.instagram.com/hadygraphy/p/DEnG0LmMVr6/",
+        "https://www.instagram.com/hadygraphy/p/DEsM4Rusx0p/",
+        "https://www.instagram.com/hadygraphy/p/DExY9QUMJQ7/",
+        "https://www.instagram.com/hadygraphy/p/DZTKJrPDL09/"
+      ],
+      "selected": 60,
+      "gallery": 102,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "248721715",
+      "title": "Karim Osama",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/248721715/Karim-Osama",
+        "https://www.instagram.com/hadygphy/p/DfS2JMJDNid/"
+      ],
+      "selected": 29,
+      "gallery": 59,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DRiDyKODEiG",
+      "title": "Khaled \u2014 theatre",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DRiDyKODEiG/"
+      ],
+      "selected": 10,
+      "gallery": 14,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "248722801",
+      "title": "Marwan Pablo",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/248722801/Marwan-Pablo",
+        "https://www.instagram.com/hadygphy/p/DfaMih6oLaY/",
+        "https://www.instagram.com/hadygphy/p/DfdD7XODDh0/"
+      ],
+      "selected": 37,
+      "gallery": 91,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "235896637",
+      "title": "Mr1",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/235896637/Mr1",
+        "https://www.instagram.com/hadygphy/p/DcCH0uVjE9N/"
+      ],
+      "selected": 35,
+      "gallery": 76,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DYfWhAqjHIK",
+      "title": "Music session \u2014 teal and amber",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DYfWhAqjHIK/"
+      ],
+      "selected": 13,
+      "gallery": 20,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DYVSmx2DOY3",
+      "title": "Music session \u2014 teal and amber",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DYVSmx2DOY3/"
+      ],
+      "selected": 11,
+      "gallery": 14,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "237016927",
+      "title": "Nashwa Ali Fine Art",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/237016927/Nashwa-Ali-Fine-Art",
+        "https://www.instagram.com/nashwaaaa.alyyyy/p/DOv48mwivkS/",
+        "https://www.instagram.com/nashwaaaa.alyyyy/p/DOyKKm2Cql4/",
+        "https://www.instagram.com/nashwaaaa.alyyyy/p/DPJAsmsCoT0/"
+      ],
+      "selected": 34,
+      "gallery": 75,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DYXlSY8jIzy",
+      "title": "Norhan Youssef \u2014 music session",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DYXlSY8jIzy/"
+      ],
+      "selected": 11,
+      "gallery": 13,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215619279",
+      "title": "Portrait Photography",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/215619279/PORATRAIT-PHOTOGRAOHY"
+      ],
+      "selected": 8,
+      "gallery": 9,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "219758821",
+      "title": "Red Bull Dance Your Style",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/219758821/Redbull-Dance-Your-Style",
+        "https://www.instagram.com/hadygphy/p/DbbSV_cjIRG/"
+      ],
+      "selected": 26,
+      "gallery": 47,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DekAK5siMFF",
+      "title": "Samar Gaber \u2014 event portrait",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/samar_gaberr/p/DekAK5siMFF/"
+      ],
+      "selected": 5,
+      "gallery": 6,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DeiFlRRiPOc",
+      "title": "Sarah El Seoudi \u2014 fashion",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/sarah_elseoudi/p/DeiFlRRiPOc/"
+      ],
+      "selected": 3,
+      "gallery": 4,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "238169639",
+      "title": "Shehab & Massar Egbari",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/238169639/Party-Shehab-Massar-Egbari",
+        "https://www.instagram.com/hadygphy/p/DcbsdV6jIwn/",
+        "https://www.instagram.com/hadygphy/p/DcJRi6_DOmY/",
+        "https://www.instagram.com/hadygphy/p/DcL4a0VDOcA/",
+        "https://www.instagram.com/hadygphy/p/DcMXRf9DLCT/",
+        "https://www.instagram.com/hadygphy/p/DcZCptZjAst/"
+      ],
+      "selected": 73,
+      "gallery": 206,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DeZcME-DOR0",
+      "title": "Starlight in Pyramids",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DeZcME-DOR0/"
+      ],
+      "selected": 11,
+      "gallery": 20,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "225011839",
+      "title": "Studio fashion",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/225011839/Fashion-Photography",
+        "https://www.instagram.com/dedography/p/DfhuQMZCoSc/"
+      ],
+      "selected": 24,
+      "gallery": 45,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dc9Kk0NDBBQ",
+      "title": "Studio interview \u2014 neutral wardrobe",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/Dc9Kk0NDBBQ/"
+      ],
+      "selected": 3,
+      "gallery": 5,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dc_-P06DFC7",
+      "title": "Studio interview \u2014 neutral wardrobe",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/Dc_-P06DFC7/"
+      ],
+      "selected": 3,
+      "gallery": 3,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dc62gbVjAW1",
+      "title": "Studio interview \u2014 red wardrobe",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/Dc62gbVjAW1/"
+      ],
+      "selected": 2,
+      "gallery": 4,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "223181407",
+      "title": "Studio portrait",
+      "tier": "selected",
+      "sources": [
+        "https://www.behance.net/gallery/223181407/Portrait-Photography",
+        "https://www.instagram.com/dedography/p/DgVBARMCmx7/",
+        "https://www.instagram.com/dedography/p/DgaVxGqiJNy/",
+        "https://www.instagram.com/dedography/p/DfcXFUOik0W/"
+      ],
+      "selected": 27,
+      "gallery": 46,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DgfU1xfCJpQ",
+      "title": "Studio portrait \u2014 December",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/dedography/p/DgfU1xfCJpQ/"
+      ],
+      "selected": 5,
+      "gallery": 5,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DLm9etfMv6f",
+      "title": "Theatre \u2014 bedroom set",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DLm9etfMv6f/"
+      ],
+      "selected": 4,
+      "gallery": 6,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DRmQ7BcDKdV",
+      "title": "Theatre \u2014 cast performance",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DRmQ7BcDKdV/"
+      ],
+      "selected": 10,
+      "gallery": 17,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DRseUcGjEUj",
+      "title": "Theatre \u2014 monochrome",
+      "tier": "selected",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DRseUcGjEUj/"
+      ],
+      "selected": 5,
+      "gallery": 7,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DV1RzDhDBiU",
+      "title": "Ahmed Magdy \u2014 food security event",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DV1RzDhDBiU/"
+      ],
+      "selected": 7,
+      "gallery": 10,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DdpBFunDBO5",
+      "title": "Beach club \u2014 DJs",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DdpBFunDBO5/"
+      ],
+      "selected": 10,
+      "gallery": 18,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dd9Yjq6jCyd",
+      "title": "Curiosity \u2014 painting event",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/Dd9Yjq6jCyd/"
+      ],
+      "selected": 10,
+      "gallery": 20,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dc6bMZMjEY3",
+      "title": "DJ \u2014 night portrait",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/Dc6bMZMjEY3/"
+      ],
+      "selected": 7,
+      "gallery": 9,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dfh4b3FjJc4",
+      "title": "Disco Misr \u2014 Glow Run",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/Dfh4b3FjJc4/"
+      ],
+      "selected": 10,
+      "gallery": 14,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DbqbYQODErG",
+      "title": "Disco Misr \u2014 Sass",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DbqbYQODErG/"
+      ],
+      "selected": 8,
+      "gallery": 20,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DceA-tODNhk",
+      "title": "Disco Misr \u2014 live",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DceA-tODNhk/"
+      ],
+      "selected": 10,
+      "gallery": 17,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DePbeWhDIBj",
+      "title": "Hanimex \u2014 event",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DePbeWhDIBj/"
+      ],
+      "selected": 12,
+      "gallery": 19,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DV12ilNDNjz",
+      "title": "Heidy Karam \u2014 event",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DV12ilNDNjz/"
+      ],
+      "selected": 7,
+      "gallery": 9,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "242312907",
+      "title": "International Show",
+      "tier": "archive",
+      "sources": [
+        "https://www.behance.net/gallery/242312907/International-Show"
+      ],
+      "selected": 11,
+      "gallery": 24,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DbjF0lSDHbv",
+      "title": "Kokomo \u2014 hospitality",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DbjF0lSDHbv/"
+      ],
+      "selected": 8,
+      "gallery": 17,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dcq65BQDJeJ",
+      "title": "Live music",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/Dcq65BQDJeJ/"
+      ],
+      "selected": 8,
+      "gallery": 15,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Db_nzCGDHBk",
+      "title": "Mahmoud El Leithy \u2014 live",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/Db_nzCGDHBk/"
+      ],
+      "selected": 9,
+      "gallery": 18,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dc9Lc1tjDw6",
+      "title": "Minds of Lust \u2014 live",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/Dc9Lc1tjDw6/"
+      ],
+      "selected": 9,
+      "gallery": 20,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dd4MeExDBwF",
+      "title": "Nightlife \u2014 venue",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/Dd4MeExDBwF/"
+      ],
+      "selected": 9,
+      "gallery": 20,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DT1HZKODPjr",
+      "title": "Production gathering \u2014 archive",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DT1HZKODPjr/"
+      ],
+      "selected": 9,
+      "gallery": 13,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DecuFYXDIxH",
+      "title": "Pyramids event \u2014 guest portraits",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DecuFYXDIxH/"
+      ],
+      "selected": 7,
+      "gallery": 13,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dde3qibjKEw",
+      "title": "Rahma Lady Sax \u2014 Wanas",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/Dde3qibjKEw/"
+      ],
+      "selected": 10,
+      "gallery": 19,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DdCJkrMjJV3",
+      "title": "Red Flag \u2014 premiere",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygraphy/p/DdCJkrMjJV3/",
+        "https://www.instagram.com/hadygraphy/p/DdB58PijLRv/",
+        "https://www.instagram.com/hadygraphy/p/DdBlrnBDHnq/"
+      ],
+      "selected": 28,
+      "gallery": 52,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DcErGaAjPsy",
+      "title": "Reda El Bahrawy \u2014 live",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DcErGaAjPsy/"
+      ],
+      "selected": 9,
+      "gallery": 15,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DclrieGDJlS",
+      "title": "Techera \u2014 live",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DclrieGDJlS/"
+      ],
+      "selected": 6,
+      "gallery": 8,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DdAEnKHjG9M",
+      "title": "Teseenaty Band",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DdAEnKHjG9M/"
+      ],
+      "selected": 10,
+      "gallery": 18,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DcmMam6jA9E",
+      "title": "Teseenaty Band \u2014 Essam Karika",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/teseenaty_band1/p/DcmMam6jA9E/"
+      ],
+      "selected": 9,
+      "gallery": 19,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dgfv_TbEaQY",
+      "title": "The Brasserie \u2014 DJs",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/Dgfv_TbEaQY/"
+      ],
+      "selected": 7,
+      "gallery": 10,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "Dgx234MgBiK",
+      "title": "The Brasserie \u2014 DJs",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/Dgx234MgBiK/"
+      ],
+      "selected": 11,
+      "gallery": 14,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DehqOsOjIeK",
+      "title": "Vodafone Business \u2014 awards",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DehqOsOjIeK/"
+      ],
+      "selected": 12,
+      "gallery": 15,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DdZNtwpDLEC",
+      "title": "Wanas \u2014 lifestyle",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DdZNtwpDLEC/"
+      ],
+      "selected": 6,
+      "gallery": 6,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DdUancnDI42",
+      "title": "Yara Tarek \u2014 Wanas",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/hadygphy/p/DdUancnDI42/"
+      ],
+      "selected": 10,
+      "gallery": 19,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215663077",
+      "title": "Commercial Photography",
+      "tier": "archive",
+      "sources": [
+        "https://www.behance.net/gallery/215663077/COMMERCIAL-PHOTOGRAPHY"
+      ],
+      "selected": 6,
+      "gallery": 6,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215623323",
+      "title": "Commercial Photography II",
+      "tier": "archive",
+      "sources": [
+        "https://www.behance.net/gallery/215623323/COMMERCIAL-PHOTOGRAPHY"
+      ],
+      "selected": 10,
+      "gallery": 12,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "248720987",
+      "title": "Everest & Essam Elhadary",
+      "tier": "archive",
+      "sources": [
+        "https://www.behance.net/gallery/248720987/Everest-Essam-Elhadary"
+      ],
+      "selected": 11,
+      "gallery": 20,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "215662047",
+      "title": "Food Photography",
+      "tier": "archive",
+      "sources": [
+        "https://www.behance.net/gallery/215662047/Food-Photography"
+      ],
+      "selected": 7,
+      "gallery": 7,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "DfNQYhnDHim",
+      "title": "Halloween \u2014 event portraits",
+      "tier": "archive",
+      "sources": [
+        "https://www.instagram.com/makeupby.hanadyali/p/DfNQYhnDHim/"
+      ],
+      "selected": 10,
+      "gallery": 16,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    },
+    {
+      "id": "225218147",
+      "title": "Workshop Bboy & Zooba",
+      "tier": "archive",
+      "sources": [
+        "https://www.behance.net/gallery/225218147/Workshop-Bboy-Zooba"
+      ],
+      "selected": 27,
+      "gallery": 77,
+      "permission": "pending permission and credit verification",
+      "credits": "Requires owner confirmation against original sources"
+    }
+  ]
+}
