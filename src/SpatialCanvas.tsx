@@ -16,6 +16,7 @@ const pos=(i:number)=>{
  return{x:grid[0]*370+Math.sin(i*2.9)*21,y:grid[1]*305+Math.cos(i*1.9)*19,angle:Math.sin(i*1.7)*5,w:i%4===0?310:i%3===0?216:270,h:i%3===0?252:198};
 };
 export default function SpatialCanvas<T extends Work>({projects,selected,onSelect,onOpen,onArchive,label,paused,gpu,onGpu,initialCamera,onRemember}:Props<T>){
+ const limit=Math.max(1650,Math.ceil((Math.sqrt(projects.length)-1)/2)*370+100);
  const index=Math.max(0,projects.findIndex(p=>p.id===selected)),active=projects[index];
  const stage=useRef<HTMLDivElement>(null),plane=useRef<HTMLDivElement>(null),meter=useRef<HTMLSpanElement>(null),map=useRef<SVGCircleElement>(null);
  const engine=useRef<{current:Camera;target:Camera;velocity:Camera;raf:number;last:number}>({current:initialCamera?{...initialCamera}:{...pos(index),z:.82},target:initialCamera?{...initialCamera}:{...pos(index),z:.82},velocity:{x:0,y:0,z:0},raf:0,last:0});
@@ -24,7 +25,7 @@ export default function SpatialCanvas<T extends Work>({projects,selected,onSelec
  const actions=useRef<{wake:()=>void;zoom:(factor:number)=>void;focus:(i:number)=>void}>({wake:()=>{},zoom:()=>{},focus:()=>{}});
  useEffect(()=>{
   const el=stage.current,world=plane.current;if(!el||!world)return;
-  const e=engine.current;const limit=1650;
+  const e=engine.current;
   const paint=()=>{const c=e.current;world.style.transform="translate3d("+(-c.x*c.z)+"px,"+(-c.y*c.z)+"px,0) scale("+c.z+")";if(meter.current)meter.current.textContent=Math.round(c.z*100)+"%";map.current?.setAttribute("cx",String(50+c.x/limit*40));map.current?.setAttribute("cy",String(50+c.y/limit*40))};
   const tick=(t:number)=>{e.raf=0;const dt=Math.min(.032,Math.max(.001,(t-(e.last||t-16))/1000));e.last=t;let running=false;
    for(const k of ["x","y","z"] as const){const diff=e.target[k]-e.current[k];if(reduced()){e.current[k]=e.target[k];e.velocity[k]=0;continue}e.velocity[k]+=(diff*145-e.velocity[k]*24)*dt;e.current[k]+=e.velocity[k]*dt;if(Math.abs(diff)+Math.abs(e.velocity[k])>(k==="z"?.001:.12))running=true;else{e.current[k]=e.target[k];e.velocity[k]=0}}
@@ -37,12 +38,12 @@ export default function SpatialCanvas<T extends Work>({projects,selected,onSelec
   const wheel=(event:WheelEvent)=>{if(paused)return;event.preventDefault();const r=el.getBoundingClientRect(),x=event.clientX-r.left-r.width/2,y=event.clientY-r.top-r.height/2;const before=e.target.z;const next=clamp(before*Math.exp(-event.deltaY*.0014),.3,1.65);e.target.x=clamp(e.target.x+x/before-x/next,-limit,limit);e.target.y=clamp(e.target.y+y/before-y/next,-limit,limit);e.target.z=next;wake()};
   el.addEventListener("wheel",wheel,{passive:false});paint();
   return()=>{el.removeEventListener("wheel",wheel);cancelAnimationFrame(e.raf);e.raf=0;e.last=0};
- },[paused]);
+ },[paused,limit]);
  const enter=(p:T,source?:HTMLElement)=>{onRemember({...engine.current.target});onOpen(p,source)};
  const choose=(i:number)=>{const next=(i+projects.length)%projects.length;onSelect(projects[next].id);actions.current.focus(next)};
  const start=(event:PointerEvent<HTMLDivElement>)=>{if(event.button!==0||paused)return;const c=engine.current.target;gesture.current={id:event.pointerId,x:event.clientX,y:event.clientY,startX:c.x,startY:c.y,lastX:event.clientX,lastY:event.clientY,lastT:performance.now(),vx:0,vy:0,moved:false};block.current=false};
- const move=(event:PointerEvent<HTMLDivElement>)=>{const g=gesture.current;if(!g||g.id!==event.pointerId)return;const dx=event.clientX-g.x,dy=event.clientY-g.y;if(!g.moved&&Math.hypot(dx,dy)<7)return;g.moved=true;block.current=true;event.currentTarget.setPointerCapture(event.pointerId);event.currentTarget.dataset.dragging="true";const t=performance.now(),dt=Math.max(8,t-g.lastT);g.vx=.65*g.vx+.35*(event.clientX-g.lastX)/dt;g.vy=.65*g.vy+.35*(event.clientY-g.lastY)/dt;g.lastX=event.clientX;g.lastY=event.clientY;g.lastT=t;const e=engine.current;e.target.x=clamp(g.startX-dx/e.target.z,-1650,1650);e.target.y=clamp(g.startY-dy/e.target.z,-1650,1650);actions.current.wake()};
- const end=(event:PointerEvent<HTMLDivElement>)=>{const g=gesture.current;if(!g||g.id!==event.pointerId)return;const e=engine.current;if(g.moved&&event.type!=="pointercancel"&&!reduced()&&performance.now()-g.lastT<100){e.target.x=clamp(e.target.x-g.vx*150/e.target.z,-1650,1650);e.target.y=clamp(e.target.y-g.vy*150/e.target.z,-1650,1650);actions.current.wake()}gesture.current=null;delete event.currentTarget.dataset.dragging;window.setTimeout(()=>block.current=false,100)};
+ const move=(event:PointerEvent<HTMLDivElement>)=>{const g=gesture.current;if(!g||g.id!==event.pointerId)return;const dx=event.clientX-g.x,dy=event.clientY-g.y;if(!g.moved&&Math.hypot(dx,dy)<7)return;g.moved=true;block.current=true;event.currentTarget.setPointerCapture(event.pointerId);event.currentTarget.dataset.dragging="true";const t=performance.now(),dt=Math.max(8,t-g.lastT);g.vx=.65*g.vx+.35*(event.clientX-g.lastX)/dt;g.vy=.65*g.vy+.35*(event.clientY-g.lastY)/dt;g.lastX=event.clientX;g.lastY=event.clientY;g.lastT=t;const e=engine.current;e.target.x=clamp(g.startX-dx/e.target.z,-limit,limit);e.target.y=clamp(g.startY-dy/e.target.z,-limit,limit);actions.current.wake()};
+ const end=(event:PointerEvent<HTMLDivElement>)=>{const g=gesture.current;if(!g||g.id!==event.pointerId)return;const e=engine.current;if(g.moved&&event.type!=="pointercancel"&&!reduced()&&performance.now()-g.lastT<100){e.target.x=clamp(e.target.x-g.vx*150/e.target.z,-limit,limit);e.target.y=clamp(e.target.y-g.vy*150/e.target.z,-limit,limit);actions.current.wake()}gesture.current=null;delete event.currentTarget.dataset.dragging;window.setTimeout(()=>block.current=false,100)};
  const keys=(event:KeyboardEvent<HTMLElement>)=>{if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();choose(index+(event.key==="ArrowRight"?1:-1))}else if(event.key==="+"||event.key==="="||event.key==="-"){event.preventDefault();actions.current.zoom(event.key==="-"?.8:1.25)}};
  if(!active)return null;
  return <section className="sc-space" aria-label="Spatial photographic archive" onKeyDown={keys}>
@@ -54,7 +55,7 @@ export default function SpatialCanvas<T extends Work>({projects,selected,onSelec
  <div className="sc-reticle" aria-hidden="true"><Crosshair size={22}/></div><div className="sc-stage-label"><span>FREE EXPLORATION</span><span>DRAG TO MOVE / SCROLL TO ZOOM</span></div>
  </div>
  <div className="sc-console"><div className="sc-active" aria-live="polite"><small>{String(index+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")} · {label(active.category)}</small><h2>{active.title}</h2><button onClick={()=>enter(active,stage.current?.querySelector<HTMLElement>(".sc-selected")||undefined)}>Enter project <ArrowUpRight size={17}/></button></div>
- <div className="sc-map" aria-hidden="true"><svg viewBox="0 0 100 100">{projects.map((p,i)=>{const q=pos(i);return <circle key={p.id} cx={50+q.x/1650*40} cy={50+q.y/1650*40} r={i===index?2.5:1.3} fill={i===index?"#e8c8a3":"#a4a79b"}/>})}<circle ref={map} cx="50" cy="50" r="8" fill="none" stroke="#e8c8a3" strokeWidth=".8"/></svg></div>
+ <div className="sc-map" aria-hidden="true"><svg viewBox="0 0 100 100">{projects.map((p,i)=>{const q=pos(i);return <circle key={p.id} cx={50+q.x/limit*40} cy={50+q.y/limit*40} r={i===index?2.5:1.3} fill={i===index?"#e8c8a3":"#a4a79b"}/>})}<circle ref={map} cx="50" cy="50" r="8" fill="none" stroke="#e8c8a3" strokeWidth=".8"/></svg></div>
  <div className="sc-controls"><div><button aria-label="Previous project" onClick={()=>choose(index-1)}><ArrowLeft size={19}/></button><button aria-label="Next project" onClick={()=>choose(index+1)}><ArrowRight size={19}/></button><button aria-label="Zoom out" onClick={()=>actions.current.zoom(.8)}><Minus size={19}/></button><span ref={meter}>82%</span><button aria-label="Zoom in" onClick={()=>actions.current.zoom(1.25)}><Plus size={19}/></button><button aria-label="Center selected project" onClick={()=>actions.current.focus(index)}><Maximize2 size={17}/></button></div><div><button aria-pressed={gpu} onClick={()=>onGpu(!gpu)}>Lens {gpu?"on":"off"}</button><button onClick={()=>{onRemember({...engine.current.target});onArchive()}}>List view <ArrowUpRight size={15}/></button></div></div></div>
  </section>;
 }
