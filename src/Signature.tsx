@@ -4,15 +4,15 @@ import "./signature.css";
 
 type Frame = {src:string;alt?:string;width?:number;height?:number};
 type Work = {id:string;title:string;category:string;cover:string;frames:Frame[]};
-type Props<T extends Work> = {projects:T[];selected:number;full:boolean;onFull:(v:boolean)=>void;onSelect:(n:number)=>void;onOpen:(p:T,source:HTMLElement)=>void;onWorld:(i:number)=>void;onArchive:()=>void};
+type Props<T extends Work> = {projects:T[];selected:number;full:boolean;onFull:(v:boolean)=>void;onSelect:(n:number)=>void;onOpen:(p:T,source:HTMLElement)=>void;onWorld:(i:number)=>void;onArchive:()=>void;resolveId?:(id:string)=>string};
 const acts=[
  {name:"Before",sub:"The moments between takes",world:0,tone:"#c5a280",ids:["breadfast-bts","arsenic-amira-adeeb","3ady-kan-kadab","haier-bts"]},
  {name:"During",sub:"The energy of the present",world:1,tone:"#b9a3df",ids:["red-bull-marwan-pablo","mr1-live","disco-misr-live","marwan-pablo-live"]},
  {name:"After",sub:"The things that stay with us",world:2,tone:"#b6c1a3",ids:["wear-your-feelings","eslam-shendy","lifestyle-billiards","sarah-el-seoudi"]}
 ];
 const n=(v:number)=>String(v).padStart(2,"0");
-export default function Signature<T extends Work>({projects,selected,full,onFull,onSelect,onOpen,onWorld,onArchive}:Props<T>){
- const shots=acts.flatMap((act,a)=>act.ids.flatMap((id,i)=>{const p=projects.find(x=>x.id===id);if(!p)return [];const frame=p.frames[Math.min(i%2,p.frames.length-1)];return [{p,frame,act,a}]}));
+export default function Signature<T extends Work>({projects,selected,full,onFull,onSelect,onOpen,onWorld,onArchive,resolveId=id=>id}:Props<T>){
+ const shots=acts.flatMap((act,a)=>act.ids.flatMap((id,i)=>{const p=projects.find(x=>x.id===resolveId(id));if(!p)return [];const frame=p.frames[Math.min(i%2,p.frames.length-1)];return [{p,frame,act,a}]}));
  const index=Math.max(0,Math.min(selected,shots.length-1));
  const shot=shots[index];
  const drag=useRef<{x:number;id:number;dx:number}|null>(null);
@@ -39,7 +39,7 @@ export default function Signature<T extends Work>({projects,selected,full,onFull
  </div>
  <div className="sig-controls"><div aria-live="polite"><small>MOVEMENT 0{shot.a+1} / {shot.act.name.toUpperCase()}</small><h2>{shot.p.title}</h2></div><div className="sig-actions"><button onClick={()=>onFull(!full)} aria-pressed={full} aria-label={full?"Show editorial crop":"Show entire photograph"}>{full?<Minimize size={18}/>:<Maximize size={18}/>}<span>{full?"Editorial":"Full frame"}</span></button><button onClick={()=>choose(index-1)} disabled={index===0} aria-label="Previous photograph"><ArrowLeft/></button><button onClick={()=>choose(index+1)} disabled={index===shots.length-1} aria-label="Next photograph"><ArrowRight/></button></div></div>
  <div className="sig-progress" role="progressbar" aria-label="Selected edit progress" aria-valuemin={0} aria-valuemax={shots.length} aria-valuenow={index+1}><i style={{width:(index+1)/shots.length*100+"%"}}/></div>
- <div className="sig-strip" ref={strip}>{shots.map((s,i)=><button key={s.p.id} aria-pressed={i===index} aria-label={"Select photograph "+n(i+1)+": "+s.p.title} onClick={()=>choose(i)}><img src={s.frame.src} alt="" loading="lazy"/><span>{n(i+1)}</span></button>)}</div>
+ <div className="sig-strip" ref={strip}>{shots.map((s,i)=><button key={s.p.id+'-'+i} aria-pressed={i===index} aria-label={"Select photograph "+n(i+1)+": "+s.p.title} onClick={()=>choose(i)}><img src={s.frame.src} alt="" loading="lazy"/><span>{n(i+1)}</span></button>)}</div>
  <div className="sig-exit"><span>SWIPE / ARROW KEYS / SELECT A FRAME</span><button onClick={()=>onWorld(shot.act.world)}>Explore {shot.act.name==="Before"?"On Set":shot.act.name==="During"?"Live":"Lifestyle"} <ArrowUpRight size={16}/></button><button onClick={onArchive}>All projects <ArrowUpRight size={16}/></button></div>
  </section>;
 }
