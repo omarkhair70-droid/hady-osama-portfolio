@@ -11,8 +11,9 @@ import "./motion.css";
 import {sceneCut,useScenePointer} from "./sceneChoreography";
 import "./choreography.css";
 import rawPortfolio from "./data/portfolio.json";
+import { resolveArchive, type ExpandedProject, type ArchiveMedia } from "./archivePreview";
 
-type Media = { src: string; alt?: string; width?: number; height?: number };
+type Media = ArchiveMedia;
 type StoryInput = {
   id: string; title: string; category: string; account: string;
   posts: { id: string; date: string | null; caption: string; url: string }[];
@@ -20,11 +21,12 @@ type StoryInput = {
 };
 type BehanceInput = { slug: string; title: string; category: string; url: string; image: string | null; source: string };
 type Credit = { role: string; value: string };
-type Project = {
+type LegacyProject = {
   id: string; title: string; category: string; kind: "STORY" | "BEHANCE";
   cover: string; frames: Media[]; date: string | null; description: string;
   credits: Credit[]; sources: string[]; account: string; postCount: number;
 };
+type Project = ExpandedProject;
 type Portfolio = {
   stories: StoryInput[]; behanceProjects: BehanceInput[];
   about: string; location: string; availability: string;
@@ -61,7 +63,7 @@ const storyProjects: Project[] = portfolio.stories.map(story => {
     description, credits: parseCredits(captions.join("\n")), sources: story.sourceUrls,
     account: story.account, postCount: story.postCount
   };
-}).filter(project => project.cover && project.frames.length);
+}).filter(project => project.cover && displayFrames.length);
 const behanceProjects: Project[] = portfolio.behanceProjects.filter(project => project.image).map(project => ({
   id: "behance-" + project.slug, title: project.title, category: project.category, kind: "BEHANCE" as const,
   cover: project.image as string, frames: [{ src: project.image as string, alt: project.title }],
@@ -72,11 +74,13 @@ const featuredOrder = [
   "red-bull-marwan-pablo", "wear-your-feelings", "eslam-shendy", "breadfast-bts",
   "mr1-live", "lifestyle-billiards", "arsenic-amira-adeeb", "event-portrait-dec-2026"
 ];
-const projects: Project[] = [
+const legacyProjects: LegacyProject[] = [
   ...featuredOrder.map(id => storyProjects.find(project => project.id === id)).filter((project): project is Project => Boolean(project)),
   ...storyProjects.filter(project => !featuredOrder.includes(project.id)),
   ...behanceProjects
 ];
+const archiveData = resolveArchive(legacyProjects);
+const projects = archiveData.projects;
 const worlds = [
   { id: "ON SET", name: "On Set", line: "Behind the frame", description: "Production stills, process, people and the moments between takes." },
   { id: "LIVE", name: "Live Music", line: "Inside the sound", description: "Artists, performances, stages and the energy beyond the spotlight." },
@@ -101,7 +105,7 @@ const realms = [
   {name:"Live", sub:"Music / Events / Sport", tone:"#b8a1dc", categories:["LIVE","EVENTS","SPORT"], cover:"mr1-live"},
   {name:"Lifestyle", sub:"Fashion / Portraits / Life", tone:"#a4b7a3", categories:["FASHION","PEOPLE","LIFE"], cover:"wear-your-feelings"}
 ];
-const coverOf = (id:string) => projects.find(p=>p.id===id)?.cover || projects[0].cover;
+const coverOf = (id:string) => projects.find(p=>p.id===archiveData.resolveId(id))?.cover || projects[0].cover;
 const number = (n:number) => String(n).padStart(2,"0");
 type View = "sequence"|"contact"|"layout";
 type ArchiveMode = "wall"|"index"|"ribbon";
@@ -118,6 +122,7 @@ function App(){
   const [filter,setFilter]=useState("ALL");
   const [archiveMode,setArchiveMode]=useState<ArchiveMode>("wall");
   const [view,setView]=useState<View>("sequence");
+  const [fullGallery,setFullGallery]=useState(false);
   const [frame,setFrame]=useState<number|null>(null);
   const [progress,setProgress]=useState(0);
   const [handoff,setHandoff]=useState(0);
@@ -145,7 +150,7 @@ function App(){
   const armed=useRef(false);
   const [returning,setReturning]=useState("archive");
   const page=route.split("/")[0];
-  const routeValue=route.split("/")[1]||"";
+  const routeValue=page==="project"?archiveData.resolveId(route.split("/")[1]||""):route.split("/")[1]||"";
   const worldIndex=realms.findIndex(r=>r.name.toLowerCase().replace(" ","-")===routeValue);
   const projectRealm=page==="project"?realms.find(r=>r.categories.includes(projects.find(p=>p.id===routeValue)?.category||"")):undefined;
   const selectedRealm=realms[worldIndex]||projectRealm||realms[realm];
@@ -154,6 +159,7 @@ function App(){
   const collection=page==="world"?worldProjects:projects;
   const filtered=collection.filter(p=>filter==="ALL"||p.category===filter);
   const project=page==="project"?projects.find(p=>p.id===routeValue):undefined;
+  const displayFrames=project?(fullGallery?(project.gallery||project.frames):project.frames):[];
   const storyList=returning.startsWith("world/")?projects.filter(p=>realms.find(r=>"world/"+r.name.toLowerCase().replace(" ","-")===returning)?.categories.includes(p.category)):projects;
   const projectOrder=storyList.includes(project!)?storyList:projects;
   const projectIndex=project?projectOrder.indexOf(project):0;
@@ -162,7 +168,7 @@ function App(){
   const sceneName=project?.title||(page==="world"?selectedRealm.name:menuItems.find(m=>m.id===page)?.label)||"Selected work";
   useEffect(()=>{document.title=sceneName+" — Hady Osama";},[sceneName]);
   const resetScene=useCallback((saved?:{y:number;filter:string;mode:ArchiveMode;ribbonX:number;ribbonIndex:number})=>{
-    setView("sequence");setFrame(null);setFilter(saved?.filter||"ALL");if(saved)setArchiveMode(saved.mode);
+    setView("sequence");setFullGallery(false);setFrame(null);setFilter(saved?.filter||"ALL");if(saved)setArchiveMode(saved.mode);
     setProgress(0);setHandoff(0);setMenu(false);setActiveFrame(0);setRibbonIndex(saved?.ribbonIndex||0);
     armed.current=false;lastScroll.current=saved?.y||0;
   },[]);
@@ -252,7 +258,7 @@ function App(){
     };
     window.addEventListener("scroll",update,{passive:true});update();
     return()=>{window.removeEventListener("scroll",update);window.clearTimeout(nextTimer.current)};
-  },[project,next,auto,frame,menu,view,open]);
+  },[project,next,auto,frame,menu,view,fullGallery,open]);
   useEffect(()=>{
     const d=viewer.current;
     if(frame!==null&&d&&!d.open)d.showModal();
@@ -264,14 +270,14 @@ function App(){
   useEffect(()=>{
     const keys=(e:KeyboardEvent)=>{
       if(frame!==null&&project){
-        if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();setFrame(i=>wrapIndex((i??0)+(e.key==="ArrowRight"?1:-1),project.frames.length))}
+        if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();setFrame(i=>wrapIndex((i??0)+(e.key==="ArrowRight"?1:-1),displayFrames.length))}
       }else if(page==="home"&&!menu&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){
         e.preventDefault();setRealm(i=>wrapIndex(i+(e.key==="ArrowRight"?1:-1),realms.length));
       }
       if(e.key==="Escape"){setFrame(null);setMenu(false)}
     };
     window.addEventListener("keydown",keys);return()=>window.removeEventListener("keydown",keys);
-  },[frame,project,page,menu]);
+  },[frame,project,page,menu,displayFrames.length]);
   const image=(p:Project,cls="",eager=false)=><img className={cls} src={p.cover} alt={p.title} loading={eager?"eager":"lazy"} decoding="async"/>;
   const moveRibbon=(direction:number)=>{const el=ribbon.current;if(!el)return;const index=Math.max(0,Math.min(filtered.length-1,ribbonIndex+direction));const target=el.children[index] as HTMLElement|undefined;if(target)el.scrollTo({left:target.offsetLeft+target.offsetWidth/2-el.clientWidth/2,behavior:reduced()?"instant":"smooth"})};
   const startDrag=(e:ReactPointerEvent<HTMLDivElement>)=>{if(e.button!==0)return;drag.current={id:e.pointerId,x:e.clientX,dx:0,lastX:e.clientX,lastT:performance.now(),velocity:0,target:e.currentTarget};suppressClick.current=false};
@@ -280,7 +286,7 @@ function App(){
   const archive=(items:Project[])=><div className={"j-archive "+(archiveMode==="index"?"j-index":"j-wall")}>
     {items.map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} className="j-work" style={{"--i":i%5} as CSSProperties}>
       <span className="j-work-image">{image(p)}<span>{number(i+1)}</span></span>
-      <span className="j-work-info"><small>{labelFor(p.category)} / {p.kind==="BEHANCE"?"Source project":p.frames.length+" frames"}</small><strong>{p.title}</strong><ArrowUpRight size={18}/></span>
+      <span className="j-work-info"><small>{labelFor(p.category)} / {p.kind==="BEHANCE"?"Source project":(p.gallery||p.frames).length+" frames"}</small><strong>{p.title}</strong><ArrowUpRight size={18}/></span>
     </button>)}
   </div>;
   return <div className={"journey"+(light?" j-light":"")} data-page={page} data-realm={selectedRealm.name.toLowerCase().replace(" ","-")} style={{"--world-tone":selectedRealm.tone} as CSSProperties}>
@@ -305,22 +311,23 @@ function App(){
         <div className="j-orbit-caption"><span>DRAG / SWIPE TO ROTATE</span><span>{number(realm+1)} — 03</span></div><div className="j-entry-controls"><button onClick={()=>setRealm(i=>wrapIndex(i-1,3))} aria-label="Previous world"><ArrowLeft/></button><button className="j-enter" onClick={()=>enter(realm)}><small>{number(realm+1)} / 03</small> Enter {realms[realm].name}<ArrowUpRight size={18}/></button><button onClick={()=>setRealm(i=>wrapIndex(i+1,3))} aria-label="Next world"><ArrowRight/></button></div>
         <div className="j-entry-bottom"><span>SCROLL TO DISCOVER THE ARCHIVE</span><button className="sig-entry-link" onClick={()=>go("edit")}>The interval <ArrowUpRight size={15}/></button><button onClick={()=>go("archive")}>All {projects.length} projects <ArrowUpRight size={15}/></button></div>
       </section>
-      <section className="v17-passage"><div className="v17-passage-intro"><span>01 / THE WAYS OF SEEING</span><h2>Not just what<br/>we see. <em>How.</em></h2><p>Two ways to wander through the same photographic archive.</p></div><button className="v17-feature v17-interval" data-scene-action="Enter edit" onClick={()=>go("edit")}><div className="v17-feature-image"><img src={coverOf("breadfast-bts")} alt="" loading="lazy"/><img src={coverOf("mr1-live")} alt="" loading="lazy"/><img src={coverOf("wear-your-feelings")} alt="" loading="lazy"/></div><div className="v17-feature-text"><small>01 / A SELECTED EDIT</small><h3>The <em>interval.</em></h3><span>Before. During. After. <ArrowUpRight/></span></div></button><button className="v17-feature v17-field" data-scene-action="Enter field" onClick={()=>go("canvas")}><div className="v17-feature-image">{projects.slice(0,5).map(p=><img key={p.id} src={p.cover} alt="" loading="lazy"/>)}</div><div className="v17-feature-text"><small>02 / {projects.length} PROJECTS</small><h3>Field of <em>vision.</em></h3><span>Follow your eye. <ArrowUpRight/></span></div></button></section><section className="j-home-selection"><div className="j-section-heading"><span>01 / SELECTED WORK</span><h2>Look closer.</h2><button onClick={()=>go("archive")}>Complete archive <ArrowUpRight size={18}/></button></div>{archive(projects.slice(0,6))}</section>
+      <section className="v17-passage"><div className="v17-passage-intro"><span>01 / THE WAYS OF SEEING</span><h2>Not just what<br/>we see. <em>How.</em></h2><p>Two ways to wander through the same photographic archive.</p></div><button className="v17-feature v17-interval" data-scene-action="Enter edit" onClick={()=>go("edit")}><div className="v17-feature-image"><img src={coverOf("breadfast-bts")} alt="" loading="lazy"/><img src={coverOf("mr1-live")} alt="" loading="lazy"/><img src={coverOf("wear-your-feelings")} alt="" loading="lazy"/></div><div className="v17-feature-text"><small>01 / A SELECTED EDIT</small><h3>The <em>interval.</em></h3><span>Before. During. After. <ArrowUpRight/></span></div></button><button className="v17-feature v17-field" data-scene-action="Enter field" onClick={()=>go("canvas")}><div className="v17-feature-image">{projects.slice(0,5).map(p=><img key={p.id} src={p.cover} alt="" loading="lazy"/>)}</div><div className="v17-feature-text"><small>02 / {projects.length} PROJECTS</small><h3>Field of <em>vision.</em></h3><span>Follow your eye. <ArrowUpRight/></span></div></button></section><section className="j-home-selection"><div className="j-section-heading"><span>01 / SELECTED WORK</span><h2>Look closer.</h2><button onClick={()=>go("archive")}>Complete archive <ArrowUpRight size={18}/></button></div>{archive(projects.slice(0,archiveData.expanded?15:6))}</section>
     </>}
     {page==="edit"&&<Signature projects={projects} selected={editIndex} full={editFull} onFull={setEditFull} onSelect={setEditIndex} onOpen={open} onWorld={enter} onArchive={()=>go("archive")}/>}
     {page==="canvas"&&<SpatialCanvas projects={projects} selected={canvasSelected} onSelect={setCanvasSelected} onOpen={open} onArchive={()=>go("archive")} label={labelFor} paused={menu} gpu={canvasGpu} onGpu={setCanvasGpu} initialCamera={canvasCamera} onRemember={setCanvasCamera}/>}
     {(page==="world"||page==="archive")&&<>
-      {page==="world"&&worldIndex>=0?<LivingSpace key={route} world={routeValue} items={worldProjects} activeId={spaceSelection[routeValue]||selectedRealm.cover} onSelect={id=>setSpaceSelection(old=>({...old,[routeValue]:id}))} onOpen={open} onArchive={()=>document.getElementById("collection-index")?.scrollIntoView({behavior:reduced()?"instant":"smooth"})} label={labelFor}/>:<section className="j-collection-head"><span>THE PHOTOGRAPHIC ARCHIVE</span><h1>All work<i>.</i></h1><p>A collection of moments, people and places.</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>}
+      {page==="world"&&worldIndex>=0?<LivingSpace key={route} world={routeValue} items={worldProjects} activeId={spaceSelection[routeValue]||archiveData.resolveId(selectedRealm.cover)} onSelect={id=>setSpaceSelection(old=>({...old,[routeValue]:id}))} onOpen={open} onArchive={()=>document.getElementById("collection-index")?.scrollIntoView({behavior:reduced()?"instant":"smooth"})} label={labelFor}/>:<section className="j-collection-head"><span>THE PHOTOGRAPHIC ARCHIVE</span><h1>All work<i>.</i></h1><p>A collection of moments, people and places.</p><div className="j-collage">{collection.slice(0,5).map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} style={{"--i":i} as CSSProperties}>{image(p,"",i<3)}<span>{p.title}</span></button>)}</div></section>}
       <div className="j-filter" id="collection-index"><div>{["ALL",...worlds.filter(w=>collection.some(p=>p.category===w.id)).map(w=>w.id)].map(c=><button key={c} aria-pressed={filter===c} onClick={()=>{setFilter(c);setRibbonIndex(0);ribbon.current?.scrollTo({left:0,behavior:"instant"})}}>{c==="ALL"?"All work":labelFor(c)}</button>)}</div><div><button aria-pressed={archiveMode==="wall"} onClick={()=>{setArchiveMode("wall");setRibbonIndex(0)}}>Wall</button><button aria-pressed={archiveMode==="index"} onClick={()=>{setArchiveMode("index");setRibbonIndex(0)}}>Index</button><button aria-pressed={archiveMode==="ribbon"} onClick={()=>{setArchiveMode("ribbon");setRibbonIndex(0)}}>Filmstrip</button><button onClick={()=>go("canvas")}>Spatial ↗</button></div></div>
       <div className="j-count">{number(filtered.length)} PROJECTS / SELECT TO ENTER</div>{archiveMode==="ribbon"?<section className="j-filmstrip"><div className="j-filmstrip-track" ref={ribbon} onScroll={e=>{const el=e.currentTarget;const children=Array.from(el.children) as HTMLElement[];let nearest=0;let min=Infinity;children.forEach((n,i)=>{const d=Math.abs(n.offsetLeft+n.offsetWidth/2-el.scrollLeft-el.clientWidth/2);if(d<min){min=d;nearest=i}});setRibbonIndex(nearest)}}>{filtered.map((p,i)=><button key={p.id} onClick={e=>open(p,e.currentTarget)} aria-label={"Open "+p.title}>{image(p)}<span>{number(i+1)} / {p.title}</span></button>)}</div><div className="j-film-controls"><button onClick={()=>moveRibbon(-1)} aria-label="Previous projects"><ArrowLeft/></button><span>{number(Math.min(ribbonIndex+1,filtered.length))} / {number(filtered.length)}<strong>{filtered[ribbonIndex]?.title}</strong></span><button onClick={()=>moveRibbon(1)} aria-label="Next projects"><ArrowRight/></button></div></section>:archive(filtered)}
       <section className="j-world-links"><span>KEEP EXPLORING</span>{realms.map((r,i)=><button key={r.name} onClick={()=>enter(i)}>{r.name}<ArrowUpRight/></button>)}</section>
     </>}
     {project&&<>
-      <section className="j-project-cover"><img src={project.cover} alt={project.title} fetchPriority="high"/><div className="j-cover-shade"/><div className="j-cover-title"><small>{labelFor(project.category)} / {dateFor(project.date)}</small><h1>{project.title}</h1><span>{number(projectIndex+1)} / {number(projectOrder.length)} · {project.frames.length} {project.frames.length===1?"FRAME":"FRAMES"}</span></div><button className="j-cover-scroll" onClick={()=>document.getElementById("story")?.scrollIntoView({behavior:reduced()?"instant":"smooth"})}>Discover the story ↓</button></section>
+      <section className="j-project-cover"><img src={project.fullCover||project.cover} alt={project.title} fetchPriority="high"/><div className="j-cover-shade"/><div className="j-cover-title"><small>{labelFor(project.category)} / {dateFor(project.date)}</small><h1>{project.title}</h1><span>{number(projectIndex+1)} / {number(projectOrder.length)} · {(project.gallery||project.frames).length} FRAMES</span></div><button className="j-cover-scroll" onClick={()=>document.getElementById("story")?.scrollIntoView({behavior:reduced()?"instant":"smooth"})}>Discover the story ↓</button></section>
       <section id="story" className="j-story">
         <div className="j-story-intro"><div><span>THE STORY / {project.kind==="STORY"?"PHOTOGRAPHIC SEQUENCE":"ORIGINAL PROJECT"}</span><h2>{project.title}</h2></div><div><p>{project.description||"A photographic story by Hady Osama."}</p><small>{project.account} · {dateFor(project.date)}</small>{project.kind==="BEHANCE"&&<p className="j-note">Only the project cover is available here. View the original for the complete published work.</p>}</div></div>
-        <div className="j-view-switch"><span>{number(project.frames.length)} FRAMES {view==="sequence"&&<> / {number(activeFrame+1)} NOW</>}</span>{(["sequence","contact","layout"] as View[]).map(v=><button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v==="contact"?"Contact sheet":v}</button>)}</div>
-        <div className={"j-frames j-"+view}>{project.frames.map((f,i)=><figure key={f.src} data-frame={i} style={{"--i":i%6} as CSSProperties}><button onClick={()=>setFrame(i)} aria-label={"Open frame "+(i+1)}><img src={f.src} alt={f.alt||project.title} width={f.width} height={f.height} loading="lazy" decoding="async"/></button><figcaption>[{number(i+1)}] <span>VIEW FRAME ↗</span></figcaption></figure>)}</div>
+        {project.gallery&&<div className="j-view-switch"><span>PROJECT EDIT / {project.frames.length} SELECTED · {project.gallery.length} FULL</span><button aria-pressed={!fullGallery} onClick={()=>{setFrame(null);setActiveFrame(0);setFullGallery(false)}}>Editorial edit</button><button aria-pressed={fullGallery} onClick={()=>{setFrame(null);setActiveFrame(0);setFullGallery(true);setView("contact")}}>Full gallery</button></div>}
+        <div className="j-view-switch"><span>{number(displayFrames.length)} FRAMES {view==="sequence"&&<> / {number(activeFrame+1)} NOW</>}</span>{(["sequence","contact","layout"] as View[]).map(v=><button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v==="contact"?"Contact sheet":v}</button>)}</div>
+        <div className={"j-frames j-"+view}>{displayFrames.map((f,i)=><figure key={f.src} data-frame={i} style={{"--i":i%6} as CSSProperties}><button onClick={()=>setFrame(i)} aria-label={"Open frame "+(i+1)}><img src={view==="contact"?(f.thumb||f.src):f.src} alt={f.alt||project.title} width={f.width} height={f.height} loading="lazy" decoding="async"/></button><figcaption>[{number(i+1)}] <span>VIEW FRAME ↗</span></figcaption></figure>)}</div>
         <section className="j-credits"><div><span>PROJECT RECORD</span><h2>Behind the image.</h2></div><div>{project.credits.map(c=><div className="j-credit" key={c.role+c.value}><span>{c.role}</span><span>{c.value}</span></div>)}<div className="j-sources">{project.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">{project.kind==="BEHANCE"?"Original Behance project":"Source post "+number(i+1)} <ArrowUpRight size={15}/></a>)}</div></div></section>
       </section>
       <section ref={nextRef} className="j-handoff"><div className="j-handoff-top"><button onClick={()=>open(prev)}><ArrowLeft size={17}/> Previous story</button><button onClick={()=>setAuto(v=>!v)} aria-pressed={auto}>Auto continue: {auto?"On":"Off"}</button></div><button className="j-next-cover" onClick={e=>open(next,e.currentTarget)}>{image(next)}<div><small>NEXT STORY / {number(wrapIndex(projectIndex+1,projectOrder.length)+1)}</small><h2>{next.title}</h2><span>Enter next story <ArrowUpRight/></span></div></button><div className="j-handoff-progress"><i style={{width:handoff+"%"}}/></div><p>{auto?"Continue scrolling to enter the next story, or select it.":"Select the next story to continue."} {handoff}%</p></section>
@@ -334,8 +341,8 @@ function App(){
       <button onClick={()=>setMenu(v=>!v)} aria-label="Open navigation"><Menu size={18}/></button>
       {project&&<i className="j-dock-progress" style={{width:progress+"%"}}/>}
     </div>
-    {project&&<dialog className="j-viewer" aria-label="Photograph viewer" ref={viewer} onTouchStart={e=>touch.current=e.touches[0].clientX} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(Math.abs(dx)>45)setFrame(i=>wrapIndex((i??0)+(dx<0?1:-1),project.frames.length))}} onCancel={()=>setFrame(null)} onClose={()=>setFrame(null)} onClick={e=>{if(e.target===e.currentTarget)setFrame(null)}}>
-      {frame!==null&&<><button className="j-view-close" onClick={()=>setFrame(null)} aria-label="Close image"><X/></button><img key={project.frames[frame].src} src={project.frames[frame].src} alt={project.frames[frame].alt||project.title}/><div><button onClick={()=>setFrame(i=>wrapIndex((i??0)-1,project.frames.length))} aria-label="Previous image"><ArrowLeft/></button><span>{number(frame+1)} / {number(project.frames.length)}</span><button onClick={()=>setFrame(i=>wrapIndex((i??0)+1,project.frames.length))} aria-label="Next image"><ArrowRight/></button></div></>}
+    {project&&<dialog className="j-viewer" aria-label="Photograph viewer" ref={viewer} onTouchStart={e=>touch.current=e.touches[0].clientX} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current;if(Math.abs(dx)>45)setFrame(i=>wrapIndex((i??0)+(dx<0?1:-1),displayFrames.length))}} onCancel={()=>setFrame(null)} onClose={()=>setFrame(null)} onClick={e=>{if(e.target===e.currentTarget)setFrame(null)}}>
+      {frame!==null&&displayFrames[frame]&&<><button className="j-view-close" onClick={()=>setFrame(null)} aria-label="Close image"><X/></button><img key={displayFrames[frame].src} src={displayFrames[frame].src} alt={displayFrames[frame].alt||project.title}/><div><button onClick={()=>setFrame(i=>wrapIndex((i??0)-1,displayFrames.length))} aria-label="Previous image"><ArrowLeft/></button><span>{number(frame+1)} / {number(displayFrames.length)}</span><button onClick={()=>setFrame(i=>wrapIndex((i??0)+1,displayFrames.length))} aria-label="Next image"><ArrowRight/></button></div></>}
     </dialog>}
     <footer className={"j-footer v17-footer"+(project?" v17-story-footer":"")} inert={menu}><span>HADY OSAMA / SELECTED PHOTOGRAPHY</span>{!project&&<div><button onClick={()=>go("home")}>Home</button><button onClick={()=>go("archive")}>Index</button><button onClick={()=>go("contact")}>Contact <ArrowUpRight size={12}/></button></div>}<span>CAIRO, EGYPT</span></footer>
   </div>
