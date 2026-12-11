@@ -19,7 +19,7 @@ function category(p:PreviewProject){
  return "LIFE";
 }
 export function resolveArchive(legacy:Legacy[]): {projects:ExpandedProject[]; resolveId:(id:string)=>string; expanded:boolean}{
- const catalog=import.meta.env.DEV && import.meta.env.VITE_ARCHIVE_PREVIEW==="1" ? window.V19_CATALOG : undefined;
+ const catalog=((import.meta.env.DEV && import.meta.env.VITE_ARCHIVE_PREVIEW === '1') || import.meta.env.VITE_ARCHIVE_RELEASE === '1') ? window.V19_CATALOG : undefined;
  if(!catalog?.projects?.length)return {projects:legacy,resolveId:id=>id,expanded:false};
  const present=new Set(catalog.projects.map(p=>p.id));
  const aliases=new Map(Object.entries(legacyAliases).filter(([,id])=>present.has(id)));
