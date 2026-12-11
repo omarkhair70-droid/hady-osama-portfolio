@@ -110,6 +110,8 @@ const realms = [
   {name:"Live", sub:"Music / Events / Sport", tone:"#b8a1dc", categories:["LIVE","EVENTS","SPORT"], cover:discoveryId("248722801","mr1-live")},
   {name:"Lifestyle", sub:"Fashion / Portraits / Life", tone:"#a4b7a3", categories:["FASHION","PEOPLE","LIFE"], cover:discoveryId("237506971","wear-your-feelings")}
 ];
+// Keep the primary source category, but allow theatrical and music productions to be discovered in both relevant worlds.
+const belongsToRealm=(p:Project,r:typeof realms[number])=>r.categories.includes(p.category)||(archiveData.expanded&&r.name==="Live"&&["227711055","215903985","242421247"].includes(p.id));
 const coverOf = (id:string) => projects.find(p=>p.id===archiveData.resolveId(id))?.cover || projects[0].cover;
 const number = (n:number) => String(n).padStart(2,"0");
 type View = "sequence"|"contact"|"layout";
@@ -160,7 +162,7 @@ function App(){
   const projectRealm=page==="project"?realms.find(r=>r.categories.includes(projects.find(p=>p.id===routeValue)?.category||"")):undefined;
   const selectedRealm=realms[worldIndex]||projectRealm||realms[realm];
   const menuItems=[{id:"home",label:"Home",cover:coverOf(realms[realm].cover),note:"Three photographic worlds"},{id:"edit",label:"The interval",cover:coverOf("wear-your-feelings"),note:"A selected photographic edit"},{id:"canvas",label:"Field of vision",cover:coverOf("mr1-live"),note:"A spatial photographic archive"},{id:"archive",label:"All work",cover:coverOf("red-bull-marwan-pablo"),note:"The complete archive"},{id:"about",label:"About",cover:coverOf("breadfast-bts"),note:"Behind the photograph"},{id:"contact",label:"Contact",cover:coverOf("eslam-shendy"),note:"Bookings and collaborations"}];
-  const worldProjects=projects.filter(p=>selectedRealm.categories.includes(p.category));
+  const worldProjects=projects.filter(p=>belongsToRealm(p,selectedRealm));
   const worldHighlights=worldProjects.filter(p=>p.tier==="featured");
   const collection=page==="world"?worldProjects:projects;
   const filtered=collection.filter(p=>filter==="ALL"||p.category===filter);
@@ -172,7 +174,7 @@ function App(){
   const chapterIndex=(i:number)=>Math.max(0,chapters.findLastIndex(ch=>ch.at<=i));
   const currentChapter=chapterIndex(activeFrame);
   const jumpChapter=(index:number)=>{const ch=chapters[index];if(!ch)return;setActiveFrame(ch.at);document.getElementById("art-chapter-"+ch.at)?.scrollIntoView({behavior:reduced()?"instant":"smooth",block:"start"})};
-  const storyList=returning.startsWith("world/")?projects.filter(p=>realms.find(r=>"world/"+r.name.toLowerCase().replace(" ","-")===returning)?.categories.includes(p.category)):projects;
+  const storyList=returning.startsWith("world/")?projects.filter(p=>realms.some(r=>"world/"+r.name.toLowerCase().replace(" ","-")===returning&&belongsToRealm(p,r))):projects;
   const projectOrder=storyList.includes(project!)?storyList:projects;
   const projectIndex=project?projectOrder.indexOf(project):0;
   const next=projectOrder[wrapIndex(projectIndex+1,projectOrder.length)];
