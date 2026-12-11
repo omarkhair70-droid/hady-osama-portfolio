@@ -21,3 +21,11 @@
 .journey[data-expanded="true"] .v17-info-copy p{font-size:clamp(22px,2.8vw,42px)}
 @media(min-width:701px){.journey[data-expanded="true"] .sc-stage{height:clamp(260px,calc(100svh - 365px),620px)}}
 @media(max-width:700px){.v23-world-edit{padding:42px 5vw 15px}.v23-field-tools{grid-template-columns:1fr 1fr;gap:7px}.v23-field-scope{grid-column:1/-1}.v23-field-tools select{font-size:10px}.v23-field-tools input{font-size:10px}.journey[data-expanded="true"] .sc-stage{height:40svh}.journey[data-expanded="true"] .v17-info-image img{height:auto;max-height:48svh}}
+
+/* V24 exhibition finishing: separate the display title and subtitle, protect full photographs. */
+.journey[data-expanded="true"] .j-entry-sub{position:relative;z-index:1;margin-top:clamp(12px,1.8vw,26px);line-height:1.6}
+.journey[data-expanded="true"] .j-frames figure img{object-fit:contain}
+.journey[data-expanded="true"] .j-project-cover img{object-fit:contain;background:#151515}
+.journey[data-expanded="true"] .j-story img{max-width:100%}
+.journey[data-expanded="true"] .sc-piece:not(.sc-selected){content-visibility:auto;contain-intrinsic-size:270px 230px}
+@media(max-width:700px){.journey[data-expanded="true"] .j-entry-sub{margin-top:12px;letter-spacing:.045em}}
