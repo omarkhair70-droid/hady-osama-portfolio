@@ -11,6 +11,8 @@ import "./motion.css";
 import {sceneCut,useScenePointer} from "./sceneChoreography";
 import "./choreography.css";
 import rawPortfolio from "./data/portfolio.json";
+import { directionFor } from "./projectArtDirection";
+import "./project-art-direction.css";
 import { resolveArchive, type ExpandedProject, type ArchiveMedia } from "./archivePreview";
 
 type Media = ArchiveMedia;
@@ -160,6 +162,8 @@ function App(){
   const filtered=collection.filter(p=>filter==="ALL"||p.category===filter);
   const project=page==="project"?projects.find(p=>p.id===routeValue):undefined;
   const displayFrames=project?(fullGallery?(project.gallery||project.frames):project.frames):[];
+  const art=directionFor(project?.id||"",archiveData.expanded);
+  const directed=Boolean(art&&!fullGallery&&view==="sequence");
   const storyList=returning.startsWith("world/")?projects.filter(p=>realms.find(r=>"world/"+r.name.toLowerCase().replace(" ","-")===returning)?.categories.includes(p.category)):projects;
   const projectOrder=storyList.includes(project!)?storyList:projects;
   const projectIndex=project?projectOrder.indexOf(project):0;
@@ -213,7 +217,7 @@ function App(){
     const nodes=main.current.querySelectorAll(".j-work,.j-frames figure,.j-story-intro,.j-credits,.j-world-links");
     nodes.forEach(node=>{node.classList.add("j-reveal");observer.observe(node)});
     return()=>{observer.disconnect();nodes.forEach(node=>node.classList.remove("j-reveal","j-in"))};
-  },[route,filter,archiveMode,view]);
+  },[route,filter,archiveMode,view,fullGallery]);
   useEffect(()=>{
     if(!project)return;
     const observer=new IntersectionObserver(entries=>{
@@ -222,7 +226,7 @@ function App(){
     main.current?.querySelectorAll("[data-frame]").forEach(node=>observer.observe(node));
     const preload=new Image();preload.src=next.cover;
     return()=>observer.disconnect();
-  },[project,next,view]);
+  },[project,next,view,fullGallery]);
   useEffect(()=>{
     if(!menu)return;
     const old=document.body.style.overflow;document.body.style.overflow="hidden";
@@ -289,7 +293,7 @@ function App(){
       <span className="j-work-info"><small>{labelFor(p.category)} / {p.kind==="BEHANCE"?"Source project":(p.gallery||p.frames).length+" frames"}</small><strong>{p.title}</strong><ArrowUpRight size={18}/></span>
     </button>)}
   </div>;
-  return <div className={"journey"+(light?" j-light":"")} data-page={page} data-realm={selectedRealm.name.toLowerCase().replace(" ","-")} style={{"--world-tone":selectedRealm.tone} as CSSProperties}>
+  return <div className={"journey"+(light?" j-light":"")} data-page={page} data-art={art?.style} data-realm={selectedRealm.name.toLowerCase().replace(" ","-")} style={{"--world-tone":selectedRealm.tone} as CSSProperties}>
     <header className="j-header">
       <button className="j-brand" tabIndex={menu?-1:0} onClick={()=>go("home")}>Hady Osama<span> / PHOTOGRAPHER</span></button>
       <span className="j-location"><span className="v17-header-dot"/> {page==="home"?"CAIRO · AVAILABLE WORLDWIDE":sceneName}</span>
@@ -324,10 +328,11 @@ function App(){
     {project&&<>
       <section className="j-project-cover"><img src={project.fullCover||project.cover} alt={project.title} fetchPriority="high"/><div className="j-cover-shade"/><div className="j-cover-title"><small>{labelFor(project.category)} / {dateFor(project.date)}</small><h1>{project.title}</h1><span>{number(projectIndex+1)} / {number(projectOrder.length)} · {(project.gallery||project.frames).length} FRAMES</span></div><button className="j-cover-scroll" onClick={()=>document.getElementById("story")?.scrollIntoView({behavior:reduced()?"instant":"smooth"})}>Discover the story ↓</button></section>
       <section id="story" className="j-story">
-        <div className="j-story-intro"><div><span>THE STORY / {project.kind==="STORY"?"PHOTOGRAPHIC SEQUENCE":"ORIGINAL PROJECT"}</span><h2>{project.title}</h2></div><div><p>{project.description||"A photographic story by Hady Osama."}</p><small>{project.account} · {dateFor(project.date)}</small>{project.kind==="BEHANCE"&&<p className="j-note">Only the project cover is available here. View the original for the complete published work.</p>}</div></div>
+        <div className="j-story-intro"><div><span>{art?.label||("THE STORY / "+(project.kind==="STORY"?"PHOTOGRAPHIC SEQUENCE":"ORIGINAL PROJECT"))}</span><h2>{project.title}</h2></div><div><p>{art?.statement||project.description||"A photographic story by Hady Osama."}</p><small>{project.account} · {dateFor(project.date)}</small>{project.kind==="BEHANCE"&&<p className="j-note">Only the project cover is available here. View the original for the complete published work.</p>}</div></div>
         {project.gallery&&<div className="j-view-switch"><span>PROJECT EDIT / {project.frames.length} SELECTED · {project.gallery.length} FULL</span><button aria-pressed={!fullGallery} onClick={()=>{setFrame(null);setActiveFrame(0);setFullGallery(false)}}>Editorial edit</button><button aria-pressed={fullGallery} onClick={()=>{setFrame(null);setActiveFrame(0);setFullGallery(true);setView("contact")}}>Full gallery</button></div>}
         <div className="j-view-switch"><span>{number(displayFrames.length)} FRAMES {view==="sequence"&&<> / {number(activeFrame+1)} NOW</>}</span>{(["sequence","contact","layout"] as View[]).map(v=><button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v==="contact"?"Contact sheet":v}</button>)}</div>
-        <div className={"j-frames j-"+view}>{displayFrames.map((f,i)=><figure key={f.src} data-frame={i} style={{"--i":i%6} as CSSProperties}><button onClick={()=>setFrame(i)} aria-label={"Open frame "+(i+1)}><img src={view==="contact"?(f.thumb||f.src):f.src} alt={f.alt||project.title} width={f.width} height={f.height} loading="lazy" decoding="async"/></button><figcaption>[{number(i+1)}] <span>VIEW FRAME ↗</span></figcaption></figure>)}</div>
+        {directed&&art&&<nav className="v20-art-index" aria-label="Project chapters">{art.chapters.filter(ch=>ch.at<displayFrames.length).map(ch=><button key={ch.at} onClick={()=>document.getElementById("art-chapter-"+ch.at)?.scrollIntoView({behavior:reduced()?"instant":"smooth",block:"start"})}>{ch.title} ↘</button>)}</nav>}
+        <div className={"j-frames j-"+view+(directed&&art?" v20-directed v20-"+art.style:"")}>{displayFrames.flatMap((f,i)=>{const chapter=directed&&art?art.chapters.find(ch=>ch.at===i):undefined;const node=<figure key={f.src} data-frame={i} data-wide={(f.width||1)/(f.height||1)>1.25} data-pattern={i%5} style={{"--i":i%6} as CSSProperties}><button onClick={()=>setFrame(i)} aria-label={"Open frame "+(i+1)}><img src={view==="contact"?(f.thumb||f.src):f.src} alt={f.alt||project.title} width={f.width} height={f.height} loading="lazy" decoding="async"/></button><figcaption>[{number(i+1)}] <span>VIEW FRAME ↗</span></figcaption></figure>;return chapter?[<div className="v20-chapter" id={"art-chapter-"+i} key={"chapter-"+i}><h3>{chapter.title}</h3><small>{chapter.note}</small></div>,node]:[node]})}</div>
         <section className="j-credits"><div><span>PROJECT RECORD</span><h2>Behind the image.</h2></div><div>{project.credits.map(c=><div className="j-credit" key={c.role+c.value}><span>{c.role}</span><span>{c.value}</span></div>)}<div className="j-sources">{project.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">{project.kind==="BEHANCE"?"Original Behance project":"Source post "+number(i+1)} <ArrowUpRight size={15}/></a>)}</div></div></section>
       </section>
       <section ref={nextRef} className="j-handoff"><div className="j-handoff-top"><button onClick={()=>open(prev)}><ArrowLeft size={17}/> Previous story</button><button onClick={()=>setAuto(v=>!v)} aria-pressed={auto}>Auto continue: {auto?"On":"Off"}</button></div><button className="j-next-cover" onClick={e=>open(next,e.currentTarget)}>{image(next)}<div><small>NEXT STORY / {number(wrapIndex(projectIndex+1,projectOrder.length)+1)}</small><h2>{next.title}</h2><span>Enter next story <ArrowUpRight/></span></div></button><div className="j-handoff-progress"><i style={{width:handoff+"%"}}/></div><p>{auto?"Continue scrolling to enter the next story, or select it.":"Select the next story to continue."} {handoff}%</p></section>
