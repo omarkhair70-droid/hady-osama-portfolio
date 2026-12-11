@@ -10,12 +10,18 @@ PREVIEW=BASE/'hady-v19-preview'
 CACHE=PREVIEW/'cache'
 PREVIEW.mkdir(exist_ok=True);CACHE.mkdir(exist_ok=True)
 for name in ('index.html','style.css','app.js'):
-    shutil.copyfile(SCRIPT/('hady_v19_'+name),PREVIEW/name)
+    template=SCRIPT/name
+    if not template.is_file():template=SCRIPT/('hady_v19_'+name)
+    shutil.copyfile(template,PREVIEW/name)
 data=json.loads((CURATION/'project-catalog-v18.json').read_text(encoding='utf-8'))
 asset_index=json.loads((CURATION/'asset-index.json').read_text(encoding='utf-8'))
 assets={x['path']:x for x in asset_index}
 assert data['summary']['gallery_unique']==2956
-metadata=json.loads((SCRIPT/'hady_v19_metadata.json').read_text(encoding='utf-8-sig'))
+metadata_file=SCRIPT/'hady_v19_metadata.json'
+if metadata_file.is_file():metadata=json.loads(metadata_file.read_text(encoding='utf-8-sig'))
+else:
+    original=json.loads((SCRIPT.parent.parent/'src'/'data'/'portfolio.json').read_text(encoding='utf-8'))
+    metadata={'about':original.get('about',''),'contact':original.get('taplink') or 'https://www.instagram.com/hadygraphy/'}
 selection=json.loads((CURATION/'creative-selection-v18-7.json').read_text(encoding='utf-8'))
 edits={str(x['id']):x for x in selection['projects']+selection['instagramSelections']}
 allowed={}
