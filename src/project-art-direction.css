@@ -106,3 +106,8 @@
  .v21-chapter-status{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.v21-progress i{transition:none}}
+
+/* Keep story ink and paper synchronized even during a route/theme transition. */
+.journey[data-art] .j-story{color:var(--j-fg);background-color:var(--j-bg);transition:none}
+.journey[data-art] .v20-chapter h3,.journey[data-art] .j-story-intro p,.journey[data-art] .v21-chapter-actions button{color:var(--j-fg)}
+@media(prefers-reduced-motion:reduce){.journey[data-art],.journey[data-art] .j-story{transition:none!important}}
