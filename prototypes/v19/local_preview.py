@@ -3,18 +3,19 @@ import argparse, hashlib, json, pathlib, shutil, threading, urllib.parse
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from PIL import Image, ImageOps
 BASE=pathlib.Path.home()/'Downloads'
+SCRIPT=pathlib.Path(__file__).resolve().parent
 CURATION=BASE/'hady-v18-curation'
 SOURCE=BASE/'hady-v18-archive'
 PREVIEW=BASE/'hady-v19-preview'
 CACHE=PREVIEW/'cache'
 PREVIEW.mkdir(exist_ok=True);CACHE.mkdir(exist_ok=True)
 for name in ('index.html','style.css','app.js'):
-    shutil.copyfile(BASE/('hady_v19_'+name),PREVIEW/name)
+    shutil.copyfile(SCRIPT/('hady_v19_'+name),PREVIEW/name)
 data=json.loads((CURATION/'project-catalog-v18.json').read_text(encoding='utf-8'))
 asset_index=json.loads((CURATION/'asset-index.json').read_text(encoding='utf-8'))
 assets={x['path']:x for x in asset_index}
 assert data['summary']['gallery_unique']==2956
-metadata=json.loads((BASE/'hady_v19_metadata.json').read_text(encoding='utf-8-sig'))
+metadata=json.loads((SCRIPT/'hady_v19_metadata.json').read_text(encoding='utf-8-sig'))
 selection=json.loads((CURATION/'creative-selection-v18-7.json').read_text(encoding='utf-8'))
 edits={str(x['id']):x for x in selection['projects']+selection['instagramSelections']}
 allowed={}
