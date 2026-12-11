@@ -63,7 +63,7 @@ const storyProjects: Project[] = portfolio.stories.map(story => {
     description, credits: parseCredits(captions.join("\n")), sources: story.sourceUrls,
     account: story.account, postCount: story.postCount
   };
-}).filter(project => project.cover && displayFrames.length);
+}).filter(project => project.cover && project.frames.length);
 const behanceProjects: Project[] = portfolio.behanceProjects.filter(project => project.image).map(project => ({
   id: "behance-" + project.slug, title: project.title, category: project.category, kind: "BEHANCE" as const,
   cover: project.image as string, frames: [{ src: project.image as string, alt: project.title }],
