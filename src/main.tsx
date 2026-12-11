@@ -3,12 +3,12 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 
 async function bootstrap(){
-  if(import.meta.env.DEV && import.meta.env.VITE_ARCHIVE_PREVIEW==='1'){
+  if(((import.meta.env.DEV && import.meta.env.VITE_ARCHIVE_PREVIEW === '1') || import.meta.env.VITE_ARCHIVE_RELEASE === '1')){
     await new Promise<void>((resolve,reject)=>{
       const script=document.createElement('script')
       script.src='/catalog.js'
       script.onload=()=>resolve()
-      script.onerror=()=>reject(new Error('Private archive preview service is not running on port 8190.'))
+      script.onerror=()=>reject(new Error('Archive data could not be loaded. Please reload the page.'))
       document.head.appendChild(script)
     })
   }
