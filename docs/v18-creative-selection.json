@@ -1,6 +1,6 @@
 {
-  "version": "V18.1",
-  "status": "first visual edit; 9 of 182 source entries reviewed; not final publication",
+  "version": "V18.2",
+  "status": "19 of 182 source entries visually reviewed; editorial sequences provisional; remaining source entries and cross-platform duplicate review pending",
   "policy": {
     "preserveOriginals": true,
     "fullProjectGallery": true,
@@ -265,6 +265,267 @@
         31
       ],
       "direction": "Black-and-white nighttime arrival, wardrobe, architectural scale and quiet closing detail."
+    },
+    {
+      "id": "242421247",
+      "title": "BTS Clip (Kol Sana)",
+      "world": "Cinema / Artists",
+      "count": 81,
+      "hero": 24,
+      "sequence": [
+        24,
+        1,
+        4,
+        9,
+        13,
+        18,
+        20,
+        25,
+        28,
+        31,
+        33,
+        37,
+        39,
+        44,
+        48,
+        51,
+        54,
+        56,
+        64,
+        68,
+        73,
+        76,
+        79
+      ],
+      "direction": "Colorful music-video narrative from red domestic set through courtyard choreography, festive set, vintage car and stage. Retain emotional child/adult interaction without overusing similar portraits."
+    },
+    {
+      "id": "225011839",
+      "title": "Fashion Photography",
+      "world": "Fashion / Editorial",
+      "count": 38,
+      "hero": 35,
+      "sequence": [
+        35,
+        1,
+        2,
+        3,
+        7,
+        11,
+        15,
+        18,
+        19,
+        20,
+        24,
+        26,
+        28,
+        30,
+        33,
+        36,
+        37
+      ],
+      "direction": "Graphic studio streetwear; white-space silhouettes, sculptural black leather, saturated blue/red block."
+    },
+    {
+      "id": "223181407",
+      "title": "Portrait Photography",
+      "world": "Fashion / Portrait",
+      "count": 35,
+      "hero": 12,
+      "sequence": [
+        12,
+        4,
+        5,
+        9,
+        10,
+        13,
+        14,
+        17,
+        19,
+        20,
+        23,
+        25,
+        28,
+        30,
+        33,
+        35
+      ],
+      "direction": "Clean studio, playful gestures, cobalt wardrobe and monochrome portrait studies; secondary editorial feature."
+    },
+    {
+      "id": "215614703",
+      "title": "Creative Portrait Photography",
+      "world": "Fashion / Fine Art",
+      "count": 13,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "direction": "Optical distortion, glass, reflections and selective cyan/red accents. Priority experimental portrait project; pair color and monochrome without cropping faces."
+    },
+    {
+      "id": "215910335",
+      "title": "Haier Home Appliances — Ahmed Khaled Saleh & Hanady Mehanna",
+      "world": "Campaigns / Artists",
+      "count": 31,
+      "hero": 25,
+      "sequence": [
+        25,
+        1,
+        4,
+        8,
+        10,
+        11,
+        12,
+        15,
+        19,
+        22,
+        24,
+        27,
+        29,
+        31
+      ],
+      "direction": "Cast-led campaign story, monitoring screens and showroom environment. Candidate companion to Haier BTS; confirm same production before combining."
+    },
+    {
+      "id": "215908093",
+      "title": "Haier Home Appliances",
+      "world": "Cinema / Campaigns",
+      "count": 33,
+      "hero": 18,
+      "sequence": [
+        18,
+        1,
+        2,
+        4,
+        7,
+        8,
+        9,
+        11,
+        13,
+        15,
+        19,
+        20,
+        24,
+        25,
+        27,
+        28,
+        31,
+        32
+      ],
+      "direction": "Crew and apparatus, working rhythm, performance between takes. Pair with cast-led chapter after confirming shared production."
+    },
+    {
+      "id": "215902487",
+      "title": "Backstage Ad Red Bull Symphonic",
+      "world": "Cinema / Artists",
+      "count": 18,
+      "hero": 17,
+      "sequence": [
+        17,
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        16,
+        18
+      ],
+      "direction": "Companion production chapter to Red Bull Symphonic Marwan Pablo; architectural monochrome, crew and equipment. Shared closing frame candidate, verify near-duplicate."
+    },
+    {
+      "id": "240517587",
+      "title": "BTS Eyad Elmoogy",
+      "world": "Cinema / Theatre",
+      "count": 19,
+      "hero": 9,
+      "sequence": [
+        9,
+        1,
+        4,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        15,
+        17,
+        19
+      ],
+      "direction": "Rehearsal and theatre stage, quiet black backdrop and red curtains; intimate artist documentation."
+    },
+    {
+      "id": "231565935",
+      "title": "Aouz Bellah Men Eneko — Al Hassan Adel & Shendy",
+      "world": "Artists / Editorial",
+      "count": 17,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        8,
+        10,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "direction": "Two musicians, studio red/white costume contrast and guitar; modest artist portrait chapter."
+    },
+    {
+      "id": "215663967",
+      "title": "AK Local Brand",
+      "world": "Fashion / Campaigns",
+      "count": 11,
+      "hero": 6,
+      "sequence": [
+        6,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11
+      ],
+      "direction": "Streetwear in cars, urban industrial settings and graffiti. Preserve wider context."
+    }
+  ],
+  "relationships": [
+    {
+      "candidate": "Haier campaign",
+      "sourceIds": [
+        "215910335",
+        "215908093"
+      ],
+      "status": "candidate only — verify credits and shoot identity"
+    },
+    {
+      "candidate": "Red Bull Symphonic",
+      "sourceIds": [
+        "215903985",
+        "215902487"
+      ],
+      "status": "likely related based on title and visual content; retain both source IDs and verify overlap"
     }
   ]
 }
