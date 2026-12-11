@@ -25,3 +25,8 @@ dist-ssr
 
 # Local research captures and browser artifacts
 research/
+
+# Generated local archive release; never commit recovered photographs by default.
+/public/media/
+/public/catalog.js
+/.vercel/
