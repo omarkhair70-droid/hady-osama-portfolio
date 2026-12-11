@@ -4,15 +4,21 @@ import "./signature.css";
 
 type Frame = {src:string;alt?:string;width?:number;height?:number};
 type Work = {id:string;title:string;category:string;cover:string;frames:Frame[]};
-type Props<T extends Work> = {projects:T[];selected:number;full:boolean;onFull:(v:boolean)=>void;onSelect:(n:number)=>void;onOpen:(p:T,source:HTMLElement)=>void;onWorld:(i:number)=>void;onArchive:()=>void;resolveId?:(id:string)=>string};
+type Props<T extends Work> = {projects:T[];selected:number;full:boolean;onFull:(v:boolean)=>void;onSelect:(n:number)=>void;onOpen:(p:T,source:HTMLElement)=>void;onWorld:(i:number)=>void;onArchive:()=>void;resolveId?:(id:string)=>string;expanded?:boolean};
 const acts=[
  {name:"Before",sub:"The moments between takes",world:0,tone:"#c5a280",ids:["breadfast-bts","arsenic-amira-adeeb","3ady-kan-kadab","haier-bts"]},
  {name:"During",sub:"The energy of the present",world:1,tone:"#b9a3df",ids:["red-bull-marwan-pablo","mr1-live","disco-misr-live","marwan-pablo-live"]},
  {name:"After",sub:"The things that stay with us",world:2,tone:"#b6c1a3",ids:["wear-your-feelings","eslam-shendy","lifestyle-billiards","sarah-el-seoudi"]}
 ];
+const archiveActs=[
+ {...acts[0],ids:["254028137","Dd9bTggjN9z","241318113","254411453"]},
+ {...acts[1],ids:["227711055","215903985","248722801","242421247"]},
+ {...acts[2],ids:["237506971","Dfm5ppZiHQi","215614703","DdjkKAmjQhS"]}
+];
 const n=(v:number)=>String(v).padStart(2,"0");
-export default function Signature<T extends Work>({projects,selected,full,onFull,onSelect,onOpen,onWorld,onArchive,resolveId=id=>id}:Props<T>){
- const shots=acts.flatMap((act,a)=>act.ids.flatMap((id,i)=>{const p=projects.find(x=>x.id===resolveId(id));if(!p)return [];const frame=p.frames[Math.min(i%2,p.frames.length-1)];return [{p,frame,act,a}]}));
+export default function Signature<T extends Work>({projects,selected,full,onFull,onSelect,onOpen,onWorld,onArchive,resolveId=id=>id,expanded=false}:Props<T>){
+ const movements=expanded?archiveActs:acts;
+ const shots=movements.flatMap((act,a)=>act.ids.flatMap((id,i)=>{const p=projects.find(x=>x.id===resolveId(id));if(!p)return [];const frame=p.frames[Math.min(i%2,p.frames.length-1)];return [{p,frame,act,a}]}));
  const index=Math.max(0,Math.min(selected,shots.length-1));
  const shot=shots[index];
  const drag=useRef<{x:number;id:number;dx:number}|null>(null);
@@ -27,7 +33,7 @@ export default function Signature<T extends Work>({projects,selected,full,onFull
  const end=(e:PointerEvent<HTMLElement>)=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;if(Math.abs(d.dx)>45)choose(index+(d.dx<0?1:-1));drag.current=null;e.currentTarget.style.removeProperty("--slip");window.setTimeout(()=>suppress.current=false,100)};
  return <section className="sig-space" style={{"--sig-tone":shot.act.tone} as CSSProperties} onKeyDown={keys} aria-label="The interval, a selected photographic sequence">
  <div className="sig-heading"><div><span>HADY OSAMA / A SELECTED EDIT</span><h1>The <em>interval.</em></h1></div><p>Before. During. After.<br/>Twelve photographs across three worlds.<br/>An invitation to notice what remains.</p></div>
- <div className="sig-acts" aria-label="Three movements">{acts.map((act,i)=><button key={act.name} aria-pressed={shot.a===i} onClick={()=>choose(shots.findIndex(x=>x.a===i))}><small>0{i+1}</small><span>{act.name}</span><i/></button>)}</div>
+ <div className="sig-acts" aria-label="Three movements">{movements.map((act,i)=><button key={act.name} aria-pressed={shot.a===i} onClick={()=>choose(shots.findIndex(x=>x.a===i))}><small>0{i+1}</small><span>{act.name}</span><i/></button>)}</div>
  <div className="sig-stage" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
  <div className="sig-atmosphere" aria-hidden="true" style={{backgroundImage:"url("+JSON.stringify(shot.frame.src)+")"}}/>
  <button className="sig-photo" onClick={e=>{if(!suppress.current)onOpen(shot.p,e.currentTarget)}} aria-label={"Open "+shot.p.title}>
