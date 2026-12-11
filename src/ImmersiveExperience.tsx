@@ -182,7 +182,7 @@ function App(){
   const next=projectOrder[wrapIndex(projectIndex+1,projectOrder.length)];
   const prev=projectOrder[wrapIndex(projectIndex-1,projectOrder.length)];
   const sceneName=project?.title||(page==="world"?selectedRealm.name:menuItems.find(m=>m.id===page)?.label)||"Selected work";
-  useEffect(()=>{document.title=page==="home"?"Hady Osama — Photographer | Through My Eyes":sceneName+" — Hady Osama";},[sceneName,page]);
+  useEffect(()=>{document.title=sceneName==="Home"?"Hady Osama — Photographer | Through My Eyes":sceneName+" — Hady Osama";},[sceneName]);
   const resetScene=useCallback((saved?:{y:number;filter:string;mode:ArchiveMode;ribbonX:number;ribbonIndex:number})=>{
     setView("sequence");setFullGallery(false);setFrame(null);setFilter(saved?.filter||"ALL");if(saved)setArchiveMode(saved.mode);
     setProgress(0);setHandoff(0);setMenu(false);setActiveFrame(0);setRibbonIndex(saved?.ribbonIndex||0);
