@@ -1,0 +1,43 @@
+/* V20 — Four distinct editorial grammars inside the existing journey. */
+.journey[data-art="cinema"]{--j-bg:#101c1d;--j-fg:#e8e4d9;--j-muted:#a8b7b2;--j-line:#41504c}
+.journey[data-art="gallery"]{--j-bg:#10100f;--j-fg:#eeebe5;--j-muted:#b2afa7;--j-line:#383833}
+.journey[data-art="theatre"]{--j-bg:#eee7d9;--j-fg:#35291e;--j-muted:#786a59;--j-line:#bfb19e}
+.journey[data-art="editorial"]{--j-bg:#f3eee7;--j-fg:#292421;--j-muted:#796d66;--j-line:#cfc2b9}
+.journey[data-art="gallery"] .j-project-cover>img,.journey[data-art="theatre"] .j-project-cover>img,.journey[data-art="editorial"] .j-project-cover>img{object-fit:contain;transform:none}
+.journey[data-art="gallery"] .j-project-cover,.journey[data-art="theatre"] .j-project-cover,.journey[data-art="editorial"] .j-project-cover{background:#151413}
+.journey[data-art="gallery"] .j-cover-title{inset:auto 5vw 12%;text-align:left}
+.journey[data-art="gallery"] .j-cover-title h1{font-size:clamp(54px,9vw,135px)}
+.journey[data-art="theatre"] .j-cover-title{inset:auto 5vw 12%;text-align:left}
+.journey[data-art="editorial"] .j-cover-title{inset:auto 5vw 12%;text-align:left}
+.v20-chapter{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;border-top:1px solid var(--j-line);padding:28px 0 12px;margin-top:4vw}
+.v20-chapter:first-child{margin-top:0}
+.v20-chapter h3{font:400 clamp(36px,6vw,92px)/.95 var(--serif);letter-spacing:-.045em;margin:0}
+.v20-chapter small{color:var(--j-muted);text-align:right}
+.v20-art-index{display:flex;flex-wrap:wrap;gap:12px 24px;border-bottom:1px solid var(--j-line);padding:0 0 22px;margin-bottom:36px}
+.v20-art-index button{font:10px var(--mono);padding:9px 0;border-bottom:1px solid currentColor}
+.j-frames.v20-directed figure{grid-column:span 6;margin:0}
+.j-frames.v20-cinema figure[data-wide="true"]{grid-column:1/-1}
+.j-frames.v20-cinema figure[data-wide="true"] img{max-height:88svh}
+.j-frames.v20-gallery{gap:9vw 4vw}
+.j-frames.v20-gallery figure{grid-column:3/span 8}
+.j-frames.v20-gallery figure[data-wide="true"]{grid-column:1/-1}
+.j-frames.v20-gallery figure[data-wide="false"] img{max-height:82svh}
+.j-frames.v20-theatre{gap:5vw 5vw;align-items:start}
+.j-frames.v20-theatre figure{grid-column:span 6}
+.j-frames.v20-theatre figure button{background:#d5c6b04a;padding:12px}
+.j-frames.v20-theatre figure img{max-height:72svh}
+.j-frames.v20-editorial figure[data-pattern="0"]{grid-column:1/span 7}
+.j-frames.v20-editorial figure[data-pattern="1"]{grid-column:8/span 5;margin-top:9vw}
+.j-frames.v20-editorial figure[data-pattern="2"]{grid-column:3/span 8}
+.j-frames.v20-editorial figure[data-pattern="3"]{grid-column:1/span 5}
+.j-frames.v20-editorial figure[data-pattern="4"]{grid-column:6/span 7;margin-top:5vw}
+.j-frames.v20-editorial figure[data-wide="true"]{grid-column:1/-1;margin-top:0}
+@media(max-width:700px){
+ .v20-chapter{grid-template-columns:1fr;gap:6px;padding-top:20px}.v20-chapter small{text-align:left}
+ .v20-art-index{gap:6px 15px}
+ .j-frames.v20-directed figure:nth-child(n){grid-column:1/-1;margin:0}
+ .j-frames.v20-theatre figure button{padding:6px}
+ .j-frames.v20-editorial figure[data-pattern="1"],.j-frames.v20-editorial figure[data-pattern="4"]{grid-column:3/-1}
+ .journey[data-art] .j-cover-title{bottom:19%}
+ .journey[data-art] .j-cover-title h1{font-size:clamp(42px,12vw,85px)}
+}
