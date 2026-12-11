@@ -41,3 +41,7 @@
  .journey[data-art] .j-cover-title{bottom:19%}
  .journey[data-art] .j-cover-title h1{font-size:clamp(42px,12vw,85px)}
 }
+
+/* Keep only the view-mode bar sticky; two stacked sticky controls intercepted clicks. */
+.journey .j-view-switch.v20-edit-switch{position:static;z-index:auto}
+.v20-chapter{scroll-margin-top:75px}
