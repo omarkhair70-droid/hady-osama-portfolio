@@ -1,0 +1,1648 @@
+{
+  "version": "V18.8",
+  "summary": {
+    "source_entries": 182,
+    "source_frames": 3184,
+    "unique_binary": 3178,
+    "candidate_pairs_reviewed": 137,
+    "same_frame_pairs_accepted": 106,
+    "pairs_retained": 31,
+    "display_unique": 3075,
+    "display_aliases": 109,
+    "project_entries": 90,
+    "tiers": {
+      "featured": 15,
+      "selected": 37,
+      "archive": 34,
+      "source-only": 4
+    },
+    "selected_unique": 1628,
+    "gallery_unique": 2956,
+    "original_files_deleted": 0,
+    "identified_composites_excluded": 49
+  },
+  "projects": [
+    {
+      "id": "254028137",
+      "title": "Ceramica Platino",
+      "sourceIds": [
+        "254028137",
+        "Db1KcCnDODO",
+        "DbvzZpzDBTc",
+        "DbyOiXXDLij"
+      ],
+      "world": "Cinema / Campaigns",
+      "tier": "featured",
+      "hero": "behance\\254028137\\12-5ca84a254028137.6a789c6a762eb.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed shared sets and repeated compositions; frame dedup pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 54,
+      "galleryCount": 91,
+      "sourceFrameCount": 94
+    },
+    {
+      "id": "227711055",
+      "title": "Zero Gravity",
+      "sourceIds": [
+        "227711055",
+        "DK0BPyrM557",
+        "DK5V9A1sPb8",
+        "DKutG1cM_5_",
+        "DLDbehIMLjQ",
+        "DLKvhe5I3N0",
+        "DLQDzwEokXO"
+      ],
+      "world": "Cinema / Theatre / Fine Art",
+      "tier": "featured",
+      "hero": "behance\\227711055\\050-9553a0227711055.6845c0817e3c0.jpg",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 83,
+      "galleryCount": 175,
+      "sourceFrameCount": 176
+    },
+    {
+      "id": "237017487",
+      "title": "Miramar",
+      "sourceIds": [
+        "237017487",
+        "DP4Q4-BDNQu",
+        "DPoDNYRjA2f",
+        "DPkCU6zjCHs",
+        "DPjMkKTDHfO",
+        "DPwFn9gjD6b",
+        "DPtz5jVDHzD",
+        "DPtdZZmjMLL",
+        "DP1vzS4jCp2",
+        "DPqgImjjIVb"
+      ],
+      "world": "Cinema / Theatre",
+      "tier": "featured",
+      "hero": "behance\\237017487\\036-c2b355237017487.68f827c4939ed.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed same theatrical set and overlapping cast frames; keep title graphic as separate design asset",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 57,
+      "galleryCount": 99,
+      "sourceFrameCount": 101
+    },
+    {
+      "id": "Dd9bTggjN9z",
+      "title": "3ady Kan Kadab",
+      "sourceIds": [
+        "Dd9bTggjN9z",
+        "Dd9uisLjHjM",
+        "Dd_jtfojACK",
+        "Ddh0ZkKCvfm"
+      ],
+      "world": "Cinema / On Set",
+      "tier": "featured",
+      "hero": "hadygraphy\\Dd9bTggjN9z\\08.webp",
+      "grouping": "multi-post story",
+      "notes": "Roof, geometric stairwell and teal night car scenes; signature cinematic candidate.",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 36,
+      "galleryCount": 44,
+      "sourceFrameCount": 45
+    },
+    {
+      "id": "237506971",
+      "title": "Nagham Saleh — fashion",
+      "sourceIds": [
+        "237506971",
+        "DQMe-CnjVJW",
+        "DQRq13_jAh0",
+        "DQZdySyDX5x"
+      ],
+      "world": "Fashion / Editorial",
+      "tier": "featured",
+      "hero": "behance\\237506971\\006-c2489d237506971.6901fdcaeaba0.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed same outfits, sets and overlapping frames",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 27,
+      "galleryCount": 51,
+      "sourceFrameCount": 51
+    },
+    {
+      "id": "Dfm5ppZiHQi",
+      "title": "Wear Your Feelings — Arwa Elbasha",
+      "sourceIds": [
+        "Dfm5ppZiHQi",
+        "Dfz0eUOiFgo"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "featured",
+      "hero": "dedography\\Dfm5ppZiHQi\\06.webp",
+      "grouping": "multi-post story",
+      "notes": "Monochrome studio fashion, expressive silhouette and shadow, garment typography. Preserve credits.",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 12,
+      "galleryCount": 13,
+      "sourceFrameCount": 14
+    },
+    {
+      "id": "DdrgYezjOCT",
+      "title": "Arsenik × Amira Adeeb",
+      "sourceIds": [
+        "DdrgYezjOCT",
+        "DdrllFpjAk4",
+        "DdtaMRaDAo9"
+      ],
+      "world": "Cinema / On Set",
+      "tier": "featured",
+      "hero": "hadygraphy\\DdrgYezjOCT\\01.webp",
+      "grouping": "multi-post story",
+      "notes": "Two podiums, campaign graphics and opposing color-coded protagonists; use wide frame to establish the scene.",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 24,
+      "galleryCount": 49,
+      "sourceFrameCount": 49
+    },
+    {
+      "id": "215614703",
+      "title": "Creative Portrait Photography",
+      "sourceIds": [
+        "215614703"
+      ],
+      "world": "Fashion / Fine Art",
+      "tier": "featured",
+      "hero": "behance\\215614703\\003-80fc67215614703.676fccbfd7db3.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 13,
+      "sourceFrameCount": 13
+    },
+    {
+      "id": "215825331",
+      "title": "BLESS",
+      "sourceIds": [
+        "215825331",
+        "215724299",
+        "DZX315aDHWj",
+        "DEK1WJVs39V",
+        "DESgEVSsXLm",
+        "DEUuNdoMQgO"
+      ],
+      "world": "Cinema / Campaigns",
+      "tier": "featured",
+      "hero": "behance\\215825331\\005-de8888215825331.67750dd812b2c.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed both Behance chapters appear in same Instagram post",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 43,
+      "galleryCount": 63,
+      "sourceFrameCount": 71
+    },
+    {
+      "id": "220521607",
+      "title": "BTS Pasta Star",
+      "sourceIds": [
+        "220521607"
+      ],
+      "world": "Cinema / Campaigns",
+      "tier": "featured",
+      "hero": "behance\\220521607\\056-78e188220521607.67c4caa448b07.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 27,
+      "galleryCount": 75,
+      "sourceFrameCount": 75
+    },
+    {
+      "id": "215903985",
+      "title": "Red Bull Symphonic",
+      "sourceIds": [
+        "215903985",
+        "215902487",
+        "DZc8XJkDKJa",
+        "DEadtIbsB2r",
+        "DEc0OmSsvXi",
+        "DZdYyFiDElW"
+      ],
+      "world": "Cinema / Artists",
+      "tier": "featured",
+      "hero": "hadygraphy\\DZdYyFiDElW\\04.webp",
+      "grouping": "visually linked",
+      "notes": "visually confirmed shared monochrome production",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 42,
+      "galleryCount": 70,
+      "sourceFrameCount": 90
+    },
+    {
+      "id": "241318113",
+      "title": "LG",
+      "sourceIds": [
+        "241318113",
+        "DZiO5vZjI6m",
+        "DS0RAk9DFgL",
+        "DSvCNcGDJfN",
+        "DSx_wmWjKiX",
+        "DZf6iutDAVu"
+      ],
+      "world": "Cinema / Campaigns",
+      "tier": "featured",
+      "hero": "behance\\241318113\\002-4c35c1241318113.69545094198fb.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 72,
+      "galleryCount": 136,
+      "sourceFrameCount": 161
+    },
+    {
+      "id": "254411453",
+      "title": "NFSA",
+      "sourceIds": [
+        "254411453",
+        "Db_AzWmjDkW",
+        "DcBn_AWjLWX",
+        "DcEJlT2jDQL"
+      ],
+      "world": "Cinema / Campaigns",
+      "tier": "featured",
+      "hero": "behance\\254411453\\028-0c6358254411453.6a8326c63f469.jpg",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 41,
+      "galleryCount": 63,
+      "sourceFrameCount": 86
+    },
+    {
+      "id": "242421247",
+      "title": "BTS Clip (Kol Sana)",
+      "sourceIds": [
+        "242421247"
+      ],
+      "world": "Cinema / Artists",
+      "tier": "featured",
+      "hero": "behance\\242421247\\024-712d0e242421247.696d06bfa7c52.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 23,
+      "galleryCount": 81,
+      "sourceFrameCount": 81
+    },
+    {
+      "id": "DdjkKAmjQhS",
+      "title": "Sawsan Badr — fashion portrait",
+      "sourceIds": [
+        "DdjkKAmjQhS"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "featured",
+      "hero": "hadygraphy\\DdjkKAmjQhS\\08.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 9,
+      "galleryCount": 14,
+      "sourceFrameCount": 14
+    },
+    {
+      "id": "215663967",
+      "title": "AK Local Brand",
+      "sourceIds": [
+        "215663967"
+      ],
+      "world": "Fashion / Campaigns",
+      "tier": "selected",
+      "hero": "behance\\215663967\\006-edccd3215663967.6771234280a36.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 11,
+      "sourceFrameCount": 11
+    },
+    {
+      "id": "DFvhbMlioaG",
+      "title": "Abdelhamid GBR — reading portrait",
+      "sourceIds": [
+        "DFvhbMlioaG"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "selected",
+      "hero": "hadygraphy\\DFvhbMlioaG\\01.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 2,
+      "galleryCount": 2,
+      "sourceFrameCount": 2
+    },
+    {
+      "id": "DZaarE8jMkC",
+      "title": "Al Bezzawy — portrait",
+      "sourceIds": [
+        "DZaarE8jMkC"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "selected",
+      "hero": "hadygraphy\\DZaarE8jMkC\\02.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 3,
+      "galleryCount": 3,
+      "sourceFrameCount": 3
+    },
+    {
+      "id": "231565935",
+      "title": "Al Hassan Adel & Shendy",
+      "sourceIds": [
+        "231565935",
+        "DgtCSHeCBNy",
+        "DgxwWfZCLnt",
+        "DgnrpAFCGV3",
+        "DL0BoHjo5xs",
+        "DMGU3UpMkuj",
+        "DMLGDNAIUt8"
+      ],
+      "world": "Artists / Editorial",
+      "tier": "selected",
+      "hero": "behance\\231565935\\003-c6c911231565935.688b5ce01a0f9.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed same studio session and compositions",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 34,
+      "galleryCount": 42,
+      "sourceFrameCount": 52
+    },
+    {
+      "id": "227950045",
+      "title": "Billiards editorial",
+      "sourceIds": [
+        "227950045",
+        "DffJG1UipS2"
+      ],
+      "world": "Fashion / Editorial",
+      "tier": "selected",
+      "hero": "behance\\227950045\\001-6b1561227950045.6849e172609ca.jpg",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 21,
+      "galleryCount": 40,
+      "sourceFrameCount": 40
+    },
+    {
+      "id": "215719507",
+      "title": "Breadfast",
+      "sourceIds": [
+        "215719507",
+        "215715731",
+        "DZDUEWHDIcT",
+        "DDmmHvRMPTn",
+        "DDpiNjKsX2n",
+        "DDuZbfEMd9u",
+        "DDzjD0GswwK"
+      ],
+      "world": "Cinema / Campaigns",
+      "tier": "selected",
+      "hero": "behance\\215719507\\015-fd729b215719507.67727048b576e.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed both chapters appear in same Instagram post",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 58,
+      "galleryCount": 89,
+      "sourceFrameCount": 104
+    },
+    {
+      "id": "215892921",
+      "title": "Cadbury",
+      "sourceIds": [
+        "215892921",
+        "215891893",
+        "DD2R7AOsGvj",
+        "DD91Lcts7e8",
+        "DEFoGtQsWwj",
+        "DZFmiv1DO2E"
+      ],
+      "world": "Cinema / Campaigns",
+      "tier": "selected",
+      "hero": "hadygraphy\\DZFmiv1DO2E\\19.webp",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 52,
+      "galleryCount": 73,
+      "sourceFrameCount": 86
+    },
+    {
+      "id": "242312225",
+      "title": "Concert Mr1",
+      "sourceIds": [
+        "242312225",
+        "Dffgt1qjE2F"
+      ],
+      "world": "Artists / Live",
+      "tier": "selected",
+      "hero": "behance\\242312225\\042-3ebf49242312225.696a3c52f0552.jpg",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 31,
+      "galleryCount": 65,
+      "sourceFrameCount": 67
+    },
+    {
+      "id": "DTs68-uDACX",
+      "title": "Drama — workshop and street",
+      "sourceIds": [
+        "DTs68-uDACX"
+      ],
+      "world": "Cinema / On Set",
+      "tier": "selected",
+      "hero": "hadygraphy\\DTs68-uDACX\\01.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 5,
+      "galleryCount": 5,
+      "sourceFrameCount": 5
+    },
+    {
+      "id": "DZAthILDI3u",
+      "title": "Drama — workshop and street",
+      "sourceIds": [
+        "DZAthILDI3u"
+      ],
+      "world": "Cinema / On Set",
+      "tier": "selected",
+      "hero": "hadygraphy\\DZAthILDI3u\\05.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 14,
+      "galleryCount": 19,
+      "sourceFrameCount": 19
+    },
+    {
+      "id": "DaDwYvkjHnV",
+      "title": "Ehna El Abtal",
+      "sourceIds": [
+        "DaDwYvkjHnV",
+        "DaLrFLMjIQG"
+      ],
+      "world": "Artists / Culture",
+      "tier": "selected",
+      "hero": "hadygraphy\\DaDwYvkjHnV\\04.webp",
+      "grouping": "multi-post story",
+      "notes": "Football fan narrative; bus, group and field scenes.",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 16,
+      "galleryCount": 22,
+      "sourceFrameCount": 24
+    },
+    {
+      "id": "240517587",
+      "title": "Eyad Elmoogy",
+      "sourceIds": [
+        "240517587",
+        "DSFpvy4DFIA"
+      ],
+      "world": "Cinema / Theatre",
+      "tier": "selected",
+      "hero": "behance\\240517587\\009-648240240517587.6940635f4ab86.jpg",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 19,
+      "galleryCount": 29,
+      "sourceFrameCount": 29
+    },
+    {
+      "id": "DblR55ODD81",
+      "title": "Food campaign — family and crew",
+      "sourceIds": [
+        "DblR55ODD81"
+      ],
+      "world": "Cinema / On Set",
+      "tier": "selected",
+      "hero": "hadygraphy\\DblR55ODD81\\08.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 14,
+      "galleryCount": 16,
+      "sourceFrameCount": 16
+    },
+    {
+      "id": "215910335",
+      "title": "Haier",
+      "sourceIds": [
+        "215910335",
+        "215908093",
+        "DZSZ7iMjLb3",
+        "DZS3_-ZDDqy",
+        "DEnG0LmMVr6",
+        "DEsM4Rusx0p",
+        "DExY9QUMJQ7",
+        "DZTKJrPDL09"
+      ],
+      "world": "Campaigns / Artists",
+      "tier": "selected",
+      "hero": "behance\\215910335\\025-76b748215910335.6776c80b14132.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed shared production context; retain cast and crew chapters",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 60,
+      "galleryCount": 102,
+      "sourceFrameCount": 125
+    },
+    {
+      "id": "248721715",
+      "title": "Karim Osama",
+      "sourceIds": [
+        "248721715",
+        "DfS2JMJDNid"
+      ],
+      "world": "Artists / Live",
+      "tier": "selected",
+      "hero": "behance\\248721715\\003-39d294248721715.69f8779bbbf90.jpg",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 29,
+      "galleryCount": 59,
+      "sourceFrameCount": 59
+    },
+    {
+      "id": "DRiDyKODEiG",
+      "title": "Khaled — theatre",
+      "sourceIds": [
+        "DRiDyKODEiG"
+      ],
+      "world": "Cinema / On Set",
+      "tier": "selected",
+      "hero": "hadygraphy\\DRiDyKODEiG\\06.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 14,
+      "sourceFrameCount": 14
+    },
+    {
+      "id": "248722801",
+      "title": "Marwan Pablo",
+      "sourceIds": [
+        "248722801",
+        "DfaMih6oLaY",
+        "DfdD7XODDh0"
+      ],
+      "world": "Artists / Culture",
+      "tier": "selected",
+      "hero": "behance\\248722801\\006-863e4f248722801.69f87c236fb8d.jpg",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 37,
+      "galleryCount": 91,
+      "sourceFrameCount": 97
+    },
+    {
+      "id": "235896637",
+      "title": "Mr1",
+      "sourceIds": [
+        "235896637",
+        "DcCH0uVjE9N"
+      ],
+      "world": "Artists / Live",
+      "tier": "selected",
+      "hero": "behance\\235896637\\002-0cd2da235896637.68e082a3e2dbb.jpg",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 35,
+      "galleryCount": 76,
+      "sourceFrameCount": 78
+    },
+    {
+      "id": "DYfWhAqjHIK",
+      "title": "Music session — teal and amber",
+      "sourceIds": [
+        "DYfWhAqjHIK"
+      ],
+      "world": "Artists / Culture",
+      "tier": "selected",
+      "hero": "hadygraphy\\DYfWhAqjHIK\\04.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 13,
+      "galleryCount": 20,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "DYVSmx2DOY3",
+      "title": "Music session — teal and amber",
+      "sourceIds": [
+        "DYVSmx2DOY3"
+      ],
+      "world": "Artists / Culture",
+      "tier": "selected",
+      "hero": "hadygraphy\\DYVSmx2DOY3\\01.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 11,
+      "galleryCount": 14,
+      "sourceFrameCount": 14
+    },
+    {
+      "id": "237016927",
+      "title": "Nashwa Ali Fine Art",
+      "sourceIds": [
+        "237016927",
+        "DOv48mwivkS",
+        "DOyKKm2Cql4",
+        "DPJAsmsCoT0"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "selected",
+      "hero": "behance\\237016927\\022-dc7e57237016927.68f82302c2e2f.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed same shoot and overlapping frames",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 34,
+      "galleryCount": 75,
+      "sourceFrameCount": 76
+    },
+    {
+      "id": "DYXlSY8jIzy",
+      "title": "Norhan Youssef — music session",
+      "sourceIds": [
+        "DYXlSY8jIzy"
+      ],
+      "world": "Artists / Culture",
+      "tier": "selected",
+      "hero": "hadygraphy\\DYXlSY8jIzy\\05.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 11,
+      "galleryCount": 13,
+      "sourceFrameCount": 13
+    },
+    {
+      "id": "215619279",
+      "title": "Portrait Photography",
+      "sourceIds": [
+        "215619279"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "selected",
+      "hero": "behance\\215619279\\004-7daff4215619279.676fe23794f33.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 8,
+      "galleryCount": 9,
+      "sourceFrameCount": 9
+    },
+    {
+      "id": "219758821",
+      "title": "Red Bull Dance Your Style",
+      "sourceIds": [
+        "219758821",
+        "DbbSV_cjIRG"
+      ],
+      "world": "Culture / Campaigns",
+      "tier": "selected",
+      "hero": "behance\\219758821\\009-d5c031219758821.67b734cb20c35.jpg",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 26,
+      "galleryCount": 47,
+      "sourceFrameCount": 58
+    },
+    {
+      "id": "DekAK5siMFF",
+      "title": "Samar Gaber — event portrait",
+      "sourceIds": [
+        "DekAK5siMFF"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "selected",
+      "hero": "hadygphy\\DekAK5siMFF\\03.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 5,
+      "galleryCount": 6,
+      "sourceFrameCount": 6
+    },
+    {
+      "id": "DeiFlRRiPOc",
+      "title": "Sarah El Seoudi — fashion",
+      "sourceIds": [
+        "DeiFlRRiPOc"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "selected",
+      "hero": "hadygphy\\DeiFlRRiPOc\\03.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 3,
+      "galleryCount": 4,
+      "sourceFrameCount": 4
+    },
+    {
+      "id": "238169639",
+      "title": "Shehab & Massar Egbari",
+      "sourceIds": [
+        "238169639",
+        "DcbsdV6jIwn",
+        "DcJRi6_DOmY",
+        "DcL4a0VDOcA",
+        "DcMXRf9DLCT",
+        "DcZCptZjAst"
+      ],
+      "world": "Artists / Live",
+      "tier": "selected",
+      "hero": "behance\\238169639\\001-1db9fb238169639.690f48b11a047.jpg",
+      "grouping": "visually linked",
+      "notes": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 73,
+      "galleryCount": 206,
+      "sourceFrameCount": 226
+    },
+    {
+      "id": "DeZcME-DOR0",
+      "title": "Starlight in Pyramids",
+      "sourceIds": [
+        "DeZcME-DOR0"
+      ],
+      "world": "Artists / Culture",
+      "tier": "selected",
+      "hero": "hadygphy\\DeZcME-DOR0\\01.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 11,
+      "galleryCount": 20,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "225011839",
+      "title": "Studio fashion",
+      "sourceIds": [
+        "225011839",
+        "DfhuQMZCoSc"
+      ],
+      "world": "Fashion / Editorial",
+      "tier": "selected",
+      "hero": "behance\\225011839\\035-03b206225011839.681570ca5914c.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed same frames",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 24,
+      "galleryCount": 45,
+      "sourceFrameCount": 45
+    },
+    {
+      "id": "Dc9Kk0NDBBQ",
+      "title": "Studio interview — neutral wardrobe",
+      "sourceIds": [
+        "Dc9Kk0NDBBQ"
+      ],
+      "world": "Artists / Culture",
+      "tier": "selected",
+      "hero": "hadygraphy\\Dc9Kk0NDBBQ\\03.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 3,
+      "galleryCount": 5,
+      "sourceFrameCount": 5
+    },
+    {
+      "id": "Dc_-P06DFC7",
+      "title": "Studio interview — neutral wardrobe",
+      "sourceIds": [
+        "Dc_-P06DFC7"
+      ],
+      "world": "Artists / Culture",
+      "tier": "selected",
+      "hero": "hadygraphy\\Dc_-P06DFC7\\02.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 3,
+      "galleryCount": 3,
+      "sourceFrameCount": 3
+    },
+    {
+      "id": "Dc62gbVjAW1",
+      "title": "Studio interview — red wardrobe",
+      "sourceIds": [
+        "Dc62gbVjAW1"
+      ],
+      "world": "Artists / Culture",
+      "tier": "selected",
+      "hero": "hadygraphy\\Dc62gbVjAW1\\01.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 2,
+      "galleryCount": 4,
+      "sourceFrameCount": 4
+    },
+    {
+      "id": "223181407",
+      "title": "Studio portrait",
+      "sourceIds": [
+        "223181407",
+        "DgVBARMCmx7",
+        "DgaVxGqiJNy",
+        "DfcXFUOik0W"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "selected",
+      "hero": "behance\\223181407\\012-8873b1223181407.67f496fbef342.jpg",
+      "grouping": "visually linked",
+      "notes": "visually confirmed same frames",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 27,
+      "galleryCount": 46,
+      "sourceFrameCount": 46
+    },
+    {
+      "id": "DgfU1xfCJpQ",
+      "title": "Studio portrait — December",
+      "sourceIds": [
+        "DgfU1xfCJpQ"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "selected",
+      "hero": "dedography\\DgfU1xfCJpQ\\02.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 5,
+      "galleryCount": 5,
+      "sourceFrameCount": 5
+    },
+    {
+      "id": "DLm9etfMv6f",
+      "title": "Theatre — bedroom set",
+      "sourceIds": [
+        "DLm9etfMv6f"
+      ],
+      "world": "Cinema / On Set",
+      "tier": "selected",
+      "hero": "hadygraphy\\DLm9etfMv6f\\06.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 4,
+      "galleryCount": 6,
+      "sourceFrameCount": 6
+    },
+    {
+      "id": "DRmQ7BcDKdV",
+      "title": "Theatre — cast performance",
+      "sourceIds": [
+        "DRmQ7BcDKdV"
+      ],
+      "world": "Cinema / On Set",
+      "tier": "selected",
+      "hero": "hadygraphy\\DRmQ7BcDKdV\\04.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 10,
+      "galleryCount": 17,
+      "sourceFrameCount": 17
+    },
+    {
+      "id": "DRseUcGjEUj",
+      "title": "Theatre — monochrome",
+      "sourceIds": [
+        "DRseUcGjEUj"
+      ],
+      "world": "Cinema / On Set",
+      "tier": "selected",
+      "hero": "hadygraphy\\DRseUcGjEUj\\03.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 5,
+      "galleryCount": 7,
+      "sourceFrameCount": 7
+    },
+    {
+      "id": "DV1RzDhDBiU",
+      "title": "Ahmed Magdy — food security event",
+      "sourceIds": [
+        "DV1RzDhDBiU"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygraphy\\DV1RzDhDBiU\\02.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 7,
+      "galleryCount": 10,
+      "sourceFrameCount": 10
+    },
+    {
+      "id": "DdpBFunDBO5",
+      "title": "Beach club — DJs",
+      "sourceIds": [
+        "DdpBFunDBO5"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DdpBFunDBO5\\04.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 18,
+      "sourceFrameCount": 19
+    },
+    {
+      "id": "Dd9Yjq6jCyd",
+      "title": "Curiosity — painting event",
+      "sourceIds": [
+        "Dd9Yjq6jCyd"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\Dd9Yjq6jCyd\\07.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 20,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "Dc6bMZMjEY3",
+      "title": "DJ — night portrait",
+      "sourceIds": [
+        "Dc6bMZMjEY3"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "archive",
+      "hero": "hadygphy\\Dc6bMZMjEY3\\05.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 7,
+      "galleryCount": 9,
+      "sourceFrameCount": 9
+    },
+    {
+      "id": "Dfh4b3FjJc4",
+      "title": "Disco Misr — Glow Run",
+      "sourceIds": [
+        "Dfh4b3FjJc4"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\Dfh4b3FjJc4\\14.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 14,
+      "sourceFrameCount": 14
+    },
+    {
+      "id": "DbqbYQODErG",
+      "title": "Disco Misr — Sass",
+      "sourceIds": [
+        "DbqbYQODErG"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DbqbYQODErG\\16.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 8,
+      "galleryCount": 20,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "DceA-tODNhk",
+      "title": "Disco Misr — live",
+      "sourceIds": [
+        "DceA-tODNhk"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DceA-tODNhk\\10.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 17,
+      "sourceFrameCount": 17
+    },
+    {
+      "id": "DePbeWhDIBj",
+      "title": "Hanimex — event",
+      "sourceIds": [
+        "DePbeWhDIBj"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DePbeWhDIBj\\12.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 12,
+      "galleryCount": 19,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "DV12ilNDNjz",
+      "title": "Heidy Karam — event",
+      "sourceIds": [
+        "DV12ilNDNjz"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygraphy\\DV12ilNDNjz\\03.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 7,
+      "galleryCount": 9,
+      "sourceFrameCount": 9
+    },
+    {
+      "id": "242312907",
+      "title": "International Show",
+      "sourceIds": [
+        "242312907"
+      ],
+      "world": "Artists / Performance",
+      "tier": "archive",
+      "hero": "behance\\242312907\\013-64df27242312907.696a3f575d4a2.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 11,
+      "galleryCount": 24,
+      "sourceFrameCount": 24
+    },
+    {
+      "id": "DbjF0lSDHbv",
+      "title": "Kokomo — hospitality",
+      "sourceIds": [
+        "DbjF0lSDHbv"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DbjF0lSDHbv\\06.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 8,
+      "galleryCount": 17,
+      "sourceFrameCount": 18
+    },
+    {
+      "id": "Dcq65BQDJeJ",
+      "title": "Live music",
+      "sourceIds": [
+        "Dcq65BQDJeJ"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\Dcq65BQDJeJ\\09.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 8,
+      "galleryCount": 15,
+      "sourceFrameCount": 15
+    },
+    {
+      "id": "Db_nzCGDHBk",
+      "title": "Mahmoud El Leithy — live",
+      "sourceIds": [
+        "Db_nzCGDHBk"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\Db_nzCGDHBk\\08.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 9,
+      "galleryCount": 18,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "Dc9Lc1tjDw6",
+      "title": "Minds of Lust — live",
+      "sourceIds": [
+        "Dc9Lc1tjDw6"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\Dc9Lc1tjDw6\\11.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 9,
+      "galleryCount": 20,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "Dd4MeExDBwF",
+      "title": "Nightlife — venue",
+      "sourceIds": [
+        "Dd4MeExDBwF"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\Dd4MeExDBwF\\13.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 9,
+      "galleryCount": 20,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "DT1HZKODPjr",
+      "title": "Production gathering — archive",
+      "sourceIds": [
+        "DT1HZKODPjr"
+      ],
+      "world": "Cinema / On Set",
+      "tier": "archive",
+      "hero": "hadygraphy\\DT1HZKODPjr\\04.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "working title; verify against source credit",
+      "selectedCount": 9,
+      "galleryCount": 13,
+      "sourceFrameCount": 14
+    },
+    {
+      "id": "DecuFYXDIxH",
+      "title": "Pyramids event — guest portraits",
+      "sourceIds": [
+        "DecuFYXDIxH"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "archive",
+      "hero": "hadygphy\\DecuFYXDIxH\\01.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 7,
+      "galleryCount": 13,
+      "sourceFrameCount": 13
+    },
+    {
+      "id": "Dde3qibjKEw",
+      "title": "Rahma Lady Sax — Wanas",
+      "sourceIds": [
+        "Dde3qibjKEw"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\Dde3qibjKEw\\12.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 19,
+      "sourceFrameCount": 19
+    },
+    {
+      "id": "DdCJkrMjJV3",
+      "title": "Red Flag — premiere",
+      "sourceIds": [
+        "DdCJkrMjJV3",
+        "DdB58PijLRv",
+        "DdBlrnBDHnq"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygraphy\\DdCJkrMjJV3\\01.webp",
+      "grouping": "multi-post story",
+      "notes": "Secondary event portfolio: cast, individual red-carpet portraits and groups. Preserve as premiere documentation, not film-unit stills.",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 28,
+      "galleryCount": 52,
+      "sourceFrameCount": 52
+    },
+    {
+      "id": "DcErGaAjPsy",
+      "title": "Reda El Bahrawy — live",
+      "sourceIds": [
+        "DcErGaAjPsy"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DcErGaAjPsy\\16.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 9,
+      "galleryCount": 15,
+      "sourceFrameCount": 17
+    },
+    {
+      "id": "DclrieGDJlS",
+      "title": "Techera — live",
+      "sourceIds": [
+        "DclrieGDJlS"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DclrieGDJlS\\05.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 6,
+      "galleryCount": 8,
+      "sourceFrameCount": 8
+    },
+    {
+      "id": "DdAEnKHjG9M",
+      "title": "Teseenaty Band",
+      "sourceIds": [
+        "DdAEnKHjG9M"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DdAEnKHjG9M\\01.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 18,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "DcmMam6jA9E",
+      "title": "Teseenaty Band — Essam Karika",
+      "sourceIds": [
+        "DcmMam6jA9E"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DcmMam6jA9E\\03.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 9,
+      "galleryCount": 19,
+      "sourceFrameCount": 19
+    },
+    {
+      "id": "Dgfv_TbEaQY",
+      "title": "The Brasserie — DJs",
+      "sourceIds": [
+        "Dgfv_TbEaQY"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\Dgfv_TbEaQY\\03.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 7,
+      "galleryCount": 10,
+      "sourceFrameCount": 10
+    },
+    {
+      "id": "Dgx234MgBiK",
+      "title": "The Brasserie — DJs",
+      "sourceIds": [
+        "Dgx234MgBiK"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\Dgx234MgBiK\\11.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 11,
+      "galleryCount": 14,
+      "sourceFrameCount": 14
+    },
+    {
+      "id": "DehqOsOjIeK",
+      "title": "Vodafone Business — awards",
+      "sourceIds": [
+        "DehqOsOjIeK"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DehqOsOjIeK\\17.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 12,
+      "galleryCount": 15,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "DdZNtwpDLEC",
+      "title": "Wanas — lifestyle",
+      "sourceIds": [
+        "DdZNtwpDLEC"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DdZNtwpDLEC\\01.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 6,
+      "galleryCount": 6,
+      "sourceFrameCount": 9
+    },
+    {
+      "id": "DdUancnDI42",
+      "title": "Yara Tarek — Wanas",
+      "sourceIds": [
+        "DdUancnDI42"
+      ],
+      "world": "Artists / Culture",
+      "tier": "archive",
+      "hero": "hadygphy\\DdUancnDI42\\07.webp",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 19,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "215663077",
+      "title": "Commercial Photography",
+      "sourceIds": [
+        "215663077"
+      ],
+      "world": "Commercial / Food",
+      "tier": "archive",
+      "hero": "behance\\215663077\\002-1618c5215663077.67711cf06c457.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 6,
+      "galleryCount": 6,
+      "sourceFrameCount": 6
+    },
+    {
+      "id": "215623323",
+      "title": "Commercial Photography II",
+      "sourceIds": [
+        "215623323"
+      ],
+      "world": "Commercial / Food",
+      "tier": "archive",
+      "hero": "behance\\215623323\\001-756de9215623323.676ff5f3d1c9a.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 12,
+      "sourceFrameCount": 12
+    },
+    {
+      "id": "248720987",
+      "title": "Everest & Essam Elhadary",
+      "sourceIds": [
+        "248720987"
+      ],
+      "world": "Commercial / Events",
+      "tier": "archive",
+      "hero": "behance\\248720987\\001-f2e2a5248720987.69f8749064fc8.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 11,
+      "galleryCount": 20,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "215662047",
+      "title": "Food Photography",
+      "sourceIds": [
+        "215662047"
+      ],
+      "world": "Commercial / Food",
+      "tier": "archive",
+      "hero": "behance\\215662047\\001-2e0e26215662047.677116916c05d.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 7,
+      "galleryCount": 7,
+      "sourceFrameCount": 7
+    },
+    {
+      "id": "DfNQYhnDHim",
+      "title": "Halloween — event portraits",
+      "sourceIds": [
+        "DfNQYhnDHim"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "archive",
+      "hero": "hadygphy\\DfNQYhnDHim\\16.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 10,
+      "galleryCount": 16,
+      "sourceFrameCount": 16
+    },
+    {
+      "id": "225218147",
+      "title": "Workshop Bboy & Zooba",
+      "sourceIds": [
+        "225218147"
+      ],
+      "world": "Culture / Documentary",
+      "tier": "archive",
+      "hero": "behance\\225218147\\066-632278225218147.68199bf6df47b.jpg",
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 27,
+      "galleryCount": 77,
+      "sourceFrameCount": 77
+    },
+    {
+      "id": "DS7focgjKTV",
+      "title": "Best of 2025 — compilation",
+      "sourceIds": [
+        "DS7focgjKTV"
+      ],
+      "world": "Artists / Culture",
+      "tier": "source-only",
+      "hero": null,
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 0,
+      "galleryCount": 0,
+      "sourceFrameCount": 20
+    },
+    {
+      "id": "Dde4nGrsvm2",
+      "title": "Sawsan Badr — video only",
+      "sourceIds": [
+        "Dde4nGrsvm2"
+      ],
+      "world": "Artists / Culture",
+      "tier": "source-only",
+      "hero": null,
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 0,
+      "galleryCount": 0,
+      "sourceFrameCount": 0
+    },
+    {
+      "id": "DeSlEHNMb98",
+      "title": "Starlight in Pyramids — video only",
+      "sourceIds": [
+        "DeSlEHNMb98"
+      ],
+      "world": "Artists / Culture",
+      "tier": "source-only",
+      "hero": null,
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 0,
+      "galleryCount": 0,
+      "sourceFrameCount": 0
+    },
+    {
+      "id": "DfkKcavomxN",
+      "title": "Wear Your Feelings — video only",
+      "sourceIds": [
+        "DfkKcavomxN"
+      ],
+      "world": "Fashion / Portrait",
+      "tier": "source-only",
+      "hero": null,
+      "grouping": "single",
+      "notes": "",
+      "publicationStatus": "pending permission and credit verification",
+      "titleStatus": "source or editorial title; credit review pending",
+      "selectedCount": 0,
+      "galleryCount": 0,
+      "sourceFrameCount": 0
+    }
+  ]
+}

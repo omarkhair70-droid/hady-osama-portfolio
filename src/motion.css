@@ -1,0 +1,48 @@
+
+/* V15: one motion language, with opt-in GPU treatment and DOM fallbacks. */
+.j-menu{visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path .72s cubic-bezier(.77,0,.18,1),visibility 0s .72s;display:flex;justify-content:center;padding:85px 7vw 45px;background:#181b19;overflow-y:auto}
+.j-menu[data-open=true]{visibility:visible;pointer-events:auto;clip-path:inset(0);transition:clip-path .8s cubic-bezier(.77,0,.18,1),visibility 0s}
+.journey:has(.j-menu) .j-header{position:absolute;color:var(--j-fg)}
+.journey[data-page="project"] .j-header,.journey[data-page="edit"] .j-header,.journey[data-page="world"][data-realm="on-set"] .j-header,.journey[data-page="world"][data-realm="live"] .j-header{color:#f3eee9}
+.journey[data-page="world"][data-realm="lifestyle"] .j-header{color:#272b23}
+.journey:has(.j-menu[data-open=true]) .j-header{position:fixed;color:#f3eee9}
+.m-menu-content{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:8vw;align-items:center;width:100%;margin:auto 0}
+.m-menu-list>span,.m-menu-footer,.m-menu-preview>span{font:10px var(--mono);letter-spacing:.09em;color:#b5b7aa}
+.m-menu-list>button{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;text-align:left;width:100%;border-bottom:1px solid #ffffff30;padding:9px 0;overflow:hidden}
+.m-menu-list>button>span{font:500 clamp(45px,7vw,106px)/.9 var(--serif);letter-spacing:-.06em;transform:translateY(120%);opacity:0;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .35s;color:#b2b4a9}
+.j-menu[data-open=true] .m-menu-list>button>span{transform:translateY(0);opacity:1;transition-delay:calc(.12s + var(--order)*.075s)}
+.m-menu-list>button.m-current>span,.m-menu-list>button:focus-visible>span{color:#f3eee9}
+.m-menu-list>button svg{opacity:.35;transform:translate(-5px,5px);transition:transform .35s,opacity .35s}
+.m-menu-list>button.m-current svg{opacity:1;transform:translate(0)}
+.m-menu-list>button small{font:10px var(--mono);color:#999c90}
+.m-menu-list>button.j-theme{display:flex;justify-content:flex-end;padding:12px 0;border:0;font:11px var(--mono)}
+.m-menu-preview{opacity:0;transform:translateY(35px) scale(.96);transition:opacity .45s,transform .85s cubic-bezier(.22,1,.36,1)}
+.j-menu[data-open=true] .m-menu-preview{opacity:1;transform:none;transition-delay:.25s}
+.m-menu-picture{position:relative;width:100%;aspect-ratio:4/5;max-height:49svh;overflow:hidden;background:#0c0e0d}
+.m-menu-picture>img{width:100%;height:100%;object-fit:cover;animation:m-image .55s ease both}
+.motion-lens{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.m-menu-preview>span{display:block;margin-top:14px}
+.m-menu-preview p{font:500 clamp(20px,2.6vw,38px)/1 var(--serif);margin:7px 0 0;color:#eee9dc}
+.m-menu-footer{display:flex;justify-content:space-between;border-top:1px solid #ffffff25;padding-top:14px;margin-top:22px;font-size:8px}
+@keyframes m-image{from{opacity:.2;scale:1.045}to{opacity:1;scale:1}}
+.j-orbit .j-realm.r0 img,.ls-live-shot.shot-1 img,.sig-photo img{translate:calc(var(--mx,0)*-8px) calc(var(--my,0)*-6px);scale:1.035;transition:scale .35s}
+.sig-photo img.sig-full{scale:1;translate:none}
+.j-work-image img,.j-collage img,.j-next-cover img{translate:calc(var(--mx,0)*-5px) calc(var(--my,0)*-5px)}
+.j-work:hover img{transform:scale(1.07)}
+.ls-life-spread .ls-life-main img{translate:calc(var(--mx,0)*-3px) calc(var(--my,0)*-3px)}
+.j-menu-trigger svg{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.j-menu-trigger[aria-expanded=true] svg{transform:rotate(90deg)}
+@media(max-width:700px){.j-menu{padding:78px 6vw 24px;justify-content:flex-start}.m-menu-content{grid-template-columns:1fr;gap:22px;margin:0}.m-menu-list>button{padding:10px 0;grid-template-columns:22px 1fr auto;gap:8px}.m-menu-list>button>span{font-size:clamp(38px,10vw,63px)}.m-menu-preview{display:grid;grid-template-columns:100px 1fr;gap:8px 14px;align-items:center}.m-menu-picture{grid-row:span 2;aspect-ratio:4/3}.m-menu-preview>span{margin:0;align-self:end}.m-menu-preview p{margin:0;align-self:start;font-size:23px}.m-menu-footer{margin-top:20px;font-size:7px}.motion-lens{display:none}}
+@media(prefers-reduced-motion:reduce){.j-menu,.m-menu-list>button>span,.m-menu-preview,.j-menu-trigger svg{transition:none!important}.m-menu-picture>img{animation:none}.j-orbit img,.ls-live-shot img,.sig-photo img,.j-work-image img,.j-collage img,.j-next-cover img,.ls-life-main img{translate:none!important;scale:1!important}}
+
+/* Keep the full menu composition inside short viewports, without negative flex overflow. */
+.j-menu{justify-content:flex-start}
+.m-menu-content{flex-shrink:0}
+.m-menu-footer{flex-shrink:0}
+@media(min-width:701px) and (max-height:780px){
+ .j-menu{padding:75px 7vw 24px}
+ .m-menu-list>button{padding:7px 0}
+ .m-menu-list>button>span{font-size:clamp(40px, min(6.3vw,10vh),83px)}
+ .m-menu-list>button.j-theme{padding:9px 0}
+ .m-menu-footer{margin-top:14px;padding-top:10px}
+}

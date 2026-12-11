@@ -1,0 +1,4023 @@
+{
+  "version": "V18.7",
+  "status": "All recovered still-image contact sheets reviewed; 3 video-only sources contain no still frames. Final frame-level duplicate adjudication and publication rights pending.",
+  "policy": {
+    "preserveOriginals": true,
+    "fullProjectGallery": true,
+    "selectedSequence": "editorial lead sequence, not deletion list",
+    "nearDuplicates": "manual review pending",
+    "excludeFromPriority": [
+      "Hanady Ali — In my ANGELIC ERA"
+    ],
+    "pendingOriginals": [
+      "Abdelhamid GBR — THE FINAL CHAPTER"
+    ],
+    "copyright": "verify photographer and contributor permissions before public release"
+  },
+  "projects": [
+    {
+      "id": "254028137",
+      "title": "Ceramica Platino",
+      "world": "Cinema / Campaigns",
+      "count": 50,
+      "hero": 12,
+      "sequence": [
+        12,
+        4,
+        2,
+        9,
+        10,
+        13,
+        18,
+        19,
+        35,
+        20,
+        22,
+        28,
+        31,
+        33,
+        37,
+        41,
+        43,
+        44,
+        45,
+        47,
+        49,
+        50
+      ],
+      "chapters": [
+        "Water & stone — 1–19",
+        "Temple & movement — 20–43",
+        "Blue studio — 44–50"
+      ],
+      "direction": "Three distinct sets; wide compositions, water reflections, movement and visible production apparatus."
+    },
+    {
+      "id": "237017487",
+      "title": "Poster Miramar Theatrical",
+      "world": "Cinema / Theatre",
+      "count": 49,
+      "hero": 36,
+      "sequence": [
+        36,
+        1,
+        7,
+        9,
+        11,
+        16,
+        18,
+        20,
+        24,
+        26,
+        29,
+        32,
+        34,
+        38,
+        40,
+        41,
+        45,
+        46,
+        49
+      ],
+      "direction": "Recurring room, clock and chair; cast portraits as a theatrical ensemble. Preserve portrait ratios."
+    },
+    {
+      "id": "237506971",
+      "title": "Fashion Photography With Nagham Saleh",
+      "world": "Fashion / Editorial",
+      "count": 34,
+      "hero": 6,
+      "sequence": [
+        6,
+        1,
+        7,
+        9,
+        13,
+        17,
+        20,
+        23,
+        25,
+        26,
+        29,
+        32,
+        34
+      ],
+      "direction": "Red and patterned wardrobe; street, monochrome, greenery and teal interiors. Editorial pacing."
+    },
+    {
+      "id": "248722801",
+      "title": "Marwan Pablo",
+      "world": "Artists / Culture",
+      "count": 57,
+      "hero": 6,
+      "sequence": [
+        6,
+        2,
+        1,
+        8,
+        11,
+        14,
+        16,
+        20,
+        26,
+        27,
+        34,
+        37,
+        46,
+        50,
+        54,
+        57
+      ],
+      "direction": "Crowd-scale opening, red/blue lighting chapters, monochrome closing silhouette."
+    },
+    {
+      "id": "237016927",
+      "title": "Nashwa Ali Fine Art",
+      "world": "Fashion / Portrait",
+      "count": 61,
+      "hero": 22,
+      "sequence": [
+        22,
+        4,
+        1,
+        7,
+        11,
+        15,
+        19,
+        23,
+        27,
+        30,
+        35,
+        38,
+        42,
+        46,
+        52,
+        54,
+        56,
+        58,
+        60
+      ],
+      "direction": "Alternate monochrome intimacy and warm outdoor color; preserve gesture and framing variety."
+    },
+    {
+      "id": "241318113",
+      "title": "LG — Behind The Scenes",
+      "world": "Cinema / Campaigns",
+      "count": 76,
+      "hero": 2,
+      "sequence": [
+        2,
+        4,
+        8,
+        9,
+        15,
+        17,
+        21,
+        26,
+        27,
+        33,
+        37,
+        44,
+        46,
+        48,
+        52,
+        58,
+        63,
+        67,
+        69,
+        73,
+        74,
+        76
+      ],
+      "direction": "Red product set, warm staged scenes, cast and production crew; finish with dramatic colored light."
+    },
+    {
+      "id": "254411453",
+      "title": "NFSA BTS",
+      "world": "Cinema / Campaigns",
+      "count": 45,
+      "hero": 28,
+      "sequence": [
+        28,
+        1,
+        3,
+        6,
+        9,
+        11,
+        15,
+        18,
+        20,
+        21,
+        26,
+        27,
+        30,
+        32,
+        35,
+        39,
+        40,
+        45
+      ],
+      "direction": "Color-designed environments: lab, corridor, market, dining and turquoise grocery sets."
+    },
+    {
+      "id": "227950045",
+      "title": "Creative Photoshoot",
+      "world": "Fashion / Editorial",
+      "count": 27,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        10,
+        13,
+        16,
+        17,
+        18,
+        21,
+        25,
+        27
+      ],
+      "direction": "Pool-table geometry, green/red palette, low-key portraits and details."
+    },
+    {
+      "id": "215903985",
+      "title": "Backstage Ad Red Bull Symphonic — Marwan Pablo",
+      "world": "Cinema / Artists",
+      "count": 31,
+      "hero": 10,
+      "sequence": [
+        10,
+        1,
+        3,
+        5,
+        11,
+        13,
+        16,
+        17,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "direction": "Black-and-white nighttime arrival, wardrobe, architectural scale and quiet closing detail."
+    },
+    {
+      "id": "242421247",
+      "title": "BTS Clip (Kol Sana)",
+      "world": "Cinema / Artists",
+      "count": 81,
+      "hero": 24,
+      "sequence": [
+        24,
+        1,
+        4,
+        9,
+        13,
+        18,
+        20,
+        25,
+        28,
+        31,
+        33,
+        37,
+        39,
+        44,
+        48,
+        51,
+        54,
+        56,
+        64,
+        68,
+        73,
+        76,
+        79
+      ],
+      "direction": "Colorful music-video narrative from red domestic set through courtyard choreography, festive set, vintage car and stage. Retain emotional child/adult interaction without overusing similar portraits."
+    },
+    {
+      "id": "225011839",
+      "title": "Fashion Photography",
+      "world": "Fashion / Editorial",
+      "count": 38,
+      "hero": 35,
+      "sequence": [
+        35,
+        1,
+        2,
+        3,
+        7,
+        11,
+        15,
+        18,
+        19,
+        20,
+        24,
+        26,
+        28,
+        30,
+        33,
+        36,
+        37
+      ],
+      "direction": "Graphic studio streetwear; white-space silhouettes, sculptural black leather, saturated blue/red block."
+    },
+    {
+      "id": "223181407",
+      "title": "Portrait Photography",
+      "world": "Fashion / Portrait",
+      "count": 35,
+      "hero": 12,
+      "sequence": [
+        12,
+        4,
+        5,
+        9,
+        10,
+        13,
+        14,
+        17,
+        19,
+        20,
+        23,
+        25,
+        28,
+        30,
+        33,
+        35
+      ],
+      "direction": "Clean studio, playful gestures, cobalt wardrobe and monochrome portrait studies; secondary editorial feature."
+    },
+    {
+      "id": "215614703",
+      "title": "Creative Portrait Photography",
+      "world": "Fashion / Fine Art",
+      "count": 13,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "direction": "Optical distortion, glass, reflections and selective cyan/red accents. Priority experimental portrait project; pair color and monochrome without cropping faces."
+    },
+    {
+      "id": "215910335",
+      "title": "Haier Home Appliances — Ahmed Khaled Saleh & Hanady Mehanna",
+      "world": "Campaigns / Artists",
+      "count": 31,
+      "hero": 25,
+      "sequence": [
+        25,
+        1,
+        4,
+        8,
+        10,
+        11,
+        12,
+        15,
+        19,
+        22,
+        24,
+        27,
+        29,
+        31
+      ],
+      "direction": "Cast-led campaign story, monitoring screens and showroom environment. Candidate companion to Haier BTS; confirm same production before combining."
+    },
+    {
+      "id": "215908093",
+      "title": "Haier Home Appliances",
+      "world": "Cinema / Campaigns",
+      "count": 33,
+      "hero": 18,
+      "sequence": [
+        18,
+        1,
+        2,
+        4,
+        7,
+        8,
+        9,
+        11,
+        13,
+        15,
+        19,
+        20,
+        24,
+        25,
+        27,
+        28,
+        31,
+        32
+      ],
+      "direction": "Crew and apparatus, working rhythm, performance between takes. Pair with cast-led chapter after confirming shared production."
+    },
+    {
+      "id": "215902487",
+      "title": "Backstage Ad Red Bull Symphonic",
+      "world": "Cinema / Artists",
+      "count": 18,
+      "hero": 17,
+      "sequence": [
+        17,
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        16,
+        18
+      ],
+      "direction": "Companion production chapter to Red Bull Symphonic Marwan Pablo; architectural monochrome, crew and equipment. Shared closing frame candidate, verify near-duplicate."
+    },
+    {
+      "id": "240517587",
+      "title": "BTS Eyad Elmoogy",
+      "world": "Cinema / Theatre",
+      "count": 19,
+      "hero": 9,
+      "sequence": [
+        9,
+        1,
+        4,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        15,
+        17,
+        19
+      ],
+      "direction": "Rehearsal and theatre stage, quiet black backdrop and red curtains; intimate artist documentation."
+    },
+    {
+      "id": "231565935",
+      "title": "Aouz Bellah Men Eneko — Al Hassan Adel & Shendy",
+      "world": "Artists / Editorial",
+      "count": 17,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        8,
+        10,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "direction": "Two musicians, studio red/white costume contrast and guitar; modest artist portrait chapter."
+    },
+    {
+      "id": "215663967",
+      "title": "AK Local Brand",
+      "world": "Fashion / Campaigns",
+      "count": 11,
+      "hero": 6,
+      "sequence": [
+        6,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11
+      ],
+      "direction": "Streetwear in cars, urban industrial settings and graffiti. Preserve wider context."
+    },
+    {
+      "id": "220521607",
+      "title": "BTS Pasta Star",
+      "world": "Cinema / Campaigns",
+      "count": 75,
+      "hero": 56,
+      "sequence": [
+        56,
+        1,
+        5,
+        6,
+        11,
+        17,
+        21,
+        25,
+        31,
+        33,
+        35,
+        38,
+        40,
+        42,
+        45,
+        48,
+        50,
+        52,
+        55,
+        57,
+        60,
+        63,
+        64,
+        68,
+        69,
+        72,
+        75
+      ],
+      "direction": "Rural daylight, communal meals, colorful architecture, workshop and saturated night street. Lead with a cinematic night frame then return to daylight as narrative contrast."
+    },
+    {
+      "id": "248720987",
+      "title": "Everest & Essam Elhadary",
+      "world": "Commercial / Events",
+      "count": 20,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17,
+        19
+      ],
+      "direction": "Corporate documentation with athlete appearance, signing, architectural model and group portrait. Secondary archive, not homepage lead."
+    },
+    {
+      "id": "248721715",
+      "title": "Karim Osama",
+      "world": "Artists / Live",
+      "count": 39,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        4,
+        6,
+        7,
+        9,
+        13,
+        15,
+        17,
+        22,
+        25,
+        27,
+        29,
+        32,
+        35,
+        38,
+        39
+      ],
+      "direction": "Stage-scale silhouettes, screen graphics and alternating monochrome, warm and cool light. Use crowd and graphic negative space for cinematic pacing."
+    },
+    {
+      "id": "215825331",
+      "title": "Backstage AD BLESS",
+      "world": "Cinema / Campaigns",
+      "count": 17,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        2,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        15,
+        16
+      ],
+      "direction": "Dark ensemble, warm edge light, crew at work and intimate expressions. Strong visual companion to BLESS portrait chapter."
+    },
+    {
+      "id": "215719507",
+      "title": "BTS AD BREADFAST",
+      "world": "Cinema / Campaigns",
+      "count": 32,
+      "hero": 15,
+      "sequence": [
+        15,
+        1,
+        4,
+        6,
+        7,
+        9,
+        10,
+        13,
+        14,
+        17,
+        18,
+        20,
+        21,
+        24,
+        26,
+        27,
+        30,
+        32
+      ],
+      "direction": "Production crew, kitchen, table, natural light, monitor and candid gestures. Candidate companion to the cast and domestic scene chapter."
+    },
+    {
+      "id": "215724299",
+      "title": "BTS BLESS",
+      "world": "Fashion / Portrait / Campaigns",
+      "count": 23,
+      "hero": 15,
+      "sequence": [
+        15,
+        1,
+        3,
+        6,
+        7,
+        9,
+        11,
+        16,
+        17,
+        19,
+        20,
+        21,
+        23
+      ],
+      "direction": "Soft painted landscape, white clothing, natural gestures, then low-key monochrome portraits. Lead feature candidate."
+    },
+    {
+      "id": "215715731",
+      "title": "Behind The Scenes AD BREADFAST",
+      "world": "Cinema / Campaigns",
+      "count": 30,
+      "hero": 12,
+      "sequence": [
+        12,
+        1,
+        3,
+        5,
+        6,
+        9,
+        10,
+        11,
+        15,
+        17,
+        19,
+        20,
+        22,
+        24,
+        25,
+        28,
+        29,
+        30
+      ],
+      "direction": "Domestic cinema, cast, framed architecture, camera and family table. Candidate companion chapter to crew coverage."
+    },
+    {
+      "id": "215892921",
+      "title": "Backstage Ad Cadbury",
+      "world": "Cinema / Campaigns",
+      "count": 29,
+      "hero": 20,
+      "sequence": [
+        20,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        15,
+        16,
+        17,
+        19,
+        21,
+        22,
+        24,
+        25,
+        27,
+        29
+      ],
+      "direction": "Warm domestic set, red and cyan color accents, monitors, cast and production process. Retain spelling of source in provenance."
+    },
+    {
+      "id": "215891893",
+      "title": "Backstage Ad Cadbury — Portraits",
+      "world": "Cinema / Campaigns",
+      "count": 12,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        4,
+        5,
+        6,
+        7,
+        10,
+        12
+      ],
+      "direction": "Product-held portrait, wooden door, muted purple palette, monitor and crew. Candidate related campaign, not confirmed same production."
+    },
+    {
+      "id": "242312907",
+      "title": "International Show",
+      "world": "Artists / Performance",
+      "count": 24,
+      "hero": 13,
+      "sequence": [
+        13,
+        1,
+        3,
+        6,
+        8,
+        10,
+        12,
+        16,
+        19,
+        20,
+        24
+      ],
+      "direction": "Stage costume, motion blur, gold and red lighting. Secondary performance chapter."
+    },
+    {
+      "id": "242312225",
+      "title": "Concert Mr1",
+      "world": "Artists / Live",
+      "count": 51,
+      "hero": 42,
+      "sequence": [
+        42,
+        1,
+        3,
+        5,
+        8,
+        13,
+        16,
+        17,
+        20,
+        23,
+        25,
+        28,
+        32,
+        33,
+        36,
+        39,
+        44,
+        49,
+        50,
+        51
+      ],
+      "direction": "Blue stage atmosphere, expressive performer, crowd and monochrome architecture. Keep separate from other Mr1 event unless identity confirmed."
+    },
+    {
+      "id": "238169639",
+      "title": "Party Shehab & Massar Egbari",
+      "world": "Artists / Live",
+      "count": 168,
+      "hero": 1,
+      "sequence": [
+        1,
+        9,
+        13,
+        20,
+        22,
+        28,
+        31,
+        36,
+        38,
+        43,
+        45,
+        48,
+        51,
+        58,
+        60,
+        64,
+        66,
+        71,
+        74,
+        78,
+        83,
+        86,
+        92,
+        95,
+        99,
+        104,
+        110,
+        116,
+        120,
+        122,
+        125,
+        130,
+        138,
+        144,
+        147,
+        149,
+        154,
+        157,
+        162,
+        166,
+        167
+      ],
+      "direction": "Distinct performer and audience chapters; retain source title, do not identify unnamed performers without confirmation. Alternate stage-scale frames and expressive portraits."
+    },
+    {
+      "id": "235896637",
+      "title": "Mr1",
+      "world": "Artists / Live",
+      "count": 58,
+      "hero": 2,
+      "sequence": [
+        2,
+        1,
+        4,
+        6,
+        8,
+        11,
+        13,
+        15,
+        17,
+        20,
+        21,
+        24,
+        27,
+        29,
+        32,
+        37,
+        39,
+        42,
+        44,
+        47,
+        51,
+        54,
+        56,
+        58
+      ],
+      "direction": "Geometric stage graphics, intense color, crowd-scale runway and performance. Separate event source."
+    },
+    {
+      "id": "227711055",
+      "title": "Zero Gravity",
+      "world": "Cinema / Theatre / Fine Art",
+      "count": 106,
+      "hero": 50,
+      "sequence": [
+        50,
+        17,
+        19,
+        23,
+        27,
+        28,
+        31,
+        35,
+        36,
+        43,
+        44,
+        47,
+        51,
+        54,
+        56,
+        57,
+        61,
+        65,
+        66,
+        68,
+        70,
+        74,
+        76,
+        79,
+        82,
+        85,
+        88,
+        91,
+        94,
+        97,
+        101,
+        103,
+        106,
+        6,
+        12,
+        15
+      ],
+      "chapters": [
+        "Sculptural monochrome fabric",
+        "Color and movement",
+        "Bodies and objects",
+        "Ensemble"
+      ],
+      "direction": "Priority signature project. Sculptural fabric under spotlight, expressive choreography, negative space and saturated theatrical lighting. Preserve uncropped dark compositions; dramatic transitions only between chapters."
+    },
+    {
+      "id": "225218147",
+      "title": "Workshop Bboy & Zooba",
+      "world": "Culture / Documentary",
+      "count": 77,
+      "hero": 66,
+      "sequence": [
+        66,
+        1,
+        4,
+        8,
+        14,
+        15,
+        17,
+        21,
+        22,
+        26,
+        28,
+        31,
+        36,
+        39,
+        43,
+        47,
+        49,
+        51,
+        53,
+        57,
+        59,
+        63,
+        64,
+        69,
+        71,
+        74,
+        77
+      ],
+      "direction": "Community workshop, practice, gestures and breaking movement; secondary documentary archive."
+    },
+    {
+      "id": "219758821",
+      "title": "Red Bull Dance Your Style",
+      "world": "Culture / Campaigns",
+      "count": 40,
+      "hero": 9,
+      "sequence": [
+        9,
+        2,
+        5,
+        8,
+        10,
+        12,
+        14,
+        19,
+        20,
+        22,
+        24,
+        27,
+        29,
+        33,
+        34,
+        36,
+        38,
+        39,
+        40
+      ],
+      "direction": "Arena context, expressive dancers and brand environment. Keep separate from Symphonic."
+    },
+    {
+      "id": "215663077",
+      "title": "Commercial Photography",
+      "world": "Commercial / Food",
+      "count": 6,
+      "hero": 2,
+      "sequence": [
+        2,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "direction": "Warm restaurant lifestyle; candidate related to other food sessions, not verified."
+    },
+    {
+      "id": "215662047",
+      "title": "Food Photography",
+      "world": "Commercial / Food",
+      "count": 7,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "direction": "Tabletop food compositions, warm materials and detail; secondary archive."
+    },
+    {
+      "id": "215623323",
+      "title": "Commercial Photography II",
+      "world": "Commercial / Food",
+      "count": 12,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12
+      ],
+      "direction": "Restaurant lifestyle, food and candid expression; candidate relation requires confirmation."
+    },
+    {
+      "id": "215619279",
+      "title": "Portrait Photography",
+      "world": "Fashion / Portrait",
+      "count": 9,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "direction": "Low-key portrait, restrained red rim light and monochrome studies."
+    }
+  ],
+  "relationships": [
+    {
+      "candidate": "Haier campaign",
+      "sourceIds": [
+        "215910335",
+        "215908093"
+      ],
+      "status": "candidate only — verify credits and shoot identity"
+    },
+    {
+      "candidate": "Red Bull Symphonic",
+      "sourceIds": [
+        "215903985",
+        "215902487"
+      ],
+      "status": "likely related based on title and visual content; retain both source IDs and verify overlap"
+    },
+    {
+      "candidate": "BLESS",
+      "sourceIds": [
+        "215825331",
+        "215724299"
+      ],
+      "status": "related brand and visual vocabulary; verify production identity"
+    },
+    {
+      "candidate": "Breadfast",
+      "sourceIds": [
+        "215719507",
+        "215715731"
+      ],
+      "status": "shared domestic set and crew; verify production identity"
+    },
+    {
+      "candidate": "Cadbury",
+      "sourceIds": [
+        "215892921",
+        "215891893"
+      ],
+      "status": "shared brand; separate source entries until production identity confirmed"
+    },
+    {
+      "candidate": "Restaurant commercial and food sessions",
+      "sourceIds": [
+        "215663077",
+        "215662047",
+        "215623323"
+      ],
+      "status": "visual relationship candidate; keep separate until provenance confirmed"
+    },
+    {
+      "candidate": "Mr1 live coverage",
+      "sourceIds": [
+        "242312225",
+        "235896637"
+      ],
+      "status": "same named artist/event label, different stage appearance; keep distinct pending dates"
+    }
+  ],
+  "featuredCandidates": [
+    "254028137",
+    "227711055",
+    "237017487",
+    "237506971",
+    "215614703",
+    "215724299",
+    "220521607",
+    "215903985",
+    "248722801",
+    "241318113",
+    "254411453",
+    "242421247"
+  ],
+  "instagramSelections": [
+    {
+      "id": "DdrgYezjOCT",
+      "platform": "instagram",
+      "title": "Arsenik × Amira Adeeb",
+      "count": 14,
+      "hero": 1,
+      "sequence": [
+        1,
+        3,
+        4,
+        5,
+        9,
+        12,
+        14
+      ]
+    },
+    {
+      "id": "DdrllFpjAk4",
+      "platform": "instagram",
+      "title": "Arsenik × Amira Adeeb",
+      "count": 16,
+      "hero": 15,
+      "sequence": [
+        15,
+        1,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "id": "DdtaMRaDAo9",
+      "platform": "instagram",
+      "title": "Arsenik × Amira Adeeb",
+      "count": 19,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        12,
+        15,
+        17,
+        19
+      ]
+    },
+    {
+      "id": "DdjkKAmjQhS",
+      "platform": "instagram",
+      "title": "Sawsan Badr — fashion portrait",
+      "count": 14,
+      "hero": 8,
+      "sequence": [
+        8,
+        1,
+        2,
+        3,
+        6,
+        7,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "DeiFlRRiPOc",
+      "platform": "instagram",
+      "title": "Sarah El Seoudi — fashion",
+      "count": 4,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "Dfm5ppZiHQi",
+      "platform": "instagram",
+      "title": "Wear Your Feelings — Arwa Elbasha",
+      "count": 7,
+      "hero": 6,
+      "sequence": [
+        6,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "Dfz0eUOiFgo",
+      "platform": "instagram",
+      "title": "Wear Your Feelings — Arwa Elbasha",
+      "count": 7,
+      "hero": 2,
+      "sequence": [
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "DgVBARMCmx7",
+      "platform": "instagram",
+      "title": "Studio Portrait Photography",
+      "count": 4,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "DfhuQMZCoSc",
+      "platform": "instagram",
+      "title": "Fashion Photography — leather",
+      "count": 7,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "Dd9bTggjN9z",
+      "platform": "instagram",
+      "title": "3ady Kan Kadab",
+      "count": 12,
+      "hero": 8,
+      "sequence": [
+        8,
+        1,
+        2,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "Dd9uisLjHjM",
+      "platform": "instagram",
+      "title": "3ady Kan Kadab",
+      "count": 10,
+      "hero": 3,
+      "sequence": [
+        3,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "Dd_jtfojACK",
+      "platform": "instagram",
+      "title": "3ady Kan Kadab",
+      "count": 18,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "Db1KcCnDODO",
+      "platform": "instagram",
+      "title": "Ceramica Platino — blue studio",
+      "count": 9,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "DbvzZpzDBTc",
+      "platform": "instagram",
+      "title": "Ceramica Platino — temple",
+      "count": 20,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        18,
+        20
+      ]
+    },
+    {
+      "id": "DbyOiXXDLij",
+      "platform": "instagram",
+      "title": "Ceramica Platino — water and stone",
+      "count": 15,
+      "hero": 6,
+      "sequence": [
+        6,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ]
+    },
+    {
+      "id": "DZiO5vZjI6m",
+      "platform": "instagram",
+      "title": "LG BTS",
+      "count": 17,
+      "hero": 7,
+      "sequence": [
+        7,
+        1,
+        2,
+        4,
+        6,
+        8,
+        10,
+        13,
+        14,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "DZX315aDHWj",
+      "platform": "instagram",
+      "title": "BLESS",
+      "count": 8,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "DZSZ7iMjLb3",
+      "platform": "instagram",
+      "title": "Haier — crew",
+      "count": 10,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "DZS3_-ZDDqy",
+      "platform": "instagram",
+      "title": "Haier — cast",
+      "count": 20,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        10,
+        11,
+        12,
+        14,
+        16,
+        18,
+        20
+      ]
+    },
+    {
+      "id": "DZDUEWHDIcT",
+      "platform": "instagram",
+      "title": "Breadfast",
+      "count": 20,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "DZc8XJkDKJa",
+      "platform": "instagram",
+      "title": "Red Bull Symphonic",
+      "count": 7,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "DdCJkrMjJV3",
+      "platform": "instagram",
+      "title": "Red Flag — premiere",
+      "count": 17,
+      "hero": 1,
+      "sequence": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        13,
+        16
+      ]
+    },
+    {
+      "id": "DdB58PijLRv",
+      "platform": "instagram",
+      "title": "Red Flag — premiere",
+      "count": 20,
+      "hero": 6,
+      "sequence": [
+        6,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        10,
+        13,
+        14,
+        15,
+        17,
+        20
+      ]
+    },
+    {
+      "id": "DdBlrnBDHnq",
+      "platform": "instagram",
+      "title": "Red Flag — premiere",
+      "count": 15,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        9,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "DV12ilNDNjz",
+      "platform": "instagram",
+      "title": "Heidy Karam — event",
+      "count": 9,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        4,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "DV1RzDhDBiU",
+      "platform": "instagram",
+      "title": "Ahmed Magdy — food security event",
+      "count": 10,
+      "hero": 2,
+      "sequence": [
+        2,
+        1,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "DYXlSY8jIzy",
+      "platform": "instagram",
+      "title": "Norhan Youssef — music session",
+      "count": 13,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "DP4Q4-BDNQu",
+      "platform": "instagram",
+      "title": "Miramar — cast portrait",
+      "count": 6,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DPoDNYRjA2f",
+      "platform": "instagram",
+      "title": "Miramar — cast portrait",
+      "count": 3,
+      "hero": 1,
+      "sequence": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "DPkCU6zjCHs",
+      "platform": "instagram",
+      "title": "Miramar — cast portrait",
+      "count": 5,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "DPjMkKTDHfO",
+      "platform": "instagram",
+      "title": "Miramar — cast portrait",
+      "count": 9,
+      "hero": 8,
+      "sequence": [
+        8,
+        1,
+        2,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "id": "DQMe-CnjVJW",
+      "platform": "instagram",
+      "title": "Nagham Saleh — fashion",
+      "count": 5,
+      "hero": 1,
+      "sequence": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DQRq13_jAh0",
+      "platform": "instagram",
+      "title": "Nagham Saleh — fashion",
+      "count": 8,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        2,
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "id": "DQZdySyDX5x",
+      "platform": "instagram",
+      "title": "Nagham Saleh — fashion",
+      "count": 4,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "DPwFn9gjD6b",
+      "platform": "instagram",
+      "title": "Miramar — cast portrait",
+      "count": 6,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "DPtz5jVDHzD",
+      "platform": "instagram",
+      "title": "Miramar — cast portrait",
+      "count": 4,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "DPtdZZmjMLL",
+      "platform": "instagram",
+      "title": "Miramar — cast portrait",
+      "count": 7,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "DP1vzS4jCp2",
+      "platform": "instagram",
+      "title": "Miramar — cast portrait",
+      "count": 5,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "DPqgImjjIVb",
+      "platform": "instagram",
+      "title": "Miramar — cast portrait",
+      "count": 7,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "id": "DOv48mwivkS",
+      "platform": "instagram",
+      "title": "Nashwa Ali — fine art portrait",
+      "count": 5,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DOyKKm2Cql4",
+      "platform": "instagram",
+      "title": "Nashwa Ali — fine art portrait",
+      "count": 3,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "DPJAsmsCoT0",
+      "platform": "instagram",
+      "title": "Nashwa Ali — fine art portrait",
+      "count": 7,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "DgtCSHeCBNy",
+      "platform": "instagram",
+      "title": "Eslam Shendy — studio portrait",
+      "count": 6,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "DgxwWfZCLnt",
+      "platform": "instagram",
+      "title": "Al Hassan Adel & Shendy",
+      "count": 2,
+      "hero": 2,
+      "sequence": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "DgnrpAFCGV3",
+      "platform": "instagram",
+      "title": "Artist studio portrait — red leather",
+      "count": 7,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "DgaVxGqiJNy",
+      "platform": "instagram",
+      "title": "Studio portrait — monochrome",
+      "count": 3,
+      "hero": 2,
+      "sequence": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "DgfU1xfCJpQ",
+      "platform": "instagram",
+      "title": "Studio portrait — December",
+      "count": 5,
+      "hero": 2,
+      "sequence": [
+        2,
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DekAK5siMFF",
+      "platform": "instagram",
+      "title": "Samar Gaber — event portrait",
+      "count": 6,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "DFvhbMlioaG",
+      "platform": "instagram",
+      "title": "Abdelhamid GBR — reading portrait",
+      "count": 2,
+      "hero": 1,
+      "sequence": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "DfcXFUOik0W",
+      "platform": "instagram",
+      "title": "Studio portrait",
+      "count": 4,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DffJG1UipS2",
+      "platform": "instagram",
+      "title": "Billiards editorial",
+      "count": 13,
+      "hero": 2,
+      "sequence": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        13
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DfkKcavomxN",
+      "platform": "instagram",
+      "title": "Wear Your Feelings — video only",
+      "count": 0,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "no still frames in recovered source",
+      "displayPolicy": "video not imported"
+    },
+    {
+      "id": "Db_nzCGDHBk",
+      "platform": "instagram",
+      "title": "Mahmoud El Leithy — live",
+      "count": 20,
+      "hero": 8,
+      "sequence": [
+        8,
+        1,
+        3,
+        5,
+        7,
+        13,
+        15,
+        19,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DbbSV_cjIRG",
+      "platform": "instagram",
+      "title": "Red Bull Dance Your Style",
+      "count": 18,
+      "hero": 1,
+      "sequence": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        16,
+        18
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DbjF0lSDHbv",
+      "platform": "instagram",
+      "title": "Kokomo — hospitality",
+      "count": 18,
+      "hero": 6,
+      "sequence": [
+        6,
+        1,
+        3,
+        8,
+        10,
+        12,
+        15,
+        17
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DbqbYQODErG",
+      "platform": "instagram",
+      "title": "Disco Misr — Sass",
+      "count": 20,
+      "hero": 16,
+      "sequence": [
+        16,
+        1,
+        4,
+        7,
+        10,
+        13,
+        17,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dc6bMZMjEY3",
+      "platform": "instagram",
+      "title": "DJ — night portrait",
+      "count": 9,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        3,
+        4,
+        6,
+        8,
+        9
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dc9Lc1tjDw6",
+      "platform": "instagram",
+      "title": "Minds of Lust — live",
+      "count": 20,
+      "hero": 11,
+      "sequence": [
+        11,
+        1,
+        3,
+        5,
+        6,
+        8,
+        12,
+        16,
+        19
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DcbsdV6jIwn",
+      "platform": "instagram",
+      "title": "Massar Egbari — live",
+      "count": 20,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        11,
+        13,
+        16,
+        17,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DcCH0uVjE9N",
+      "platform": "instagram",
+      "title": "Mr1 — live",
+      "count": 20,
+      "hero": 6,
+      "sequence": [
+        6,
+        1,
+        2,
+        4,
+        5,
+        9,
+        10,
+        12,
+        13,
+        16,
+        18
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DceA-tODNhk",
+      "platform": "instagram",
+      "title": "Disco Misr — live",
+      "count": 17,
+      "hero": 10,
+      "sequence": [
+        10,
+        1,
+        3,
+        4,
+        6,
+        9,
+        11,
+        14,
+        15,
+        17
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DcErGaAjPsy",
+      "platform": "instagram",
+      "title": "Reda El Bahrawy — live",
+      "count": 17,
+      "hero": 16,
+      "sequence": [
+        16,
+        1,
+        3,
+        4,
+        7,
+        9,
+        11,
+        12,
+        17
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DcJRi6_DOmY",
+      "platform": "instagram",
+      "title": "Festival — stage",
+      "count": 5,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        2,
+        3,
+        4
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DcL4a0VDOcA",
+      "platform": "instagram",
+      "title": "DJ Messi — live",
+      "count": 4,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        2,
+        3
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DclrieGDJlS",
+      "platform": "instagram",
+      "title": "Techera — live",
+      "count": 8,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DcmMam6jA9E",
+      "platform": "instagram",
+      "title": "Teseenaty Band — Essam Karika",
+      "count": 19,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        7,
+        10,
+        14,
+        17,
+        19
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DcMXRf9DLCT",
+      "platform": "instagram",
+      "title": "Adam — live",
+      "count": 11,
+      "hero": 8,
+      "sequence": [
+        8,
+        1,
+        3,
+        5,
+        6,
+        9,
+        10
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dcq65BQDJeJ",
+      "platform": "instagram",
+      "title": "Live music",
+      "count": 15,
+      "hero": 9,
+      "sequence": [
+        9,
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        15
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DcZCptZjAst",
+      "platform": "instagram",
+      "title": "Shehab — live",
+      "count": 18,
+      "hero": 14,
+      "sequence": [
+        14,
+        1,
+        3,
+        5,
+        7,
+        8,
+        9,
+        12,
+        15,
+        16,
+        18
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dd4MeExDBwF",
+      "platform": "instagram",
+      "title": "Nightlife — venue",
+      "count": 20,
+      "hero": 13,
+      "sequence": [
+        13,
+        1,
+        2,
+        4,
+        7,
+        9,
+        11,
+        14,
+        18
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dd9Yjq6jCyd",
+      "platform": "instagram",
+      "title": "Curiosity — painting event",
+      "count": 20,
+      "hero": 7,
+      "sequence": [
+        7,
+        1,
+        3,
+        5,
+        8,
+        11,
+        13,
+        16,
+        18,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DdAEnKHjG9M",
+      "platform": "instagram",
+      "title": "Teseenaty Band",
+      "count": 20,
+      "hero": 1,
+      "sequence": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        14,
+        16,
+        17,
+        19
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dde3qibjKEw",
+      "platform": "instagram",
+      "title": "Rahma Lady Sax — Wanas",
+      "count": 19,
+      "hero": 12,
+      "sequence": [
+        12,
+        1,
+        4,
+        6,
+        8,
+        11,
+        14,
+        16,
+        18,
+        19
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DdpBFunDBO5",
+      "platform": "instagram",
+      "title": "Beach club — DJs",
+      "count": 19,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        3,
+        6,
+        8,
+        10,
+        12,
+        15,
+        18,
+        19
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DdUancnDI42",
+      "platform": "instagram",
+      "title": "Yara Tarek — Wanas",
+      "count": 20,
+      "hero": 7,
+      "sequence": [
+        7,
+        1,
+        3,
+        6,
+        10,
+        11,
+        14,
+        16,
+        18,
+        19
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DdZNtwpDLEC",
+      "platform": "instagram",
+      "title": "Wanas — lifestyle",
+      "count": 9,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        9
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DecuFYXDIxH",
+      "platform": "instagram",
+      "title": "Pyramids event — guest portraits",
+      "count": 13,
+      "hero": 1,
+      "sequence": [
+        1,
+        3,
+        5,
+        7,
+        8,
+        10,
+        12
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DehqOsOjIeK",
+      "platform": "instagram",
+      "title": "Vodafone Business — awards",
+      "count": 20,
+      "hero": 17,
+      "sequence": [
+        17,
+        1,
+        3,
+        4,
+        6,
+        8,
+        11,
+        12,
+        14,
+        16,
+        18,
+        19
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DePbeWhDIBj",
+      "platform": "instagram",
+      "title": "Hanimex — event",
+      "count": 20,
+      "hero": 12,
+      "sequence": [
+        12,
+        1,
+        4,
+        5,
+        7,
+        9,
+        11,
+        13,
+        14,
+        16,
+        19,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DeSlEHNMb98",
+      "platform": "instagram",
+      "title": "Starlight in Pyramids — video only",
+      "count": 0,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "no still frames in recovered source",
+      "displayPolicy": "video not imported"
+    },
+    {
+      "id": "DeZcME-DOR0",
+      "platform": "instagram",
+      "title": "Starlight in Pyramids",
+      "count": 20,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DfaMih6oLaY",
+      "platform": "instagram",
+      "title": "Marwan Pablo — live",
+      "count": 20,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10,
+        13,
+        14,
+        16,
+        19,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DfdD7XODDh0",
+      "platform": "instagram",
+      "title": "Marwan Pablo — live",
+      "count": 20,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        2,
+        3,
+        7,
+        8,
+        11,
+        12,
+        13,
+        15,
+        17,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dffgt1qjE2F",
+      "platform": "instagram",
+      "title": "Concert Mr1",
+      "count": 16,
+      "hero": 10,
+      "sequence": [
+        10,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        14,
+        15
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dfh4b3FjJc4",
+      "platform": "instagram",
+      "title": "Disco Misr — Glow Run",
+      "count": 14,
+      "hero": 14,
+      "sequence": [
+        14,
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        13
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DfNQYhnDHim",
+      "platform": "instagram",
+      "title": "Halloween — event portraits",
+      "count": 16,
+      "hero": 16,
+      "sequence": [
+        16,
+        1,
+        4,
+        6,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DfS2JMJDNid",
+      "platform": "instagram",
+      "title": "Karim Osama — live",
+      "count": 20,
+      "hero": 7,
+      "sequence": [
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        11,
+        12,
+        15,
+        17,
+        19
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dgfv_TbEaQY",
+      "platform": "instagram",
+      "title": "The Brasserie — DJs",
+      "count": 10,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        6,
+        7,
+        8,
+        10
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dgx234MgBiK",
+      "platform": "instagram",
+      "title": "The Brasserie — DJs",
+      "count": 14,
+      "hero": 11,
+      "sequence": [
+        11,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        10,
+        13,
+        14
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DaDwYvkjHnV",
+      "platform": "instagram",
+      "title": "Ehna El Abtal — football campaign",
+      "count": 20,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        15,
+        18,
+        19,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DaLrFLMjIQG",
+      "platform": "instagram",
+      "title": "Ehna El Abtal — key art",
+      "count": 4,
+      "hero": 2,
+      "sequence": [
+        2,
+        3
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Db_AzWmjDkW",
+      "platform": "instagram",
+      "title": "NFSA — market",
+      "count": 9,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DblR55ODD81",
+      "platform": "instagram",
+      "title": "Food campaign — family and crew",
+      "count": 16,
+      "hero": 8,
+      "sequence": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dc62gbVjAW1",
+      "platform": "instagram",
+      "title": "Studio interview — red wardrobe",
+      "count": 4,
+      "hero": 1,
+      "sequence": [
+        1,
+        3
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dc9Kk0NDBBQ",
+      "platform": "instagram",
+      "title": "Studio interview — neutral wardrobe",
+      "count": 5,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        4
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dc_-P06DFC7",
+      "platform": "instagram",
+      "title": "Studio interview — neutral wardrobe",
+      "count": 3,
+      "hero": 2,
+      "sequence": [
+        2,
+        1,
+        3
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DcBn_AWjLWX",
+      "platform": "instagram",
+      "title": "NFSA — store and lab",
+      "count": 20,
+      "hero": 8,
+      "sequence": [
+        8,
+        1,
+        2,
+        4,
+        6,
+        7,
+        10,
+        12,
+        15,
+        16,
+        17,
+        19,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DcEJlT2jDQL",
+      "platform": "instagram",
+      "title": "NFSA — corridor and dining",
+      "count": 12,
+      "hero": 8,
+      "sequence": [
+        8,
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        12
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DD2R7AOsGvj",
+      "platform": "instagram",
+      "title": "Cadbury — portrait",
+      "count": 10,
+      "hero": 9,
+      "sequence": [
+        9,
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DD91Lcts7e8",
+      "platform": "instagram",
+      "title": "Cadbury — social layouts",
+      "count": 5,
+      "hero": 1,
+      "sequence": [
+        1,
+        3,
+        5
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "Dde4nGrsvm2",
+      "platform": "instagram",
+      "title": "Sawsan Badr — video only",
+      "count": 0,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "no still frames in recovered source",
+      "displayPolicy": "video not imported"
+    },
+    {
+      "id": "Ddh0ZkKCvfm",
+      "platform": "instagram",
+      "title": "3ady Kan Kadab — stairwell",
+      "count": 5,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DDmmHvRMPTn",
+      "platform": "instagram",
+      "title": "Breadfast — cast",
+      "count": 6,
+      "hero": 1,
+      "sequence": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DDpiNjKsX2n",
+      "platform": "instagram",
+      "title": "Breadfast — social layouts",
+      "count": 5,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "source archive only; social composite or compilation"
+    },
+    {
+      "id": "DDuZbfEMd9u",
+      "platform": "instagram",
+      "title": "Breadfast — social layouts",
+      "count": 4,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "source archive only; social composite or compilation"
+    },
+    {
+      "id": "DDzjD0GswwK",
+      "platform": "instagram",
+      "title": "Breadfast — cast",
+      "count": 7,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DEadtIbsB2r",
+      "platform": "instagram",
+      "title": "Red Bull Symphonic — social layouts",
+      "count": 5,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "source archive only; social composite or compilation"
+    },
+    {
+      "id": "DEc0OmSsvXi",
+      "platform": "instagram",
+      "title": "Red Bull Symphonic — social layouts",
+      "count": 10,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "source archive only; social composite or compilation"
+    },
+    {
+      "id": "DEFoGtQsWwj",
+      "platform": "instagram",
+      "title": "Cadbury — set",
+      "count": 10,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DEK1WJVs39V",
+      "platform": "instagram",
+      "title": "BLESS — portraits",
+      "count": 9,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DEnG0LmMVr6",
+      "platform": "instagram",
+      "title": "Haier — social layouts",
+      "count": 6,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "source archive only; social composite or compilation"
+    },
+    {
+      "id": "DESgEVSsXLm",
+      "platform": "instagram",
+      "title": "BLESS — portraits",
+      "count": 9,
+      "hero": 8,
+      "sequence": [
+        8,
+        1,
+        2,
+        3,
+        5,
+        7,
+        9
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DEsM4Rusx0p",
+      "platform": "instagram",
+      "title": "Haier — social layouts",
+      "count": 6,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "source archive only; social composite or compilation"
+    },
+    {
+      "id": "DEUuNdoMQgO",
+      "platform": "instagram",
+      "title": "BLESS — social layouts",
+      "count": 5,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "source archive only; social composite or compilation"
+    },
+    {
+      "id": "DExY9QUMJQ7",
+      "platform": "instagram",
+      "title": "Haier — social layouts",
+      "count": 9,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "source archive only; social composite or compilation"
+    },
+    {
+      "id": "DK0BPyrM557",
+      "platform": "instagram",
+      "title": "Zero Gravity — ensemble",
+      "count": 12,
+      "hero": 1,
+      "sequence": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        11,
+        12
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DK5V9A1sPb8",
+      "platform": "instagram",
+      "title": "Zero Gravity — movement",
+      "count": 9,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        9
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DKutG1cM_5_",
+      "platform": "instagram",
+      "title": "Zero Gravity — fabric",
+      "count": 16,
+      "hero": 2,
+      "sequence": [
+        2,
+        1,
+        4,
+        5,
+        6,
+        8,
+        9,
+        11,
+        13,
+        14,
+        16
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DL0BoHjo5xs",
+      "platform": "instagram",
+      "title": "Al Hassan Adel & Shendy",
+      "count": 4,
+      "hero": 1,
+      "sequence": [
+        1,
+        2
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DLDbehIMLjQ",
+      "platform": "instagram",
+      "title": "Zero Gravity — solo",
+      "count": 12,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DLKvhe5I3N0",
+      "platform": "instagram",
+      "title": "Zero Gravity — duet",
+      "count": 12,
+      "hero": 7,
+      "sequence": [
+        7,
+        1,
+        3,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DLm9etfMv6f",
+      "platform": "instagram",
+      "title": "Theatre — bedroom set",
+      "count": 6,
+      "hero": 6,
+      "sequence": [
+        6,
+        1,
+        4,
+        5
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DLQDzwEokXO",
+      "platform": "instagram",
+      "title": "Zero Gravity — red movement",
+      "count": 9,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        9
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DMGU3UpMkuj",
+      "platform": "instagram",
+      "title": "Eslam Shendy — studio",
+      "count": 7,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DMLGDNAIUt8",
+      "platform": "instagram",
+      "title": "Al Hassan Adel — studio",
+      "count": 9,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        6,
+        7,
+        9
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DRiDyKODEiG",
+      "platform": "instagram",
+      "title": "Khaled — theatre",
+      "count": 14,
+      "hero": 6,
+      "sequence": [
+        6,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DRmQ7BcDKdV",
+      "platform": "instagram",
+      "title": "Theatre — cast performance",
+      "count": 17,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        2,
+        5,
+        6,
+        10,
+        12,
+        14,
+        16,
+        17
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DRseUcGjEUj",
+      "platform": "instagram",
+      "title": "Theatre — monochrome",
+      "count": 7,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        6,
+        7
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DS0RAk9DFgL",
+      "platform": "instagram",
+      "title": "LG — cast",
+      "count": 20,
+      "hero": 14,
+      "sequence": [
+        14,
+        1,
+        2,
+        3,
+        4,
+        7,
+        10,
+        12,
+        13,
+        15,
+        17,
+        19,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DS7focgjKTV",
+      "platform": "instagram",
+      "title": "Best of 2025 — compilation",
+      "count": 20,
+      "hero": null,
+      "sequence": [],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "source archive only; social composite or compilation"
+    },
+    {
+      "id": "DSFpvy4DFIA",
+      "platform": "instagram",
+      "title": "Eyad Elmoogy — theatre",
+      "count": 10,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        10
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DSvCNcGDJfN",
+      "platform": "instagram",
+      "title": "LG — cast",
+      "count": 8,
+      "hero": 8,
+      "sequence": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DSx_wmWjKiX",
+      "platform": "instagram",
+      "title": "LG — cast",
+      "count": 20,
+      "hero": 1,
+      "sequence": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        14,
+        17,
+        18,
+        19,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DT1HZKODPjr",
+      "platform": "instagram",
+      "title": "Production gathering — archive",
+      "count": 14,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        3,
+        5,
+        6,
+        9,
+        10,
+        12,
+        14
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DTs68-uDACX",
+      "platform": "instagram",
+      "title": "Drama — workshop and street",
+      "count": 5,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DYfWhAqjHIK",
+      "platform": "instagram",
+      "title": "Music session — teal and amber",
+      "count": 20,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        14,
+        15,
+        18,
+        19,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DYVSmx2DOY3",
+      "platform": "instagram",
+      "title": "Music session — teal and amber",
+      "count": 14,
+      "hero": 1,
+      "sequence": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DZaarE8jMkC",
+      "platform": "instagram",
+      "title": "Al Bezzawy — portrait",
+      "count": 3,
+      "hero": 2,
+      "sequence": [
+        2,
+        1,
+        3
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DZAthILDI3u",
+      "platform": "instagram",
+      "title": "Drama — workshop and street",
+      "count": 19,
+      "hero": 5,
+      "sequence": [
+        5,
+        1,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DZdYyFiDElW",
+      "platform": "instagram",
+      "title": "Red Bull Symphonic — cast",
+      "count": 19,
+      "hero": 3,
+      "sequence": [
+        3,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        14,
+        17,
+        18,
+        19
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DZf6iutDAVu",
+      "platform": "instagram",
+      "title": "LG — crew",
+      "count": 20,
+      "hero": 2,
+      "sequence": [
+        2,
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        14,
+        15,
+        16,
+        18,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DZFmiv1DO2E",
+      "platform": "instagram",
+      "title": "Cadbury — cast and crew",
+      "count": 20,
+      "hero": 19,
+      "sequence": [
+        19,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        17,
+        18,
+        20
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    },
+    {
+      "id": "DZTKJrPDL09",
+      "platform": "instagram",
+      "title": "Haier — crew",
+      "count": 10,
+      "hero": 4,
+      "sequence": [
+        4,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "reviewStatus": "contact-sheet reviewed",
+      "displayPolicy": "editorial candidates; deduplicate before display"
+    }
+  ],
+  "crossPlatformGroups": [
+    {
+      "title": "Ceramica Platino",
+      "behance": [
+        "254028137"
+      ],
+      "instagram": [
+        "Db1KcCnDODO",
+        "DbvzZpzDBTc",
+        "DbyOiXXDLij"
+      ],
+      "status": "visually confirmed shared sets and repeated compositions; frame dedup pending"
+    },
+    {
+      "title": "LG",
+      "behance": [
+        "241318113"
+      ],
+      "instagram": [
+        "DZiO5vZjI6m",
+        "DS0RAk9DFgL",
+        "DSvCNcGDJfN",
+        "DSx_wmWjKiX",
+        "DZf6iutDAVu"
+      ],
+      "status": "visually confirmed"
+    },
+    {
+      "title": "BLESS",
+      "behance": [
+        "215825331",
+        "215724299"
+      ],
+      "instagram": [
+        "DZX315aDHWj",
+        "DEK1WJVs39V",
+        "DESgEVSsXLm",
+        "DEUuNdoMQgO"
+      ],
+      "status": "visually confirmed both Behance chapters appear in same Instagram post"
+    },
+    {
+      "title": "Haier",
+      "behance": [
+        "215910335",
+        "215908093"
+      ],
+      "instagram": [
+        "DZSZ7iMjLb3",
+        "DZS3_-ZDDqy",
+        "DEnG0LmMVr6",
+        "DEsM4Rusx0p",
+        "DExY9QUMJQ7",
+        "DZTKJrPDL09"
+      ],
+      "status": "visually confirmed shared production context; retain cast and crew chapters"
+    },
+    {
+      "title": "Breadfast",
+      "behance": [
+        "215719507",
+        "215715731"
+      ],
+      "instagram": [
+        "DZDUEWHDIcT",
+        "DDmmHvRMPTn",
+        "DDpiNjKsX2n",
+        "DDuZbfEMd9u",
+        "DDzjD0GswwK"
+      ],
+      "status": "visually confirmed both chapters appear in same Instagram post"
+    },
+    {
+      "title": "Red Bull Symphonic",
+      "behance": [
+        "215903985",
+        "215902487"
+      ],
+      "instagram": [
+        "DZc8XJkDKJa",
+        "DEadtIbsB2r",
+        "DEc0OmSsvXi",
+        "DZdYyFiDElW"
+      ],
+      "status": "visually confirmed shared monochrome production"
+    },
+    {
+      "title": "Studio portrait",
+      "behance": [
+        "223181407"
+      ],
+      "instagram": [
+        "DgVBARMCmx7",
+        "DgaVxGqiJNy",
+        "DfcXFUOik0W"
+      ],
+      "status": "visually confirmed same frames"
+    },
+    {
+      "title": "Studio fashion",
+      "behance": [
+        "225011839"
+      ],
+      "instagram": [
+        "DfhuQMZCoSc"
+      ],
+      "status": "visually confirmed same frames"
+    },
+    {
+      "title": "Miramar",
+      "behance": [
+        "237017487"
+      ],
+      "instagram": [
+        "DP4Q4-BDNQu",
+        "DPoDNYRjA2f",
+        "DPkCU6zjCHs",
+        "DPjMkKTDHfO",
+        "DPwFn9gjD6b",
+        "DPtz5jVDHzD",
+        "DPtdZZmjMLL",
+        "DP1vzS4jCp2",
+        "DPqgImjjIVb"
+      ],
+      "status": "visually confirmed same theatrical set and overlapping cast frames; keep title graphic as separate design asset"
+    },
+    {
+      "title": "Nagham Saleh — fashion",
+      "behance": [
+        "237506971"
+      ],
+      "instagram": [
+        "DQMe-CnjVJW",
+        "DQRq13_jAh0",
+        "DQZdySyDX5x"
+      ],
+      "status": "visually confirmed same outfits, sets and overlapping frames"
+    },
+    {
+      "title": "Nashwa Ali Fine Art",
+      "behance": [
+        "237016927"
+      ],
+      "instagram": [
+        "DOv48mwivkS",
+        "DOyKKm2Cql4",
+        "DPJAsmsCoT0"
+      ],
+      "status": "visually confirmed same shoot and overlapping frames"
+    },
+    {
+      "title": "Al Hassan Adel & Shendy",
+      "behance": [
+        "231565935"
+      ],
+      "instagram": [
+        "DgtCSHeCBNy",
+        "DgxwWfZCLnt",
+        "DgnrpAFCGV3",
+        "DL0BoHjo5xs",
+        "DMGU3UpMkuj",
+        "DMLGDNAIUt8"
+      ],
+      "status": "visually confirmed same studio session and compositions"
+    },
+    {
+      "title": "Billiards editorial",
+      "behance": [
+        "227950045"
+      ],
+      "instagram": [
+        "DffJG1UipS2"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    },
+    {
+      "title": "Red Bull Dance Your Style",
+      "behance": [
+        "219758821"
+      ],
+      "instagram": [
+        "DbbSV_cjIRG"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    },
+    {
+      "title": "Shehab & Massar Egbari",
+      "behance": [
+        "238169639"
+      ],
+      "instagram": [
+        "DcbsdV6jIwn",
+        "DcJRi6_DOmY",
+        "DcL4a0VDOcA",
+        "DcMXRf9DLCT",
+        "DcZCptZjAst"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    },
+    {
+      "title": "Mr1",
+      "behance": [
+        "235896637"
+      ],
+      "instagram": [
+        "DcCH0uVjE9N"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    },
+    {
+      "title": "Concert Mr1",
+      "behance": [
+        "242312225"
+      ],
+      "instagram": [
+        "Dffgt1qjE2F"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    },
+    {
+      "title": "Marwan Pablo",
+      "behance": [
+        "248722801"
+      ],
+      "instagram": [
+        "DfaMih6oLaY",
+        "DfdD7XODDh0"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    },
+    {
+      "title": "Karim Osama",
+      "behance": [
+        "248721715"
+      ],
+      "instagram": [
+        "DfS2JMJDNid"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    },
+    {
+      "title": "NFSA",
+      "behance": [
+        "254411453"
+      ],
+      "instagram": [
+        "Db_AzWmjDkW",
+        "DcBn_AWjLWX",
+        "DcEJlT2jDQL"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    },
+    {
+      "title": "Cadbury",
+      "behance": [
+        "215892921",
+        "215891893"
+      ],
+      "instagram": [
+        "DD2R7AOsGvj",
+        "DD91Lcts7e8",
+        "DEFoGtQsWwj",
+        "DZFmiv1DO2E"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    },
+    {
+      "title": "Zero Gravity",
+      "behance": [
+        "227711055"
+      ],
+      "instagram": [
+        "DK0BPyrM557",
+        "DK5V9A1sPb8",
+        "DKutG1cM_5_",
+        "DLDbehIMLjQ",
+        "DLKvhe5I3N0",
+        "DLQDzwEokXO"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    },
+    {
+      "title": "Eyad Elmoogy",
+      "behance": [
+        "240517587"
+      ],
+      "instagram": [
+        "DSFpvy4DFIA"
+      ],
+      "status": "visually matched shoot or event and overlapping photographs; frame-level adjudication pending"
+    }
+  ],
+  "instagramProjectGroups": [
+    {
+      "title": "Arsenik × Amira Adeeb",
+      "ids": [
+        "DdrgYezjOCT",
+        "DdrllFpjAk4",
+        "DdtaMRaDAo9"
+      ],
+      "direction": "Two podiums, campaign graphics and opposing color-coded protagonists; use wide frame to establish the scene."
+    },
+    {
+      "title": "3ady Kan Kadab",
+      "ids": [
+        "Dd9bTggjN9z",
+        "Dd9uisLjHjM",
+        "Dd_jtfojACK",
+        "Ddh0ZkKCvfm"
+      ],
+      "direction": "Roof, geometric stairwell and teal night car scenes; signature cinematic candidate."
+    },
+    {
+      "title": "Wear Your Feelings — Arwa Elbasha",
+      "ids": [
+        "Dfm5ppZiHQi",
+        "Dfz0eUOiFgo"
+      ],
+      "videoOnlySource": "DfkKcavomxN",
+      "direction": "Monochrome studio fashion, expressive silhouette and shadow, garment typography. Preserve credits."
+    },
+    {
+      "title": "Red Flag — premiere",
+      "ids": [
+        "DdCJkrMjJV3",
+        "DdB58PijLRv",
+        "DdBlrnBDHnq"
+      ],
+      "direction": "Secondary event portfolio: cast, individual red-carpet portraits and groups. Preserve as premiere documentation, not film-unit stills."
+    },
+    {
+      "title": "Food security event",
+      "ids": [
+        "DV12ilNDNjz",
+        "DV1RzDhDBiU"
+      ],
+      "direction": "Candidate same event based on date, warm interior and source context; verify event identity before merging."
+    },
+    {
+      "title": "Ehna El Abtal",
+      "ids": [
+        "DaDwYvkjHnV",
+        "DaLrFLMjIQG"
+      ],
+      "direction": "Football fan narrative; bus, group and field scenes."
+    },
+    {
+      "title": "Music session — teal and amber",
+      "ids": [
+        "DYfWhAqjHIK",
+        "DYVSmx2DOY3",
+        "DYXlSY8jIzy"
+      ],
+      "direction": "Shared lighting and band setting; verify source titles and credits."
+    },
+    {
+      "title": "Drama — workshop and street",
+      "ids": [
+        "DTs68-uDACX",
+        "DZAthILDI3u"
+      ],
+      "direction": "Cinematic workshop, street and vehicle story; production title unconfirmed."
+    },
+    {
+      "title": "The Brasserie",
+      "ids": [
+        "Dgfv_TbEaQY",
+        "Dgx234MgBiK"
+      ],
+      "direction": "Shared venue; preserve separate dates if separate nights."
+    },
+    {
+      "title": "Teseenaty Band",
+      "ids": [
+        "DcmMam6jA9E",
+        "DdAEnKHjG9M"
+      ],
+      "direction": "Shared performers and stage; confirm exact event date."
+    }
+  ]
+}

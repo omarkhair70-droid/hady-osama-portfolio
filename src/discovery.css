@@ -1,0 +1,43 @@
+/* V23 — Global discovery, built on the V17 choreography. */
+.journey[data-expanded="true"] .j-realm img{object-position:center 38%}
+.journey[data-expanded="true"] .j-realm.r0 img{filter:brightness(.92)}
+.journey[data-expanded="true"] .j-entry-sub{letter-spacing:.1em}
+.v23-world-edit{padding:5vw 6vw 1vw;border-top:1px solid var(--j-line)}
+.v23-world-edit .j-archive{padding:0 0 4vw}
+.v23-world-edit .j-section-heading small{color:var(--j-muted)}
+.v23-world-edit .j-work-image img{object-fit:contain;background:color-mix(in srgb,var(--j-bg) 85%,#000)}
+.v23-field-tools{display:grid;grid-template-columns:auto minmax(140px,1fr) minmax(140px,1fr);align-items:end;gap:12px;margin-bottom:14px}
+.v23-field-scope{display:flex;align-items:center;gap:6px}
+.v23-field-scope button,.v23-field-tools input,.v23-field-tools select{min-height:36px;border:1px solid #ffffff38;padding:7px 10px;background:#181b19;color:#eae7dd;font:11px var(--mono)}
+.v23-field-scope button[aria-pressed="true"]{border-color:#d5b99a;color:#e8c8a3}
+.v23-field-tools label{display:grid;gap:4px;min-width:0}
+.v23-field-tools label span{font:9px var(--mono);color:#c9b397}
+.v23-field-tools input,.v23-field-tools select{width:100%;min-width:0}
+.v23-field-tools :focus-visible{outline:2px solid #e8c8a3;outline-offset:2px}
+.sc-piece.v23-muted-piece:not(.sc-selected){filter:brightness(.43)}
+.sc-piece[data-tier="featured"] .sc-image{outline:1px solid #d5b99a70}
+.sc-piece.sc-selected .sc-image{outline:2px solid #d5b99a;outline-offset:5px}
+.journey[data-expanded="true"] .v17-info-image img{object-fit:contain;background:#191b18}
+.journey[data-expanded="true"] .v17-info-copy p{font-size:clamp(22px,2.8vw,42px)}
+@media(min-width:701px){.journey[data-expanded="true"] .sc-stage{height:clamp(260px,calc(100svh - 365px),620px)}}
+@media(max-width:700px){.v23-world-edit{padding:42px 5vw 15px}.v23-field-tools{grid-template-columns:1fr 1fr;gap:7px}.v23-field-scope{grid-column:1/-1}.v23-field-tools select{font-size:10px}.v23-field-tools input{font-size:10px}.journey[data-expanded="true"] .sc-stage{height:40svh}.journey[data-expanded="true"] .v17-info-image img{height:auto;max-height:48svh}}
+
+/* V24 exhibition finishing: separate the display title and subtitle, protect full photographs. */
+.journey[data-expanded="true"] .j-entry-sub{position:relative;z-index:1;margin-top:clamp(12px,1.8vw,26px);line-height:1.6}
+.journey[data-expanded="true"] .j-frames figure img{object-fit:contain}
+.journey[data-expanded="true"] .j-project-cover img{object-fit:contain;background:#151515}
+.journey[data-expanded="true"] .j-story img{max-width:100%}
+.journey[data-expanded="true"] .sc-piece:not(.sc-selected){content-visibility:auto;contain-intrinsic-size:270px 230px}
+@media(max-width:700px){.journey[data-expanded="true"] .j-entry-sub{margin-top:12px;letter-spacing:.045em}}
+
+/* V25 — the photographer, not an archive substitute. */
+.journey .v17-info.v25-info{gap:5vw}
+.journey .v25-portrait{margin:0;align-self:start;position:sticky;top:96px}
+.journey .v25-portrait img,.journey[data-expanded="true"] .v25-portrait img{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:1;object-fit:contain;background:#e1dfda;filter:none}
+.journey .v25-portrait figcaption{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--j-line);padding-top:8px;margin-top:12px}
+.journey .v25-portrait figcaption span{margin:0;line-height:1.5}
+.journey[data-page="about"] .v17-info-copy h1,.journey[data-page="contact"] .v17-info-copy h1{font-size:clamp(52px,6.2vw,96px);line-height:.99;margin-bottom:22px}
+.journey[data-page="about"] .v17-info-copy p,.journey[data-page="contact"] .v17-info-copy p{font-size:clamp(20px,2.1vw,34px);line-height:1.35}
+.journey[data-page="contact"] .v17-info-copy{padding-top:2vw}
+@media(min-width:701px){.journey[data-page="about"] .v17-info,.journey[data-page="contact"] .v17-info{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:start;padding-top:112px}}
+@media(max-width:700px){.journey .v25-portrait{position:relative;top:auto;width:100%}.journey .v25-portrait img,.journey[data-expanded="true"] .v25-portrait img{height:auto;max-height:none}.journey[data-page="contact"] .v17-info-copy{padding-top:0}.journey[data-page="about"] .v17-info-copy h1,.journey[data-page="contact"] .v17-info-copy h1{font-size:clamp(44px,11vw,72px)}}

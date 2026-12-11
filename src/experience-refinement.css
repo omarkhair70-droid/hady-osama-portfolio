@@ -1,0 +1,36 @@
+/* V26 — one deliberate motion language, distinct closing pages. */
+.journey{--refine-ease:cubic-bezier(.22,1,.36,1)}
+.journey .j-monument{line-height:1.01;letter-spacing:-.075em;margin-bottom:4px}
+.journey[data-expanded="true"] .j-entry-sub{margin-top:8px;line-height:1.65}
+.journey .j-orbit{margin-top:20px}
+.journey .j-entry-controls button{transition:background-color .25s,color .25s,border-color .25s,transform .35s var(--refine-ease)}
+@media(hover:hover){.journey .j-entry-controls button:hover{transform:translateY(-3px)}.journey .j-entry-controls button:not(.j-enter):hover{background:var(--j-fg);color:var(--j-bg)}}
+.journey .j-menu[data-open=true]{transition:clip-path .66s cubic-bezier(.76,0,.24,1),visibility 0s}
+.journey .j-menu{transition:clip-path .58s cubic-bezier(.76,0,.24,1),visibility 0s .58s}
+.journey .m-menu-list>button>span{transition:transform .52s var(--refine-ease),opacity .28s,color .25s}
+.journey .j-menu[data-open=true] .m-menu-list>button>span{transition-delay:calc(.08s + var(--order)*.045s)}
+.journey .m-menu-list>button.m-current{border-color:#d5b99a}
+.journey .m-menu-preview[data-portrait=true] .m-menu-picture{aspect-ratio:1}
+.journey .m-menu-preview[data-portrait=true] .m-menu-picture img{object-fit:contain}
+.journey .m-menu-preview p{animation:v26-caption .42s var(--refine-ease) both}
+@keyframes v26-caption{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.journey .m-menu-picture>img{animation:v26-image .48s var(--refine-ease) both}
+@keyframes v26-image{from{opacity:.25;scale:1.035}to{opacity:1;scale:1}}
+.journey .j-frames figure>button{overflow:hidden;isolation:isolate}
+@media(hover:hover) and (pointer:fine){.journey .j-frames.j-sequence figure img{transition:scale .65s var(--refine-ease)}.journey .j-frames.j-sequence figure>button:hover img{scale:1.012}.journey .j-frames figure>button:focus-visible{outline:2px solid currentColor;outline-offset:4px}}
+.journey .v26-social-kicker{display:block;font:10px var(--mono);letter-spacing:.1em;color:var(--j-muted);padding-bottom:16px}
+.journey .v26-about .v17-info-copy .j-socials{margin-top:40px}
+.journey .v26-contact-actions{display:grid;gap:9px;margin-top:32px}
+.journey .v26-contact-actions>a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 22px;background:var(--j-fg);color:var(--j-bg);border:1px solid var(--j-fg);font:500 clamp(22px,2.7vw,38px)/1.1 var(--serif);text-decoration:none;transition:background .25s,color .25s}
+.journey .v26-contact-actions>a+ a{background:transparent;color:var(--j-fg)}
+.journey .v26-contact-actions small{display:block;font:9px var(--mono);letter-spacing:.08em;margin-bottom:8px}
+.journey .v26-contact .j-socials{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:36px}
+.journey .v26-contact .v26-social-kicker{grid-column:1/-1}
+.journey .v26-contact .j-socials a{font-size:13px;padding:13px 0}
+.journey .v26-contact .j-socials svg{width:15px;flex-shrink:0}
+.journey .v26-contact .v25-portrait{position:relative;top:auto}
+@media(min-width:701px){.journey[data-page="contact"] .v26-contact{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:8vw}.journey .v26-contact .v25-portrait{grid-column:2;grid-row:1;align-self:center}.journey .v26-contact .v17-info-copy{grid-column:1;grid-row:1;padding-top:0}.journey[data-page="contact"] .v26-contact h1{font-size:clamp(65px,8vw,126px);max-width:10ch}.journey .v26-contact .v25-portrait figcaption{flex-wrap:wrap}}
+@media(max-width:700px){.journey .j-monument{line-height:1.04;margin-bottom:0}.journey .j-orbit{margin-top:18px}.journey .v26-contact{display:flex;flex-direction:column-reverse;gap:36px}.journey .v26-contact .v25-portrait{width:68%;align-self:flex-start}.journey .v26-contact .v17-info-copy{width:100%}.journey .v26-contact-actions>a{padding:18px 16px}.journey .v26-contact .j-socials{gap:0 12px}.journey .v26-contact .v17-info-next{margin-top:22px}.journey .v26-contact .v25-portrait figcaption{display:block}}
+@media(prefers-reduced-motion:reduce){.journey .j-entry-controls button,.journey .j-menu,.journey .j-menu[data-open=true],.journey .m-menu-list>button>span,.journey .j-frames figure img{transition:none!important}.journey .m-menu-preview p,.journey .m-menu-picture>img{animation:none!important}.journey .j-frames figure>button:hover img{scale:1}}
+
+.v27-credit-note{font:14px/1.65 var(--sans);color:var(--j-muted);max-width:42ch;margin:0 0 22px}
