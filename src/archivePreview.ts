@@ -1,7 +1,7 @@
-// V19 private archive adapter. Never include recovered media in the production bundle.
+// Archive adapter: recovered images are included only in an explicitly prepared release.
 export type ArchiveMedia = { src: string; thumb?: string; alt?: string; width?: number; height?: number };
 type PreviewFrame = { full: string; thumb: string; alt: string; width: number; height: number };
-type PreviewProject = { id: string; title: string; world: string; tier: string; hero: PreviewFrame; selected: PreviewFrame[]; gallery: PreviewFrame[]; direction?: string };
+type PreviewProject = { id: string; title: string; world: string; tier: string; hero: PreviewFrame; selected: PreviewFrame[]; gallery: PreviewFrame[]; direction?: string; sources?: string[] };
 type Legacy = { id: string; title: string; category: string; kind: "STORY" | "BEHANCE"; cover: string; frames: ArchiveMedia[]; date: string | null; description: string; credits: {role:string;value:string}[]; sources: string[]; account: string; postCount: number };
 export type ExpandedProject = Legacy & { gallery?: ArchiveMedia[]; fullCover?: string; tier?: string };
 declare global { interface Window { V19_CATALOG?: { projects: PreviewProject[] }; } }
@@ -26,7 +26,7 @@ export function resolveArchive(legacy:Legacy[]): {projects:ExpandedProject[]; re
  const expanded:ExpandedProject[]=catalog.projects.filter(p=>p.hero&&p.gallery.length).map(p=>{
   const previous=legacy.filter(l=>aliases.get(l.id)===p.id);
   const known=previous[0];
-  const sources=[...new Set([...previous.flatMap(x=>x.sources),...(sourceGroups[p.id]||[]).map(id=>/^\d+$/.test(id)?"https://www.behance.net/gallery/"+id:"https://www.instagram.com/p/"+id+"/")])];
+  const sources=[...new Set([...previous.flatMap(x=>x.sources),...(p.sources?.length?p.sources:(sourceGroups[p.id]||[]).map(id=>/^\d+$/.test(id)?"https://www.behance.net/gallery/"+id:"https://www.instagram.com/p/"+id+"/"))])];
   // Source-level credit verification remains pending; avoid inheriting mixed legacy-project credits.
   const credits=previous.length===1 && previous[0].postCount===1 ? previous[0].credits : [];
   return {id:p.id,title:p.title,category:category(p),kind:"STORY",cover:p.hero.thumb,fullCover:p.hero.full,frames:p.selected.map(frame),gallery:p.gallery.map(frame),date:known?.date??null,description:known?.description||p.direction||"A photographic sequence by Hady Osama.",credits,sources,account:known?.account||"HADY OSAMA",postCount:sourceGroups[p.id]?.length||1,tier:p.tier};
